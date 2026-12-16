@@ -1,0 +1,7386 @@
+{
+ "static": [
+  {
+   "a": "LF/hip_mount",
+   "b": "LF/coxa",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "designed clearance"
+  },
+  {
+   "a": "LF/hip_mount",
+   "b": "LF/yaw_servo",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LF/hip_mount",
+   "b": "LF/f00_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LF/hip_mount",
+   "b": "LF/f01_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.229,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/hip_mount",
+   "b": "LF/f02_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LF/hip_mount",
+   "b": "LF/f03_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.229,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/hip_mount",
+   "b": "LF/f04_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LF/hip_mount",
+   "b": "LF/f05_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.229,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/hip_mount",
+   "b": "LF/f07_M2x8_self_tap",
+   "overlap_mm3": 0.219,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LF/hip_mount",
+   "b": "LF/f08_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.3,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/hip_mount",
+   "b": "LF/f10_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/hip_mount",
+   "b": "LF/f11_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LF/hip_mount",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LF/coxa_cap",
+   "b": "LF/coxa",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LF/coxa_cap",
+   "b": "LF/yaw_servo",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.618,
+   "status": "designed clearance"
+  },
+  {
+   "a": "LF/coxa_cap",
+   "b": "LF/yaw_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.05,
+   "status": "designed contact"
+  },
+  {
+   "a": "LF/coxa_cap",
+   "b": "LF/f12_M2x6_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/coxa_cap",
+   "b": "LF/f13_M2x6_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/coxa_cap",
+   "b": "LF/f14_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/coxa_cap",
+   "b": "LF/f15_M3x8_csk",
+   "overlap_mm3": 0.007,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/coxa_cap",
+   "b": "LF/f16_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/coxa_cap",
+   "b": "LF/f17_M3x8_csk",
+   "overlap_mm3": 0.007,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/coxa_cap",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.8,
+   "status": "designed clearance"
+  },
+  {
+   "a": "LF/coxa",
+   "b": "LF/femur_pivot",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "designed clearance"
+  },
+  {
+   "a": "LF/coxa",
+   "b": "LF/lift_servo",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LF/coxa",
+   "b": "LF/yaw_bearing",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LF/coxa",
+   "b": "LF/f10_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.999,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/coxa",
+   "b": "LF/f14_M3_insert_short",
+   "overlap_mm3": 16.184,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LF/coxa",
+   "b": "LF/f15_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.528,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/coxa",
+   "b": "LF/f16_M3_insert_short",
+   "overlap_mm3": 16.184,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LF/coxa",
+   "b": "LF/f17_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.528,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/coxa",
+   "b": "LF/f18_M2x8_self_tap",
+   "overlap_mm3": 0.219,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LF/coxa",
+   "b": "LF/f19_M2x8_self_tap",
+   "overlap_mm3": 0.219,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LF/coxa",
+   "b": "LF/f20_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.4,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/coxa",
+   "b": "LF/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/coxa",
+   "b": "LF/f23_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LF/femur_horn",
+   "b": "LF/spider_tibia",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LF/femur_horn",
+   "b": "LF/lift_servo",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.615,
+   "status": "designed clearance"
+  },
+  {
+   "a": "LF/femur_horn",
+   "b": "LF/lift_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.05,
+   "status": "designed clearance"
+  },
+  {
+   "a": "LF/femur_horn",
+   "b": "LF/f24_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/femur_horn",
+   "b": "LF/f25_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/femur_horn",
+   "b": "LF/f26_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/femur_horn",
+   "b": "LF/f28_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/femur_pivot",
+   "b": "LF/spider_tibia",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LF/femur_pivot",
+   "b": "LF/lift_bearing",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LF/femur_pivot",
+   "b": "LF/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.996,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/femur_pivot",
+   "b": "LF/f26_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/femur_pivot",
+   "b": "LF/f27_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/femur_pivot",
+   "b": "LF/f28_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/femur_pivot",
+   "b": "LF/f29_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/spider_tibia",
+   "b": "LF/knee_accent_p",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.1,
+   "status": "designed contact"
+  },
+  {
+   "a": "LF/spider_tibia",
+   "b": "LF/knee_accent_m",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.1,
+   "status": "designed contact"
+  },
+  {
+   "a": "LF/spider_tibia",
+   "b": "LF/foot_cap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LF/spider_tibia",
+   "b": "LF/f26_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/spider_tibia",
+   "b": "LF/f28_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/yaw_servo",
+   "b": "LF/yaw_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LF/yaw_servo",
+   "b": "LF/f06_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/yaw_servo",
+   "b": "LF/f07_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/yaw_servo",
+   "b": "LF/f08_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/yaw_servo",
+   "b": "LF/f11_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/lift_servo",
+   "b": "LF/lift_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LF/lift_servo",
+   "b": "LF/f18_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/lift_servo",
+   "b": "LF/f19_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/lift_servo",
+   "b": "LF/f20_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 1.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/lift_servo",
+   "b": "LF/f23_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 1.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/yaw_horn",
+   "b": "LF/f12_M2x6_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LF/yaw_horn",
+   "b": "LF/f13_M2x6_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LF/lift_horn",
+   "b": "LF/f24_M2x8_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LF/lift_horn",
+   "b": "LF/f25_M2x8_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LF/yaw_bearing",
+   "b": "LF/f08_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/yaw_bearing",
+   "b": "LF/f09_shim_3x5x0.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/yaw_bearing",
+   "b": "LF/f10_spacer_3x5x1.5",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/lift_bearing",
+   "b": "LF/f20_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/lift_bearing",
+   "b": "LF/f21_shim_3x5x0.5",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/lift_bearing",
+   "b": "LF/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f00_M3_insert_short",
+   "b": "LF/f01_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f00_M3_insert_short",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f01_M3x8_csk",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f02_M3_insert_short",
+   "b": "LF/f03_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f02_M3_insert_short",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f03_M3x8_csk",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f03_M3x8_csk",
+   "b": "body/bat_holder",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.25,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f04_M3_insert_short",
+   "b": "LF/f05_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f04_M3_insert_short",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f05_M3x8_csk",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f05_M3x8_csk",
+   "b": "body/face",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.25,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f08_M3x10_button",
+   "b": "LF/f09_shim_3x5x0.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f08_M3x10_button",
+   "b": "LF/f10_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.128,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f08_M3x10_button",
+   "b": "LF/f11_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f10_spacer_3x5x1.5",
+   "b": "LF/f11_M3_insert_short",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f12_M2x6_self_tap",
+   "b": "LF/f13_M2x6_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.402,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f14_M3_insert_short",
+   "b": "LF/f15_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f16_M3_insert_short",
+   "b": "LF/f17_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f20_M3x10_button",
+   "b": "LF/f21_shim_3x5x0.5",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f20_M3x10_button",
+   "b": "LF/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.128,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f20_M3x10_button",
+   "b": "LF/f23_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f22_spacer_3x5x1.5",
+   "b": "LF/f23_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f24_M2x8_self_tap",
+   "b": "LF/f25_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.402,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f26_M3x45_socket",
+   "b": "LF/f27_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LF/f28_M3x45_socket",
+   "b": "LF/f29_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/hip_mount",
+   "b": "LM/coxa",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "designed clearance"
+  },
+  {
+   "a": "LM/hip_mount",
+   "b": "LM/yaw_servo",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LM/hip_mount",
+   "b": "LM/f00_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LM/hip_mount",
+   "b": "LM/f01_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.229,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/hip_mount",
+   "b": "LM/f02_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LM/hip_mount",
+   "b": "LM/f03_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.229,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/hip_mount",
+   "b": "LM/f04_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LM/hip_mount",
+   "b": "LM/f05_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.229,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/hip_mount",
+   "b": "LM/f07_M2x8_self_tap",
+   "overlap_mm3": 0.219,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LM/hip_mount",
+   "b": "LM/f08_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.3,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/hip_mount",
+   "b": "LM/f10_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/hip_mount",
+   "b": "LM/f11_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LM/hip_mount",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LM/coxa_cap",
+   "b": "LM/coxa",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LM/coxa_cap",
+   "b": "LM/yaw_servo",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.618,
+   "status": "designed clearance"
+  },
+  {
+   "a": "LM/coxa_cap",
+   "b": "LM/yaw_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.05,
+   "status": "designed contact"
+  },
+  {
+   "a": "LM/coxa_cap",
+   "b": "LM/f12_M2x6_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/coxa_cap",
+   "b": "LM/f13_M2x6_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/coxa_cap",
+   "b": "LM/f14_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/coxa_cap",
+   "b": "LM/f15_M3x8_csk",
+   "overlap_mm3": 0.007,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/coxa_cap",
+   "b": "LM/f16_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/coxa_cap",
+   "b": "LM/f17_M3x8_csk",
+   "overlap_mm3": 0.007,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/coxa_cap",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.8,
+   "status": "designed clearance"
+  },
+  {
+   "a": "LM/coxa",
+   "b": "LM/femur_pivot",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "designed clearance"
+  },
+  {
+   "a": "LM/coxa",
+   "b": "LM/lift_servo",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LM/coxa",
+   "b": "LM/yaw_bearing",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LM/coxa",
+   "b": "LM/f10_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.999,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/coxa",
+   "b": "LM/f14_M3_insert_short",
+   "overlap_mm3": 16.184,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LM/coxa",
+   "b": "LM/f15_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.528,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/coxa",
+   "b": "LM/f16_M3_insert_short",
+   "overlap_mm3": 16.184,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LM/coxa",
+   "b": "LM/f17_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.528,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/coxa",
+   "b": "LM/f18_M2x8_self_tap",
+   "overlap_mm3": 0.219,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LM/coxa",
+   "b": "LM/f19_M2x8_self_tap",
+   "overlap_mm3": 0.219,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LM/coxa",
+   "b": "LM/f20_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.4,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/coxa",
+   "b": "LM/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/coxa",
+   "b": "LM/f23_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LM/femur_horn",
+   "b": "LM/spider_tibia",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LM/femur_horn",
+   "b": "LM/lift_servo",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.615,
+   "status": "designed clearance"
+  },
+  {
+   "a": "LM/femur_horn",
+   "b": "LM/lift_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.05,
+   "status": "designed clearance"
+  },
+  {
+   "a": "LM/femur_horn",
+   "b": "LM/f24_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/femur_horn",
+   "b": "LM/f25_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/femur_horn",
+   "b": "LM/f26_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/femur_horn",
+   "b": "LM/f28_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/femur_pivot",
+   "b": "LM/spider_tibia",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LM/femur_pivot",
+   "b": "LM/lift_bearing",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LM/femur_pivot",
+   "b": "LM/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.996,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/femur_pivot",
+   "b": "LM/f26_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/femur_pivot",
+   "b": "LM/f27_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/femur_pivot",
+   "b": "LM/f28_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/femur_pivot",
+   "b": "LM/f29_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/spider_tibia",
+   "b": "LM/knee_accent_p",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.1,
+   "status": "designed contact"
+  },
+  {
+   "a": "LM/spider_tibia",
+   "b": "LM/knee_accent_m",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.1,
+   "status": "designed contact"
+  },
+  {
+   "a": "LM/spider_tibia",
+   "b": "LM/foot_cap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LM/spider_tibia",
+   "b": "LM/f26_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/spider_tibia",
+   "b": "LM/f28_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/yaw_servo",
+   "b": "LM/yaw_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LM/yaw_servo",
+   "b": "LM/f06_M2x8_self_tap",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/yaw_servo",
+   "b": "LM/f07_M2x8_self_tap",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/yaw_servo",
+   "b": "LM/f08_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/yaw_servo",
+   "b": "LM/f11_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/lift_servo",
+   "b": "LM/lift_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LM/lift_servo",
+   "b": "LM/f18_M2x8_self_tap",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/lift_servo",
+   "b": "LM/f19_M2x8_self_tap",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/lift_servo",
+   "b": "LM/f20_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 1.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/lift_servo",
+   "b": "LM/f23_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 1.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/yaw_horn",
+   "b": "LM/f12_M2x6_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LM/yaw_horn",
+   "b": "LM/f13_M2x6_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LM/lift_horn",
+   "b": "LM/f24_M2x8_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LM/lift_horn",
+   "b": "LM/f25_M2x8_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LM/yaw_bearing",
+   "b": "LM/f08_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/yaw_bearing",
+   "b": "LM/f09_shim_3x5x0.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/yaw_bearing",
+   "b": "LM/f10_spacer_3x5x1.5",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/lift_bearing",
+   "b": "LM/f20_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/lift_bearing",
+   "b": "LM/f21_shim_3x5x0.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/lift_bearing",
+   "b": "LM/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f00_M3_insert_short",
+   "b": "LM/f01_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f00_M3_insert_short",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f01_M3x8_csk",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f01_M3x8_csk",
+   "b": "body/bat_holder",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.25,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f02_M3_insert_short",
+   "b": "LM/f03_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f02_M3_insert_short",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f03_M3x8_csk",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f03_M3x8_csk",
+   "b": "body/bat_holder",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.25,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f04_M3_insert_short",
+   "b": "LM/f05_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f04_M3_insert_short",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f05_M3x8_csk",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f05_M3x8_csk",
+   "b": "body/bat_holder",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.25,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f08_M3x10_button",
+   "b": "LM/f09_shim_3x5x0.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f08_M3x10_button",
+   "b": "LM/f10_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.128,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f08_M3x10_button",
+   "b": "LM/f11_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f10_spacer_3x5x1.5",
+   "b": "LM/f11_M3_insert_short",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f12_M2x6_self_tap",
+   "b": "LM/f13_M2x6_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.402,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f14_M3_insert_short",
+   "b": "LM/f15_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f16_M3_insert_short",
+   "b": "LM/f17_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f20_M3x10_button",
+   "b": "LM/f21_shim_3x5x0.5",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f20_M3x10_button",
+   "b": "LM/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.128,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f20_M3x10_button",
+   "b": "LM/f23_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f22_spacer_3x5x1.5",
+   "b": "LM/f23_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f24_M2x8_self_tap",
+   "b": "LM/f25_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.402,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f26_M3x45_socket",
+   "b": "LM/f27_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LM/f28_M3x45_socket",
+   "b": "LM/f29_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/hip_mount",
+   "b": "LR/coxa",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "designed clearance"
+  },
+  {
+   "a": "LR/hip_mount",
+   "b": "LR/yaw_servo",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LR/hip_mount",
+   "b": "LR/f00_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LR/hip_mount",
+   "b": "LR/f01_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.229,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/hip_mount",
+   "b": "LR/f02_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LR/hip_mount",
+   "b": "LR/f03_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.229,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/hip_mount",
+   "b": "LR/f04_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LR/hip_mount",
+   "b": "LR/f05_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.229,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/hip_mount",
+   "b": "LR/f07_M2x8_self_tap",
+   "overlap_mm3": 0.219,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LR/hip_mount",
+   "b": "LR/f08_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.3,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/hip_mount",
+   "b": "LR/f10_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/hip_mount",
+   "b": "LR/f11_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LR/hip_mount",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LR/coxa_cap",
+   "b": "LR/coxa",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LR/coxa_cap",
+   "b": "LR/yaw_servo",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.618,
+   "status": "designed clearance"
+  },
+  {
+   "a": "LR/coxa_cap",
+   "b": "LR/yaw_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.05,
+   "status": "designed contact"
+  },
+  {
+   "a": "LR/coxa_cap",
+   "b": "LR/f12_M2x6_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/coxa_cap",
+   "b": "LR/f13_M2x6_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/coxa_cap",
+   "b": "LR/f14_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/coxa_cap",
+   "b": "LR/f15_M3x8_csk",
+   "overlap_mm3": 0.007,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/coxa_cap",
+   "b": "LR/f16_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/coxa_cap",
+   "b": "LR/f17_M3x8_csk",
+   "overlap_mm3": 0.007,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/coxa_cap",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.8,
+   "status": "designed clearance"
+  },
+  {
+   "a": "LR/coxa",
+   "b": "LR/femur_pivot",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "designed clearance"
+  },
+  {
+   "a": "LR/coxa",
+   "b": "LR/lift_servo",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LR/coxa",
+   "b": "LR/yaw_bearing",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LR/coxa",
+   "b": "LR/f10_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.999,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/coxa",
+   "b": "LR/f14_M3_insert_short",
+   "overlap_mm3": 16.184,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LR/coxa",
+   "b": "LR/f15_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.528,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/coxa",
+   "b": "LR/f16_M3_insert_short",
+   "overlap_mm3": 16.184,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LR/coxa",
+   "b": "LR/f17_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.528,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/coxa",
+   "b": "LR/f18_M2x8_self_tap",
+   "overlap_mm3": 0.219,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LR/coxa",
+   "b": "LR/f19_M2x8_self_tap",
+   "overlap_mm3": 0.219,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LR/coxa",
+   "b": "LR/f20_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.4,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/coxa",
+   "b": "LR/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/coxa",
+   "b": "LR/f23_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LR/femur_horn",
+   "b": "LR/spider_tibia",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LR/femur_horn",
+   "b": "LR/lift_servo",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.615,
+   "status": "designed clearance"
+  },
+  {
+   "a": "LR/femur_horn",
+   "b": "LR/lift_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.05,
+   "status": "designed clearance"
+  },
+  {
+   "a": "LR/femur_horn",
+   "b": "LR/f24_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/femur_horn",
+   "b": "LR/f25_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/femur_horn",
+   "b": "LR/f26_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/femur_horn",
+   "b": "LR/f28_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/femur_pivot",
+   "b": "LR/spider_tibia",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LR/femur_pivot",
+   "b": "LR/lift_bearing",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LR/femur_pivot",
+   "b": "LR/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.996,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/femur_pivot",
+   "b": "LR/f26_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/femur_pivot",
+   "b": "LR/f27_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/femur_pivot",
+   "b": "LR/f28_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/femur_pivot",
+   "b": "LR/f29_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/spider_tibia",
+   "b": "LR/knee_accent_p",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.1,
+   "status": "designed contact"
+  },
+  {
+   "a": "LR/spider_tibia",
+   "b": "LR/knee_accent_m",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.1,
+   "status": "designed contact"
+  },
+  {
+   "a": "LR/spider_tibia",
+   "b": "LR/foot_cap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LR/spider_tibia",
+   "b": "LR/f26_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/spider_tibia",
+   "b": "LR/f28_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/yaw_servo",
+   "b": "LR/yaw_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LR/yaw_servo",
+   "b": "LR/f06_M2x8_self_tap",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/yaw_servo",
+   "b": "LR/f07_M2x8_self_tap",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/yaw_servo",
+   "b": "LR/f08_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/yaw_servo",
+   "b": "LR/f11_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/lift_servo",
+   "b": "LR/lift_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "LR/lift_servo",
+   "b": "LR/f18_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/lift_servo",
+   "b": "LR/f19_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/lift_servo",
+   "b": "LR/f20_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 1.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/lift_servo",
+   "b": "LR/f23_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 1.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/yaw_horn",
+   "b": "LR/f12_M2x6_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LR/yaw_horn",
+   "b": "LR/f13_M2x6_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LR/lift_horn",
+   "b": "LR/f24_M2x8_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LR/lift_horn",
+   "b": "LR/f25_M2x8_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "LR/yaw_bearing",
+   "b": "LR/f08_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/yaw_bearing",
+   "b": "LR/f09_shim_3x5x0.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/yaw_bearing",
+   "b": "LR/f10_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/lift_bearing",
+   "b": "LR/f20_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/lift_bearing",
+   "b": "LR/f21_shim_3x5x0.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/lift_bearing",
+   "b": "LR/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f00_M3_insert_short",
+   "b": "LR/f01_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f00_M3_insert_short",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f01_M3x8_csk",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f01_M3x8_csk",
+   "b": "body/bat_holder",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.25,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f02_M3_insert_short",
+   "b": "LR/f03_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f02_M3_insert_short",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f03_M3x8_csk",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f04_M3_insert_short",
+   "b": "LR/f05_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f04_M3_insert_short",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f05_M3x8_csk",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f08_M3x10_button",
+   "b": "LR/f09_shim_3x5x0.5",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f08_M3x10_button",
+   "b": "LR/f10_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.128,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f08_M3x10_button",
+   "b": "LR/f11_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f10_spacer_3x5x1.5",
+   "b": "LR/f11_M3_insert_short",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f12_M2x6_self_tap",
+   "b": "LR/f13_M2x6_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.402,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f14_M3_insert_short",
+   "b": "LR/f15_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f16_M3_insert_short",
+   "b": "LR/f17_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f20_M3x10_button",
+   "b": "LR/f21_shim_3x5x0.5",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f20_M3x10_button",
+   "b": "LR/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.128,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f20_M3x10_button",
+   "b": "LR/f23_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f22_spacer_3x5x1.5",
+   "b": "LR/f23_M3_insert_short",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f24_M2x8_self_tap",
+   "b": "LR/f25_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.402,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f26_M3x45_socket",
+   "b": "LR/f27_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "LR/f28_M3x45_socket",
+   "b": "LR/f29_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/hip_mount",
+   "b": "RF/coxa",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "designed clearance"
+  },
+  {
+   "a": "RF/hip_mount",
+   "b": "RF/yaw_servo",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RF/hip_mount",
+   "b": "RF/f00_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RF/hip_mount",
+   "b": "RF/f01_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.229,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/hip_mount",
+   "b": "RF/f02_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RF/hip_mount",
+   "b": "RF/f03_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.229,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/hip_mount",
+   "b": "RF/f04_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RF/hip_mount",
+   "b": "RF/f05_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.229,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/hip_mount",
+   "b": "RF/f07_M2x8_self_tap",
+   "overlap_mm3": 0.219,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RF/hip_mount",
+   "b": "RF/f08_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.3,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/hip_mount",
+   "b": "RF/f10_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/hip_mount",
+   "b": "RF/f11_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RF/hip_mount",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RF/coxa_cap",
+   "b": "RF/coxa",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RF/coxa_cap",
+   "b": "RF/yaw_servo",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.618,
+   "status": "designed clearance"
+  },
+  {
+   "a": "RF/coxa_cap",
+   "b": "RF/yaw_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.05,
+   "status": "designed contact"
+  },
+  {
+   "a": "RF/coxa_cap",
+   "b": "RF/f12_M2x6_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/coxa_cap",
+   "b": "RF/f13_M2x6_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/coxa_cap",
+   "b": "RF/f14_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/coxa_cap",
+   "b": "RF/f15_M3x8_csk",
+   "overlap_mm3": 0.007,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/coxa_cap",
+   "b": "RF/f16_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/coxa_cap",
+   "b": "RF/f17_M3x8_csk",
+   "overlap_mm3": 0.007,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/coxa_cap",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.8,
+   "status": "designed clearance"
+  },
+  {
+   "a": "RF/coxa",
+   "b": "RF/femur_pivot",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "designed clearance"
+  },
+  {
+   "a": "RF/coxa",
+   "b": "RF/lift_servo",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RF/coxa",
+   "b": "RF/yaw_bearing",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RF/coxa",
+   "b": "RF/f10_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.999,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/coxa",
+   "b": "RF/f14_M3_insert_short",
+   "overlap_mm3": 16.184,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RF/coxa",
+   "b": "RF/f15_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.528,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/coxa",
+   "b": "RF/f16_M3_insert_short",
+   "overlap_mm3": 16.184,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RF/coxa",
+   "b": "RF/f17_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.528,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/coxa",
+   "b": "RF/f18_M2x8_self_tap",
+   "overlap_mm3": 0.219,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RF/coxa",
+   "b": "RF/f19_M2x8_self_tap",
+   "overlap_mm3": 0.219,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RF/coxa",
+   "b": "RF/f20_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.4,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/coxa",
+   "b": "RF/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/coxa",
+   "b": "RF/f23_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RF/femur_horn",
+   "b": "RF/spider_tibia",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RF/femur_horn",
+   "b": "RF/lift_servo",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.615,
+   "status": "designed clearance"
+  },
+  {
+   "a": "RF/femur_horn",
+   "b": "RF/lift_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.05,
+   "status": "designed clearance"
+  },
+  {
+   "a": "RF/femur_horn",
+   "b": "RF/f24_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/femur_horn",
+   "b": "RF/f25_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/femur_horn",
+   "b": "RF/f26_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/femur_horn",
+   "b": "RF/f28_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/femur_pivot",
+   "b": "RF/spider_tibia",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RF/femur_pivot",
+   "b": "RF/lift_bearing",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RF/femur_pivot",
+   "b": "RF/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.996,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/femur_pivot",
+   "b": "RF/f26_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/femur_pivot",
+   "b": "RF/f27_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/femur_pivot",
+   "b": "RF/f28_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/femur_pivot",
+   "b": "RF/f29_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/spider_tibia",
+   "b": "RF/knee_accent_p",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.1,
+   "status": "designed contact"
+  },
+  {
+   "a": "RF/spider_tibia",
+   "b": "RF/knee_accent_m",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.1,
+   "status": "designed contact"
+  },
+  {
+   "a": "RF/spider_tibia",
+   "b": "RF/foot_cap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RF/spider_tibia",
+   "b": "RF/f26_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/spider_tibia",
+   "b": "RF/f28_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/yaw_servo",
+   "b": "RF/yaw_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RF/yaw_servo",
+   "b": "RF/f06_M2x8_self_tap",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/yaw_servo",
+   "b": "RF/f07_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/yaw_servo",
+   "b": "RF/f08_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/yaw_servo",
+   "b": "RF/f11_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/lift_servo",
+   "b": "RF/lift_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RF/lift_servo",
+   "b": "RF/f18_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/lift_servo",
+   "b": "RF/f19_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/lift_servo",
+   "b": "RF/f23_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 1.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/yaw_horn",
+   "b": "RF/f12_M2x6_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RF/yaw_horn",
+   "b": "RF/f13_M2x6_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RF/lift_horn",
+   "b": "RF/f24_M2x8_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RF/lift_horn",
+   "b": "RF/f25_M2x8_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RF/yaw_bearing",
+   "b": "RF/f08_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/yaw_bearing",
+   "b": "RF/f09_shim_3x5x0.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/yaw_bearing",
+   "b": "RF/f10_spacer_3x5x1.5",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/lift_bearing",
+   "b": "RF/f20_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/lift_bearing",
+   "b": "RF/f21_shim_3x5x0.5",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/lift_bearing",
+   "b": "RF/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f00_M3_insert_short",
+   "b": "RF/f01_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f00_M3_insert_short",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f01_M3x8_csk",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f02_M3_insert_short",
+   "b": "RF/f03_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f02_M3_insert_short",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f03_M3x8_csk",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f04_M3_insert_short",
+   "b": "RF/f05_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f04_M3_insert_short",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f05_M3x8_csk",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f05_M3x8_csk",
+   "b": "body/face",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.25,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f08_M3x10_button",
+   "b": "RF/f09_shim_3x5x0.5",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f08_M3x10_button",
+   "b": "RF/f10_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.128,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f08_M3x10_button",
+   "b": "RF/f11_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f10_spacer_3x5x1.5",
+   "b": "RF/f11_M3_insert_short",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f12_M2x6_self_tap",
+   "b": "RF/f13_M2x6_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.402,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f14_M3_insert_short",
+   "b": "RF/f15_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f16_M3_insert_short",
+   "b": "RF/f17_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f20_M3x10_button",
+   "b": "RF/f21_shim_3x5x0.5",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f20_M3x10_button",
+   "b": "RF/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.128,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f20_M3x10_button",
+   "b": "RF/f23_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f22_spacer_3x5x1.5",
+   "b": "RF/f23_M3_insert_short",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f24_M2x8_self_tap",
+   "b": "RF/f25_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.402,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f26_M3x45_socket",
+   "b": "RF/f27_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RF/f28_M3x45_socket",
+   "b": "RF/f29_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/hip_mount",
+   "b": "RM/coxa",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "designed clearance"
+  },
+  {
+   "a": "RM/hip_mount",
+   "b": "RM/yaw_servo",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RM/hip_mount",
+   "b": "RM/f00_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RM/hip_mount",
+   "b": "RM/f01_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.229,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/hip_mount",
+   "b": "RM/f02_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RM/hip_mount",
+   "b": "RM/f03_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.229,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/hip_mount",
+   "b": "RM/f04_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RM/hip_mount",
+   "b": "RM/f05_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.229,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/hip_mount",
+   "b": "RM/f07_M2x8_self_tap",
+   "overlap_mm3": 0.219,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RM/hip_mount",
+   "b": "RM/f08_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.3,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/hip_mount",
+   "b": "RM/f10_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/hip_mount",
+   "b": "RM/f11_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RM/hip_mount",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RM/coxa_cap",
+   "b": "RM/coxa",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RM/coxa_cap",
+   "b": "RM/yaw_servo",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.618,
+   "status": "designed clearance"
+  },
+  {
+   "a": "RM/coxa_cap",
+   "b": "RM/yaw_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.05,
+   "status": "designed contact"
+  },
+  {
+   "a": "RM/coxa_cap",
+   "b": "RM/f12_M2x6_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/coxa_cap",
+   "b": "RM/f13_M2x6_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/coxa_cap",
+   "b": "RM/f14_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/coxa_cap",
+   "b": "RM/f15_M3x8_csk",
+   "overlap_mm3": 0.007,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/coxa_cap",
+   "b": "RM/f16_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/coxa_cap",
+   "b": "RM/f17_M3x8_csk",
+   "overlap_mm3": 0.007,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/coxa_cap",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.8,
+   "status": "designed clearance"
+  },
+  {
+   "a": "RM/coxa",
+   "b": "RM/femur_pivot",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "designed clearance"
+  },
+  {
+   "a": "RM/coxa",
+   "b": "RM/lift_servo",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RM/coxa",
+   "b": "RM/yaw_bearing",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RM/coxa",
+   "b": "RM/f10_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.999,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/coxa",
+   "b": "RM/f14_M3_insert_short",
+   "overlap_mm3": 16.184,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RM/coxa",
+   "b": "RM/f15_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.528,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/coxa",
+   "b": "RM/f16_M3_insert_short",
+   "overlap_mm3": 16.184,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RM/coxa",
+   "b": "RM/f17_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.528,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/coxa",
+   "b": "RM/f18_M2x8_self_tap",
+   "overlap_mm3": 0.219,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RM/coxa",
+   "b": "RM/f19_M2x8_self_tap",
+   "overlap_mm3": 0.219,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RM/coxa",
+   "b": "RM/f20_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.4,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/coxa",
+   "b": "RM/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/coxa",
+   "b": "RM/f23_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RM/femur_horn",
+   "b": "RM/spider_tibia",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RM/femur_horn",
+   "b": "RM/lift_servo",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.615,
+   "status": "designed clearance"
+  },
+  {
+   "a": "RM/femur_horn",
+   "b": "RM/lift_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.05,
+   "status": "designed clearance"
+  },
+  {
+   "a": "RM/femur_horn",
+   "b": "RM/f24_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/femur_horn",
+   "b": "RM/f25_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/femur_horn",
+   "b": "RM/f26_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/femur_horn",
+   "b": "RM/f28_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/femur_pivot",
+   "b": "RM/spider_tibia",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RM/femur_pivot",
+   "b": "RM/lift_bearing",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RM/femur_pivot",
+   "b": "RM/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.996,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/femur_pivot",
+   "b": "RM/f26_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/femur_pivot",
+   "b": "RM/f27_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/femur_pivot",
+   "b": "RM/f28_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/femur_pivot",
+   "b": "RM/f29_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/spider_tibia",
+   "b": "RM/knee_accent_p",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.1,
+   "status": "designed contact"
+  },
+  {
+   "a": "RM/spider_tibia",
+   "b": "RM/knee_accent_m",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.1,
+   "status": "designed contact"
+  },
+  {
+   "a": "RM/spider_tibia",
+   "b": "RM/foot_cap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RM/spider_tibia",
+   "b": "RM/f26_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/spider_tibia",
+   "b": "RM/f28_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/yaw_servo",
+   "b": "RM/yaw_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RM/yaw_servo",
+   "b": "RM/f06_M2x8_self_tap",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/yaw_servo",
+   "b": "RM/f07_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/yaw_servo",
+   "b": "RM/f08_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/yaw_servo",
+   "b": "RM/f11_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/lift_servo",
+   "b": "RM/lift_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RM/lift_servo",
+   "b": "RM/f18_M2x8_self_tap",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/lift_servo",
+   "b": "RM/f19_M2x8_self_tap",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/yaw_horn",
+   "b": "RM/f12_M2x6_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RM/yaw_horn",
+   "b": "RM/f13_M2x6_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RM/lift_horn",
+   "b": "RM/f24_M2x8_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RM/lift_horn",
+   "b": "RM/f25_M2x8_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RM/yaw_bearing",
+   "b": "RM/f08_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/yaw_bearing",
+   "b": "RM/f09_shim_3x5x0.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/yaw_bearing",
+   "b": "RM/f10_spacer_3x5x1.5",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/lift_bearing",
+   "b": "RM/f20_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/lift_bearing",
+   "b": "RM/f21_shim_3x5x0.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/lift_bearing",
+   "b": "RM/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f00_M3_insert_short",
+   "b": "RM/f01_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f00_M3_insert_short",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f01_M3x8_csk",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f02_M3_insert_short",
+   "b": "RM/f03_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f02_M3_insert_short",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f03_M3x8_csk",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f04_M3_insert_short",
+   "b": "RM/f05_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f04_M3_insert_short",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f05_M3x8_csk",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f08_M3x10_button",
+   "b": "RM/f09_shim_3x5x0.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f08_M3x10_button",
+   "b": "RM/f10_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.128,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f08_M3x10_button",
+   "b": "RM/f11_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f10_spacer_3x5x1.5",
+   "b": "RM/f11_M3_insert_short",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f12_M2x6_self_tap",
+   "b": "RM/f13_M2x6_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.402,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f14_M3_insert_short",
+   "b": "RM/f15_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f16_M3_insert_short",
+   "b": "RM/f17_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f20_M3x10_button",
+   "b": "RM/f21_shim_3x5x0.5",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f20_M3x10_button",
+   "b": "RM/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.128,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f20_M3x10_button",
+   "b": "RM/f23_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f22_spacer_3x5x1.5",
+   "b": "RM/f23_M3_insert_short",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f24_M2x8_self_tap",
+   "b": "RM/f25_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.402,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f26_M3x45_socket",
+   "b": "RM/f27_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RM/f28_M3x45_socket",
+   "b": "RM/f29_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/hip_mount",
+   "b": "RR/coxa",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "designed clearance"
+  },
+  {
+   "a": "RR/hip_mount",
+   "b": "RR/yaw_servo",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RR/hip_mount",
+   "b": "RR/f00_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RR/hip_mount",
+   "b": "RR/f01_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.229,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/hip_mount",
+   "b": "RR/f02_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RR/hip_mount",
+   "b": "RR/f03_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.229,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/hip_mount",
+   "b": "RR/f04_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RR/hip_mount",
+   "b": "RR/f05_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.229,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/hip_mount",
+   "b": "RR/f07_M2x8_self_tap",
+   "overlap_mm3": 0.219,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RR/hip_mount",
+   "b": "RR/f08_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.3,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/hip_mount",
+   "b": "RR/f10_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/hip_mount",
+   "b": "RR/f11_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RR/hip_mount",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RR/coxa_cap",
+   "b": "RR/coxa",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RR/coxa_cap",
+   "b": "RR/yaw_servo",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.618,
+   "status": "designed clearance"
+  },
+  {
+   "a": "RR/coxa_cap",
+   "b": "RR/yaw_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.05,
+   "status": "designed contact"
+  },
+  {
+   "a": "RR/coxa_cap",
+   "b": "RR/f12_M2x6_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/coxa_cap",
+   "b": "RR/f13_M2x6_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/coxa_cap",
+   "b": "RR/f14_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/coxa_cap",
+   "b": "RR/f15_M3x8_csk",
+   "overlap_mm3": 0.007,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/coxa_cap",
+   "b": "RR/f16_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/coxa_cap",
+   "b": "RR/f17_M3x8_csk",
+   "overlap_mm3": 0.007,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/coxa_cap",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.8,
+   "status": "designed clearance"
+  },
+  {
+   "a": "RR/coxa",
+   "b": "RR/femur_pivot",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "designed clearance"
+  },
+  {
+   "a": "RR/coxa",
+   "b": "RR/lift_servo",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RR/coxa",
+   "b": "RR/yaw_bearing",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RR/coxa",
+   "b": "RR/f10_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.999,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/coxa",
+   "b": "RR/f14_M3_insert_short",
+   "overlap_mm3": 16.184,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RR/coxa",
+   "b": "RR/f15_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.528,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/coxa",
+   "b": "RR/f16_M3_insert_short",
+   "overlap_mm3": 16.184,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RR/coxa",
+   "b": "RR/f17_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.528,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/coxa",
+   "b": "RR/f18_M2x8_self_tap",
+   "overlap_mm3": 0.219,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RR/coxa",
+   "b": "RR/f19_M2x8_self_tap",
+   "overlap_mm3": 0.219,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RR/coxa",
+   "b": "RR/f20_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.4,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/coxa",
+   "b": "RR/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/coxa",
+   "b": "RR/f23_M3_insert_short",
+   "overlap_mm3": 13.927,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RR/femur_horn",
+   "b": "RR/spider_tibia",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RR/femur_horn",
+   "b": "RR/lift_servo",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.615,
+   "status": "designed clearance"
+  },
+  {
+   "a": "RR/femur_horn",
+   "b": "RR/lift_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.05,
+   "status": "designed clearance"
+  },
+  {
+   "a": "RR/femur_horn",
+   "b": "RR/f24_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/femur_horn",
+   "b": "RR/f25_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/femur_horn",
+   "b": "RR/f26_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/femur_horn",
+   "b": "RR/f28_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/femur_pivot",
+   "b": "RR/spider_tibia",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RR/femur_pivot",
+   "b": "RR/lift_bearing",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RR/femur_pivot",
+   "b": "RR/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.996,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/femur_pivot",
+   "b": "RR/f26_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/femur_pivot",
+   "b": "RR/f27_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/femur_pivot",
+   "b": "RR/f28_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/femur_pivot",
+   "b": "RR/f29_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/spider_tibia",
+   "b": "RR/knee_accent_p",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.1,
+   "status": "designed contact"
+  },
+  {
+   "a": "RR/spider_tibia",
+   "b": "RR/knee_accent_m",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.1,
+   "status": "designed contact"
+  },
+  {
+   "a": "RR/spider_tibia",
+   "b": "RR/foot_cap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RR/spider_tibia",
+   "b": "RR/f26_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/spider_tibia",
+   "b": "RR/f28_M3x45_socket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.228,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/yaw_servo",
+   "b": "RR/yaw_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RR/yaw_servo",
+   "b": "RR/f06_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/yaw_servo",
+   "b": "RR/f07_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/yaw_servo",
+   "b": "RR/f08_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/yaw_servo",
+   "b": "RR/f11_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/lift_servo",
+   "b": "RR/lift_horn",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "RR/lift_servo",
+   "b": "RR/f18_M2x8_self_tap",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/lift_servo",
+   "b": "RR/f19_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/lift_servo",
+   "b": "RR/f23_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 1.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/yaw_horn",
+   "b": "RR/f12_M2x6_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RR/yaw_horn",
+   "b": "RR/f13_M2x6_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RR/lift_horn",
+   "b": "RR/f24_M2x8_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RR/lift_horn",
+   "b": "RR/f25_M2x8_self_tap",
+   "overlap_mm3": 4.573,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "RR/yaw_bearing",
+   "b": "RR/f08_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/yaw_bearing",
+   "b": "RR/f09_shim_3x5x0.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/yaw_bearing",
+   "b": "RR/f10_spacer_3x5x1.5",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/lift_bearing",
+   "b": "RR/f20_M3x10_button",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/lift_bearing",
+   "b": "RR/f21_shim_3x5x0.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/lift_bearing",
+   "b": "RR/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f00_M3_insert_short",
+   "b": "RR/f01_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f00_M3_insert_short",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f01_M3x8_csk",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f02_M3_insert_short",
+   "b": "RR/f03_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f02_M3_insert_short",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f03_M3x8_csk",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f04_M3_insert_short",
+   "b": "RR/f05_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f04_M3_insert_short",
+   "b": "body/tray",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f05_M3x8_csk",
+   "b": "body/tray",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f08_M3x10_button",
+   "b": "RR/f09_shim_3x5x0.5",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f08_M3x10_button",
+   "b": "RR/f10_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.128,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f08_M3x10_button",
+   "b": "RR/f11_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f10_spacer_3x5x1.5",
+   "b": "RR/f11_M3_insert_short",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f12_M2x6_self_tap",
+   "b": "RR/f13_M2x6_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.402,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f14_M3_insert_short",
+   "b": "RR/f15_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f16_M3_insert_short",
+   "b": "RR/f17_M3x8_csk",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f20_M3x10_button",
+   "b": "RR/f21_shim_3x5x0.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f20_M3x10_button",
+   "b": "RR/f22_spacer_3x5x1.5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.128,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f20_M3x10_button",
+   "b": "RR/f23_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.03,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f22_spacer_3x5x1.5",
+   "b": "RR/f23_M3_insert_short",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f24_M2x8_self_tap",
+   "b": "RR/f25_M2x8_self_tap",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.402,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f26_M3x45_socket",
+   "b": "RR/f27_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "RR/f28_M3x45_socket",
+   "b": "RR/f29_M3_nyloc",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.028,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "body/tray",
+   "b": "body/shell",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.149,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/tray",
+   "b": "body/face",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/tray",
+   "b": "body/tof_frame_L",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/tray",
+   "b": "body/tof_frame_R",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/tray",
+   "b": "body/tof_frame_B",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/tray",
+   "b": "body/pi5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/tray",
+   "b": "body/oled",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.1,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/tray",
+   "b": "body/bat_holder",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/tray",
+   "b": "body/tof_L",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/tray",
+   "b": "body/tof_R",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/tray",
+   "b": "body/tof_B",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/tray",
+   "b": "body/f000_M2.5x8_socket",
+   "overlap_mm3": 5.89,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "body/tray",
+   "b": "body/f001_M2.5x8_socket",
+   "overlap_mm3": 5.89,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "body/tray",
+   "b": "body/f002_M2.5x8_socket",
+   "overlap_mm3": 5.89,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "body/tray",
+   "b": "body/f003_M2.5x8_socket",
+   "overlap_mm3": 5.89,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "body/shell",
+   "b": "body/face",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/shell",
+   "b": "body/strip",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.093,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/shell",
+   "b": "body/rear_bar",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.087,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/shell",
+   "b": "body/vent_L",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.1,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/shell",
+   "b": "body/vent_R",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.1,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/shell",
+   "b": "body/rvent_L",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.1,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/shell",
+   "b": "body/rvent_R",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.1,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/shell",
+   "b": "body/pi5",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.731,
+   "status": "designed clearance"
+  },
+  {
+   "a": "body/shell",
+   "b": "body/oled",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.882,
+   "status": "designed clearance"
+  },
+  {
+   "a": "body/shell",
+   "b": "body/tof_L",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "designed clearance"
+  },
+  {
+   "a": "body/shell",
+   "b": "body/tof_R",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "designed clearance"
+  },
+  {
+   "a": "body/shell",
+   "b": "body/tof_B",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "designed clearance"
+  },
+  {
+   "a": "body/face",
+   "b": "body/vent_L",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed clearance"
+  },
+  {
+   "a": "body/face",
+   "b": "body/vent_R",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed clearance"
+  },
+  {
+   "a": "body/face",
+   "b": "body/oled",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.06,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/face",
+   "b": "body/cam_L",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/face",
+   "b": "body/cam_R",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed contact"
+  },
+  {
+   "a": "body/vent_L",
+   "b": "body/cam_L",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed clearance"
+  },
+  {
+   "a": "body/vent_R",
+   "b": "body/cam_R",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "status": "designed clearance"
+  },
+  {
+   "a": "body/pi5",
+   "b": "body/cam_L",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "designed clearance"
+  },
+  {
+   "a": "body/pi5",
+   "b": "body/cam_R",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.5,
+   "status": "designed clearance"
+  },
+  {
+   "a": "body/pi5",
+   "b": "body/f000_M2.5x8_socket",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "body/pi5",
+   "b": "body/f001_M2.5x8_socket",
+   "overlap_mm3": -0.0,
+   "gap_mm": 0.0,
+   "status": "fastener stack contact"
+  },
+  {
+   "a": "body/pi5",
+   "b": "body/f002_M2.5x8_socket",
+   "overlap_mm3": 0.859,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "body/pi5",
+   "b": "body/f003_M2.5x8_socket",
+   "overlap_mm3": 0.859,
+   "gap_mm": 0.0,
+   "status": "designed engagement"
+  },
+  {
+   "a": "body/cam_L",
+   "b": "body/bat_holder",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.6,
+   "status": "designed clearance"
+  },
+  {
+   "a": "body/bat_holder",
+   "b": "body/cell",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.053,
+   "status": "designed contact"
+  }
+ ],
+ "sweep": [
+  {
+   "leg": "LF",
+   "moving": "coxa group",
+   "against": "body + other pods",
+   "yaw_range": [
+    -70.0,
+    70.0
+   ],
+   "min_gap_mm": 0.8,
+   "at_yaw_lift": [
+    -70,
+    0.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "LF",
+   "moving": "coxa group",
+   "against": "own hip_mount+servo",
+   "yaw_range": [
+    -70.0,
+    70.0
+   ],
+   "min_gap_mm": 0.0,
+   "at_yaw_lift": [
+    -70,
+    0.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "LF",
+   "moving": "leg group",
+   "against": "body + other pods",
+   "yaw_range": [
+    -70.0,
+    70.0
+   ],
+   "min_gap_mm": 3.0,
+   "at_yaw_lift": [
+    -70,
+    -30.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "LF",
+   "moving": "leg group",
+   "against": "own hip_mount+servo",
+   "yaw_range": [
+    -70.0,
+    70.0
+   ],
+   "min_gap_mm": 3.0,
+   "at_yaw_lift": [
+    -70,
+    -30.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "LF",
+   "moving": "leg group",
+   "against": "own coxa+servo",
+   "yaw_range": [
+    -70.0,
+    70.0
+   ],
+   "min_gap_mm": 0.0,
+   "at_yaw_lift": [
+    0,
+    -30.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "LM",
+   "moving": "coxa group",
+   "against": "body + other pods",
+   "yaw_range": [
+    -45.0,
+    45.0
+   ],
+   "min_gap_mm": 0.8,
+   "at_yaw_lift": [
+    -45,
+    0.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "LM",
+   "moving": "coxa group",
+   "against": "own hip_mount+servo",
+   "yaw_range": [
+    -45.0,
+    45.0
+   ],
+   "min_gap_mm": 0.0,
+   "at_yaw_lift": [
+    -45,
+    0.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "LM",
+   "moving": "leg group",
+   "against": "body + other pods",
+   "yaw_range": [
+    -45.0,
+    45.0
+   ],
+   "min_gap_mm": 0.8,
+   "at_yaw_lift": [
+    45,
+    68.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "LM",
+   "moving": "leg group",
+   "against": "own hip_mount+servo",
+   "yaw_range": [
+    -45.0,
+    45.0
+   ],
+   "min_gap_mm": 3.0,
+   "at_yaw_lift": [
+    -45,
+    -30.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "LM",
+   "moving": "leg group",
+   "against": "own coxa+servo",
+   "yaw_range": [
+    -45.0,
+    45.0
+   ],
+   "min_gap_mm": 0.0,
+   "at_yaw_lift": [
+    0,
+    -30.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "LR",
+   "moving": "coxa group",
+   "against": "body + other pods",
+   "yaw_range": [
+    -70.0,
+    70.0
+   ],
+   "min_gap_mm": 0.8,
+   "at_yaw_lift": [
+    -70,
+    0.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "LR",
+   "moving": "coxa group",
+   "against": "own hip_mount+servo",
+   "yaw_range": [
+    -70.0,
+    70.0
+   ],
+   "min_gap_mm": 0.0,
+   "at_yaw_lift": [
+    -70,
+    0.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "LR",
+   "moving": "leg group",
+   "against": "body + other pods",
+   "yaw_range": [
+    -70.0,
+    70.0
+   ],
+   "min_gap_mm": 3.0,
+   "at_yaw_lift": [
+    -70,
+    -30.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "LR",
+   "moving": "leg group",
+   "against": "own hip_mount+servo",
+   "yaw_range": [
+    -70.0,
+    70.0
+   ],
+   "min_gap_mm": 3.0,
+   "at_yaw_lift": [
+    -70,
+    -30.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "LR",
+   "moving": "leg group",
+   "against": "own coxa+servo",
+   "yaw_range": [
+    -70.0,
+    70.0
+   ],
+   "min_gap_mm": 0.0,
+   "at_yaw_lift": [
+    0,
+    -30.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "RF",
+   "moving": "coxa group",
+   "against": "body + other pods",
+   "yaw_range": [
+    -70.0,
+    70.0
+   ],
+   "min_gap_mm": 0.8,
+   "at_yaw_lift": [
+    -70,
+    0.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "RF",
+   "moving": "coxa group",
+   "against": "own hip_mount+servo",
+   "yaw_range": [
+    -70.0,
+    70.0
+   ],
+   "min_gap_mm": 0.0,
+   "at_yaw_lift": [
+    -70,
+    0.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "RF",
+   "moving": "leg group",
+   "against": "body + other pods",
+   "yaw_range": [
+    -70.0,
+    70.0
+   ],
+   "min_gap_mm": 3.0,
+   "at_yaw_lift": [
+    -70,
+    -30.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "RF",
+   "moving": "leg group",
+   "against": "own hip_mount+servo",
+   "yaw_range": [
+    -70.0,
+    70.0
+   ],
+   "min_gap_mm": 3.0,
+   "at_yaw_lift": [
+    -70,
+    -30.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "RF",
+   "moving": "leg group",
+   "against": "own coxa+servo",
+   "yaw_range": [
+    -70.0,
+    70.0
+   ],
+   "min_gap_mm": 0.0,
+   "at_yaw_lift": [
+    0,
+    -30.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "RM",
+   "moving": "coxa group",
+   "against": "body + other pods",
+   "yaw_range": [
+    -45.0,
+    45.0
+   ],
+   "min_gap_mm": 0.8,
+   "at_yaw_lift": [
+    -45,
+    0.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "RM",
+   "moving": "coxa group",
+   "against": "own hip_mount+servo",
+   "yaw_range": [
+    -45.0,
+    45.0
+   ],
+   "min_gap_mm": 0.0,
+   "at_yaw_lift": [
+    -45,
+    0.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "RM",
+   "moving": "leg group",
+   "against": "body + other pods",
+   "yaw_range": [
+    -45.0,
+    45.0
+   ],
+   "min_gap_mm": 0.8,
+   "at_yaw_lift": [
+    -45,
+    68.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "RM",
+   "moving": "leg group",
+   "against": "own hip_mount+servo",
+   "yaw_range": [
+    -45.0,
+    45.0
+   ],
+   "min_gap_mm": 3.0,
+   "at_yaw_lift": [
+    -45,
+    -30.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "RM",
+   "moving": "leg group",
+   "against": "own coxa+servo",
+   "yaw_range": [
+    -45.0,
+    45.0
+   ],
+   "min_gap_mm": 0.0,
+   "at_yaw_lift": [
+    0,
+    -30.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "RR",
+   "moving": "coxa group",
+   "against": "body + other pods",
+   "yaw_range": [
+    -70.0,
+    70.0
+   ],
+   "min_gap_mm": 0.8,
+   "at_yaw_lift": [
+    -70,
+    0.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "RR",
+   "moving": "coxa group",
+   "against": "own hip_mount+servo",
+   "yaw_range": [
+    -70.0,
+    70.0
+   ],
+   "min_gap_mm": 0.0,
+   "at_yaw_lift": [
+    -70,
+    0.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "RR",
+   "moving": "leg group",
+   "against": "body + other pods",
+   "yaw_range": [
+    -70.0,
+    70.0
+   ],
+   "min_gap_mm": 3.0,
+   "at_yaw_lift": [
+    -70,
+    -30.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "RR",
+   "moving": "leg group",
+   "against": "own hip_mount+servo",
+   "yaw_range": [
+    -70.0,
+    70.0
+   ],
+   "min_gap_mm": 3.0,
+   "at_yaw_lift": [
+    -70,
+    -30.0
+   ],
+   "overlap_mm3": 0.0
+  },
+  {
+   "leg": "RR",
+   "moving": "leg group",
+   "against": "own coxa+servo",
+   "yaw_range": [
+    -70.0,
+    70.0
+   ],
+   "min_gap_mm": 0.0,
+   "at_yaw_lift": [
+    0,
+    -30.0
+   ],
+   "overlap_mm3": 0.0
+  }
+ ],
+ "yaw_limits": [
+  {
+   "leg": "LF",
+   "lift": -30.0,
+   "free_yaw": [
+    -70,
+    70
+   ],
+   "first_hit": [
+    null,
+    null
+   ]
+  },
+  {
+   "leg": "LF",
+   "lift": 0.0,
+   "free_yaw": [
+    -70,
+    70
+   ],
+   "first_hit": [
+    null,
+    null
+   ]
+  },
+  {
+   "leg": "LF",
+   "lift": 20.0,
+   "free_yaw": [
+    -70,
+    70
+   ],
+   "first_hit": [
+    null,
+    null
+   ]
+  },
+  {
+   "leg": "LF",
+   "lift": 45.0,
+   "free_yaw": [
+    -70,
+    70
+   ],
+   "first_hit": [
+    null,
+    null
+   ]
+  },
+  {
+   "leg": "LF",
+   "lift": 68.0,
+   "free_yaw": [
+    -70,
+    70
+   ],
+   "first_hit": [
+    null,
+    null
+   ]
+  },
+  {
+   "leg": "LM",
+   "lift": -30.0,
+   "free_yaw": [
+    -55,
+    55
+   ],
+   "first_hit": [
+    "LF/hip_mount",
+    "LR/hip_mount"
+   ]
+  },
+  {
+   "leg": "LM",
+   "lift": 0.0,
+   "free_yaw": [
+    -55,
+    55
+   ],
+   "first_hit": [
+    "LF/hip_mount",
+    "LR/hip_mount"
+   ]
+  },
+  {
+   "leg": "LM",
+   "lift": 20.0,
+   "free_yaw": [
+    -55,
+    55
+   ],
+   "first_hit": [
+    "LF/hip_mount",
+    "LR/hip_mount"
+   ]
+  },
+  {
+   "leg": "LM",
+   "lift": 45.0,
+   "free_yaw": [
+    -55,
+    55
+   ],
+   "first_hit": [
+    "LF/hip_mount",
+    "LR/hip_mount"
+   ]
+  },
+  {
+   "leg": "LM",
+   "lift": 68.0,
+   "free_yaw": [
+    -45,
+    45
+   ],
+   "first_hit": [
+    "body/tray",
+    "body/tray"
+   ]
+  },
+  {
+   "leg": "LR",
+   "lift": -30.0,
+   "free_yaw": [
+    -70,
+    70
+   ],
+   "first_hit": [
+    null,
+    null
+   ]
+  },
+  {
+   "leg": "LR",
+   "lift": 0.0,
+   "free_yaw": [
+    -70,
+    70
+   ],
+   "first_hit": [
+    null,
+    null
+   ]
+  },
+  {
+   "leg": "LR",
+   "lift": 20.0,
+   "free_yaw": [
+    -70,
+    70
+   ],
+   "first_hit": [
+    null,
+    null
+   ]
+  },
+  {
+   "leg": "LR",
+   "lift": 45.0,
+   "free_yaw": [
+    -70,
+    70
+   ],
+   "first_hit": [
+    null,
+    null
+   ]
+  },
+  {
+   "leg": "LR",
+   "lift": 68.0,
+   "free_yaw": [
+    -70,
+    70
+   ],
+   "first_hit": [
+    null,
+    null
+   ]
+  },
+  {
+   "leg": "RF",
+   "lift": -30.0,
+   "free_yaw": [
+    -70,
+    70
+   ],
+   "first_hit": [
+    null,
+    null
+   ]
+  },
+  {
+   "leg": "RF",
+   "lift": 0.0,
+   "free_yaw": [
+    -70,
+    70
+   ],
+   "first_hit": [
+    null,
+    null
+   ]
+  },
+  {
+   "leg": "RF",
+   "lift": 20.0,
+   "free_yaw": [
+    -70,
+    70
+   ],
+   "first_hit": [
+    null,
+    null
+   ]
+  },
+  {
+   "leg": "RF",
+   "lift": 45.0,
+   "free_yaw": [
+    -70,
+    70
+   ],
+   "first_hit": [
+    null,
+    null
+   ]
+  },
+  {
+   "leg": "RF",
+   "lift": 68.0,
+   "free_yaw": [
+    -70,
+    70
+   ],
+   "first_hit": [
+    null,
+    null
+   ]
+  },
+  {
+   "leg": "RM",
+   "lift": -30.0,
+   "free_yaw": [
+    -55,
+    55
+   ],
+   "first_hit": [
+    "RR/hip_mount",
+    "RF/hip_mount"
+   ]
+  },
+  {
+   "leg": "RM",
+   "lift": 0.0,
+   "free_yaw": [
+    -55,
+    55
+   ],
+   "first_hit": [
+    "RR/hip_mount",
+    "RF/hip_mount"
+   ]
+  },
+  {
+   "leg": "RM",
+   "lift": 20.0,
+   "free_yaw": [
+    -55,
+    55
+   ],
+   "first_hit": [
+    "RR/hip_mount",
+    "RF/hip_mount"
+   ]
+  },
+  {
+   "leg": "RM",
+   "lift": 45.0,
+   "free_yaw": [
+    -55,
+    55
+   ],
+   "first_hit": [
+    "RR/hip_mount",
+    "RF/hip_mount"
+   ]
+  },
+  {
+   "leg": "RM",
+   "lift": 68.0,
+   "free_yaw": [
+    -45,
+    45
+   ],
+   "first_hit": [
+    "body/tray",
+    "body/tray"
+   ]
+  },
+  {
+   "leg": "RR",
+   "lift": -30.0,
+   "free_yaw": [
+    -70,
+    70
+   ],
+   "first_hit": [
+    null,
+    null
+   ]
+  },
+  {
+   "leg": "RR",
+   "lift": 0.0,
+   "free_yaw": [
+    -70,
+    70
+   ],
+   "first_hit": [
+    null,
+    null
+   ]
+  },
+  {
+   "leg": "RR",
+   "lift": 20.0,
+   "free_yaw": [
+    -70,
+    70
+   ],
+   "first_hit": [
+    null,
+    null
+   ]
+  },
+  {
+   "leg": "RR",
+   "lift": 45.0,
+   "free_yaw": [
+    -70,
+    70
+   ],
+   "first_hit": [
+    null,
+    null
+   ]
+  },
+  {
+   "leg": "RR",
+   "lift": 68.0,
+   "free_yaw": [
+    -70,
+    70
+   ],
+   "first_hit": [
+    null,
+    null
+   ]
+  }
+ ],
+ "adjacent": {
+  "LF-LM": {
+   "box_deg": 20,
+   "first_failures": [
+    {
+     "yaw_a": 25,
+     "yaw_b": -25,
+     "lift_a": 0.0,
+     "lift_b": 0.0,
+     "gap": 1.61
+    }
+   ]
+  },
+  "LM-LR": {
+   "box_deg": 20,
+   "first_failures": [
+    {
+     "yaw_a": 25,
+     "yaw_b": -25,
+     "lift_a": 0.0,
+     "lift_b": 0.0,
+     "gap": 1.61
+    }
+   ]
+  },
+  "LF-RF": {
+   "box_deg": 45,
+   "first_failures": null
+  },
+  "LR-RR": {
+   "box_deg": 45,
+   "first_failures": null
+  }
+ },
+ "stair": {
+  "belly_ground_clearance_mm": 45.4,
+  "tray_underside_mm": 93.6,
+  "max_foot_lift_mm": 62.0,
+  "min_foot_z_mm": -2.1,
+  "body_rise_capacity_mm": 2.1,
+  "theoretical_max_step_mm": 64.1,
+  "nominal_stance_radius_LF_mm": 114.4,
+  "step50_foot_z_at_58deg_mm": 49.9,
+  "step50_foot_x_at_0yaw_mm": 121.9
+ },
+ "mass": {
+  "total_g": 832.2,
+  "com_B_mm": [
+   0.3,
+   1.0,
+   83.0
+  ],
+  "by_group": {
+   "pods (x6)": 538.8,
+   "body": 293.3
+  },
+  "parts": [
+   {
+    "name": "LF/hip_mount",
+    "key": "hip_mount",
+    "cat": "printed",
+    "g": 12.09
+   },
+   {
+    "name": "LF/coxa_cap",
+    "key": "coxa_cap",
+    "cat": "printed",
+    "g": 1.92
+   },
+   {
+    "name": "LF/coxa",
+    "key": "coxa",
+    "cat": "printed",
+    "g": 10.6
+   },
+   {
+    "name": "LF/femur_horn",
+    "key": "femur_horn",
+    "cat": "printed",
+    "g": 5.19
+   },
+   {
+    "name": "LF/femur_pivot",
+    "key": "femur_pivot",
+    "cat": "printed",
+    "g": 5.11
+   },
+   {
+    "name": "LF/spider_tibia",
+    "key": "spider_tibia",
+    "cat": "printed",
+    "g": 7.38
+   },
+   {
+    "name": "LF/knee_accent_p",
+    "key": "knee_accent",
+    "cat": "printed",
+    "g": 0.05
+   },
+   {
+    "name": "LF/knee_accent_m",
+    "key": "knee_accent",
+    "cat": "printed",
+    "g": 0.05
+   },
+   {
+    "name": "LF/foot_cap",
+    "key": "foot_cap",
+    "cat": "tpu",
+    "g": 1.05
+   },
+   {
+    "name": "LF/yaw_servo",
+    "key": "MG90S",
+    "cat": "purchased",
+    "g": 13.4
+   },
+   {
+    "name": "LF/lift_servo",
+    "key": "MG90S",
+    "cat": "purchased",
+    "g": 13.4
+   },
+   {
+    "name": "LF/yaw_horn",
+    "key": "horn",
+    "cat": "purchased",
+    "g": 0.4
+   },
+   {
+    "name": "LF/lift_horn",
+    "key": "horn",
+    "cat": "purchased",
+    "g": 0.4
+   },
+   {
+    "name": "LF/yaw_bearing",
+    "key": "623ZZ",
+    "cat": "purchased",
+    "g": 1.6
+   },
+   {
+    "name": "LF/lift_bearing",
+    "key": "623ZZ",
+    "cat": "purchased",
+    "g": 1.6
+   },
+   {
+    "name": "LF/f00_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LF/f01_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "LF/f02_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LF/f03_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "LF/f04_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LF/f05_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "LF/f06_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LF/f07_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LF/f08_M3x10_button",
+    "key": "M3x10_button",
+    "cat": "fastener",
+    "g": 0.85
+   },
+   {
+    "name": "LF/f09_shim_3x5x0.5",
+    "key": "shim_3x5x0.5",
+    "cat": "fastener",
+    "g": 0.05
+   },
+   {
+    "name": "LF/f10_spacer_3x5x1.5",
+    "key": "spacer_3x5x1.5",
+    "cat": "fastener",
+    "g": 0.15
+   },
+   {
+    "name": "LF/f11_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LF/f12_M2x6_self_tap",
+    "key": "M2x6_self_tap",
+    "cat": "fastener",
+    "g": 0.2
+   },
+   {
+    "name": "LF/f13_M2x6_self_tap",
+    "key": "M2x6_self_tap",
+    "cat": "fastener",
+    "g": 0.2
+   },
+   {
+    "name": "LF/f14_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LF/f15_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "LF/f16_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LF/f17_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "LF/f18_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LF/f19_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LF/f20_M3x10_button",
+    "key": "M3x10_button",
+    "cat": "fastener",
+    "g": 0.85
+   },
+   {
+    "name": "LF/f21_shim_3x5x0.5",
+    "key": "shim_3x5x0.5",
+    "cat": "fastener",
+    "g": 0.05
+   },
+   {
+    "name": "LF/f22_spacer_3x5x1.5",
+    "key": "spacer_3x5x1.5",
+    "cat": "fastener",
+    "g": 0.15
+   },
+   {
+    "name": "LF/f23_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LF/f24_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LF/f25_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LF/f26_M3x45_socket",
+    "key": "M3x45_socket",
+    "cat": "fastener",
+    "g": 2.8
+   },
+   {
+    "name": "LF/f27_M3_nyloc",
+    "key": "M3_nyloc",
+    "cat": "fastener",
+    "g": 0.35
+   },
+   {
+    "name": "LF/f28_M3x45_socket",
+    "key": "M3x45_socket",
+    "cat": "fastener",
+    "g": 2.8
+   },
+   {
+    "name": "LF/f29_M3_nyloc",
+    "key": "M3_nyloc",
+    "cat": "fastener",
+    "g": 0.35
+   },
+   {
+    "name": "LM/hip_mount",
+    "key": "hip_mount",
+    "cat": "printed",
+    "g": 12.09
+   },
+   {
+    "name": "LM/coxa_cap",
+    "key": "coxa_cap",
+    "cat": "printed",
+    "g": 1.92
+   },
+   {
+    "name": "LM/coxa",
+    "key": "coxa",
+    "cat": "printed",
+    "g": 10.6
+   },
+   {
+    "name": "LM/femur_horn",
+    "key": "femur_horn",
+    "cat": "printed",
+    "g": 5.19
+   },
+   {
+    "name": "LM/femur_pivot",
+    "key": "femur_pivot",
+    "cat": "printed",
+    "g": 5.11
+   },
+   {
+    "name": "LM/spider_tibia",
+    "key": "spider_tibia",
+    "cat": "printed",
+    "g": 7.38
+   },
+   {
+    "name": "LM/knee_accent_p",
+    "key": "knee_accent",
+    "cat": "printed",
+    "g": 0.05
+   },
+   {
+    "name": "LM/knee_accent_m",
+    "key": "knee_accent",
+    "cat": "printed",
+    "g": 0.05
+   },
+   {
+    "name": "LM/foot_cap",
+    "key": "foot_cap",
+    "cat": "tpu",
+    "g": 1.05
+   },
+   {
+    "name": "LM/yaw_servo",
+    "key": "MG90S",
+    "cat": "purchased",
+    "g": 13.4
+   },
+   {
+    "name": "LM/lift_servo",
+    "key": "MG90S",
+    "cat": "purchased",
+    "g": 13.4
+   },
+   {
+    "name": "LM/yaw_horn",
+    "key": "horn",
+    "cat": "purchased",
+    "g": 0.4
+   },
+   {
+    "name": "LM/lift_horn",
+    "key": "horn",
+    "cat": "purchased",
+    "g": 0.4
+   },
+   {
+    "name": "LM/yaw_bearing",
+    "key": "623ZZ",
+    "cat": "purchased",
+    "g": 1.6
+   },
+   {
+    "name": "LM/lift_bearing",
+    "key": "623ZZ",
+    "cat": "purchased",
+    "g": 1.6
+   },
+   {
+    "name": "LM/f00_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LM/f01_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "LM/f02_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LM/f03_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "LM/f04_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LM/f05_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "LM/f06_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LM/f07_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LM/f08_M3x10_button",
+    "key": "M3x10_button",
+    "cat": "fastener",
+    "g": 0.85
+   },
+   {
+    "name": "LM/f09_shim_3x5x0.5",
+    "key": "shim_3x5x0.5",
+    "cat": "fastener",
+    "g": 0.05
+   },
+   {
+    "name": "LM/f10_spacer_3x5x1.5",
+    "key": "spacer_3x5x1.5",
+    "cat": "fastener",
+    "g": 0.15
+   },
+   {
+    "name": "LM/f11_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LM/f12_M2x6_self_tap",
+    "key": "M2x6_self_tap",
+    "cat": "fastener",
+    "g": 0.2
+   },
+   {
+    "name": "LM/f13_M2x6_self_tap",
+    "key": "M2x6_self_tap",
+    "cat": "fastener",
+    "g": 0.2
+   },
+   {
+    "name": "LM/f14_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LM/f15_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "LM/f16_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LM/f17_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "LM/f18_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LM/f19_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LM/f20_M3x10_button",
+    "key": "M3x10_button",
+    "cat": "fastener",
+    "g": 0.85
+   },
+   {
+    "name": "LM/f21_shim_3x5x0.5",
+    "key": "shim_3x5x0.5",
+    "cat": "fastener",
+    "g": 0.05
+   },
+   {
+    "name": "LM/f22_spacer_3x5x1.5",
+    "key": "spacer_3x5x1.5",
+    "cat": "fastener",
+    "g": 0.15
+   },
+   {
+    "name": "LM/f23_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LM/f24_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LM/f25_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LM/f26_M3x45_socket",
+    "key": "M3x45_socket",
+    "cat": "fastener",
+    "g": 2.8
+   },
+   {
+    "name": "LM/f27_M3_nyloc",
+    "key": "M3_nyloc",
+    "cat": "fastener",
+    "g": 0.35
+   },
+   {
+    "name": "LM/f28_M3x45_socket",
+    "key": "M3x45_socket",
+    "cat": "fastener",
+    "g": 2.8
+   },
+   {
+    "name": "LM/f29_M3_nyloc",
+    "key": "M3_nyloc",
+    "cat": "fastener",
+    "g": 0.35
+   },
+   {
+    "name": "LR/hip_mount",
+    "key": "hip_mount",
+    "cat": "printed",
+    "g": 12.09
+   },
+   {
+    "name": "LR/coxa_cap",
+    "key": "coxa_cap",
+    "cat": "printed",
+    "g": 1.92
+   },
+   {
+    "name": "LR/coxa",
+    "key": "coxa",
+    "cat": "printed",
+    "g": 10.6
+   },
+   {
+    "name": "LR/femur_horn",
+    "key": "femur_horn",
+    "cat": "printed",
+    "g": 5.19
+   },
+   {
+    "name": "LR/femur_pivot",
+    "key": "femur_pivot",
+    "cat": "printed",
+    "g": 5.11
+   },
+   {
+    "name": "LR/spider_tibia",
+    "key": "spider_tibia",
+    "cat": "printed",
+    "g": 7.38
+   },
+   {
+    "name": "LR/knee_accent_p",
+    "key": "knee_accent",
+    "cat": "printed",
+    "g": 0.05
+   },
+   {
+    "name": "LR/knee_accent_m",
+    "key": "knee_accent",
+    "cat": "printed",
+    "g": 0.05
+   },
+   {
+    "name": "LR/foot_cap",
+    "key": "foot_cap",
+    "cat": "tpu",
+    "g": 1.05
+   },
+   {
+    "name": "LR/yaw_servo",
+    "key": "MG90S",
+    "cat": "purchased",
+    "g": 13.4
+   },
+   {
+    "name": "LR/lift_servo",
+    "key": "MG90S",
+    "cat": "purchased",
+    "g": 13.4
+   },
+   {
+    "name": "LR/yaw_horn",
+    "key": "horn",
+    "cat": "purchased",
+    "g": 0.4
+   },
+   {
+    "name": "LR/lift_horn",
+    "key": "horn",
+    "cat": "purchased",
+    "g": 0.4
+   },
+   {
+    "name": "LR/yaw_bearing",
+    "key": "623ZZ",
+    "cat": "purchased",
+    "g": 1.6
+   },
+   {
+    "name": "LR/lift_bearing",
+    "key": "623ZZ",
+    "cat": "purchased",
+    "g": 1.6
+   },
+   {
+    "name": "LR/f00_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LR/f01_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "LR/f02_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LR/f03_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "LR/f04_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LR/f05_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "LR/f06_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LR/f07_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LR/f08_M3x10_button",
+    "key": "M3x10_button",
+    "cat": "fastener",
+    "g": 0.85
+   },
+   {
+    "name": "LR/f09_shim_3x5x0.5",
+    "key": "shim_3x5x0.5",
+    "cat": "fastener",
+    "g": 0.05
+   },
+   {
+    "name": "LR/f10_spacer_3x5x1.5",
+    "key": "spacer_3x5x1.5",
+    "cat": "fastener",
+    "g": 0.15
+   },
+   {
+    "name": "LR/f11_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LR/f12_M2x6_self_tap",
+    "key": "M2x6_self_tap",
+    "cat": "fastener",
+    "g": 0.2
+   },
+   {
+    "name": "LR/f13_M2x6_self_tap",
+    "key": "M2x6_self_tap",
+    "cat": "fastener",
+    "g": 0.2
+   },
+   {
+    "name": "LR/f14_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LR/f15_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "LR/f16_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LR/f17_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "LR/f18_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LR/f19_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LR/f20_M3x10_button",
+    "key": "M3x10_button",
+    "cat": "fastener",
+    "g": 0.85
+   },
+   {
+    "name": "LR/f21_shim_3x5x0.5",
+    "key": "shim_3x5x0.5",
+    "cat": "fastener",
+    "g": 0.05
+   },
+   {
+    "name": "LR/f22_spacer_3x5x1.5",
+    "key": "spacer_3x5x1.5",
+    "cat": "fastener",
+    "g": 0.15
+   },
+   {
+    "name": "LR/f23_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LR/f24_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LR/f25_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "LR/f26_M3x45_socket",
+    "key": "M3x45_socket",
+    "cat": "fastener",
+    "g": 2.8
+   },
+   {
+    "name": "LR/f27_M3_nyloc",
+    "key": "M3_nyloc",
+    "cat": "fastener",
+    "g": 0.35
+   },
+   {
+    "name": "LR/f28_M3x45_socket",
+    "key": "M3x45_socket",
+    "cat": "fastener",
+    "g": 2.8
+   },
+   {
+    "name": "LR/f29_M3_nyloc",
+    "key": "M3_nyloc",
+    "cat": "fastener",
+    "g": 0.35
+   },
+   {
+    "name": "RF/hip_mount",
+    "key": "hip_mount",
+    "cat": "printed",
+    "g": 12.09
+   },
+   {
+    "name": "RF/coxa_cap",
+    "key": "coxa_cap",
+    "cat": "printed",
+    "g": 1.92
+   },
+   {
+    "name": "RF/coxa",
+    "key": "coxa",
+    "cat": "printed",
+    "g": 10.6
+   },
+   {
+    "name": "RF/femur_horn",
+    "key": "femur_horn",
+    "cat": "printed",
+    "g": 5.19
+   },
+   {
+    "name": "RF/femur_pivot",
+    "key": "femur_pivot",
+    "cat": "printed",
+    "g": 5.11
+   },
+   {
+    "name": "RF/spider_tibia",
+    "key": "spider_tibia",
+    "cat": "printed",
+    "g": 7.38
+   },
+   {
+    "name": "RF/knee_accent_p",
+    "key": "knee_accent",
+    "cat": "printed",
+    "g": 0.05
+   },
+   {
+    "name": "RF/knee_accent_m",
+    "key": "knee_accent",
+    "cat": "printed",
+    "g": 0.05
+   },
+   {
+    "name": "RF/foot_cap",
+    "key": "foot_cap",
+    "cat": "tpu",
+    "g": 1.05
+   },
+   {
+    "name": "RF/yaw_servo",
+    "key": "MG90S",
+    "cat": "purchased",
+    "g": 13.4
+   },
+   {
+    "name": "RF/lift_servo",
+    "key": "MG90S",
+    "cat": "purchased",
+    "g": 13.4
+   },
+   {
+    "name": "RF/yaw_horn",
+    "key": "horn",
+    "cat": "purchased",
+    "g": 0.4
+   },
+   {
+    "name": "RF/lift_horn",
+    "key": "horn",
+    "cat": "purchased",
+    "g": 0.4
+   },
+   {
+    "name": "RF/yaw_bearing",
+    "key": "623ZZ",
+    "cat": "purchased",
+    "g": 1.6
+   },
+   {
+    "name": "RF/lift_bearing",
+    "key": "623ZZ",
+    "cat": "purchased",
+    "g": 1.6
+   },
+   {
+    "name": "RF/f00_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RF/f01_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "RF/f02_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RF/f03_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "RF/f04_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RF/f05_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "RF/f06_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RF/f07_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RF/f08_M3x10_button",
+    "key": "M3x10_button",
+    "cat": "fastener",
+    "g": 0.85
+   },
+   {
+    "name": "RF/f09_shim_3x5x0.5",
+    "key": "shim_3x5x0.5",
+    "cat": "fastener",
+    "g": 0.05
+   },
+   {
+    "name": "RF/f10_spacer_3x5x1.5",
+    "key": "spacer_3x5x1.5",
+    "cat": "fastener",
+    "g": 0.15
+   },
+   {
+    "name": "RF/f11_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RF/f12_M2x6_self_tap",
+    "key": "M2x6_self_tap",
+    "cat": "fastener",
+    "g": 0.2
+   },
+   {
+    "name": "RF/f13_M2x6_self_tap",
+    "key": "M2x6_self_tap",
+    "cat": "fastener",
+    "g": 0.2
+   },
+   {
+    "name": "RF/f14_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RF/f15_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "RF/f16_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RF/f17_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "RF/f18_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RF/f19_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RF/f20_M3x10_button",
+    "key": "M3x10_button",
+    "cat": "fastener",
+    "g": 0.85
+   },
+   {
+    "name": "RF/f21_shim_3x5x0.5",
+    "key": "shim_3x5x0.5",
+    "cat": "fastener",
+    "g": 0.05
+   },
+   {
+    "name": "RF/f22_spacer_3x5x1.5",
+    "key": "spacer_3x5x1.5",
+    "cat": "fastener",
+    "g": 0.15
+   },
+   {
+    "name": "RF/f23_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RF/f24_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RF/f25_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RF/f26_M3x45_socket",
+    "key": "M3x45_socket",
+    "cat": "fastener",
+    "g": 2.8
+   },
+   {
+    "name": "RF/f27_M3_nyloc",
+    "key": "M3_nyloc",
+    "cat": "fastener",
+    "g": 0.35
+   },
+   {
+    "name": "RF/f28_M3x45_socket",
+    "key": "M3x45_socket",
+    "cat": "fastener",
+    "g": 2.8
+   },
+   {
+    "name": "RF/f29_M3_nyloc",
+    "key": "M3_nyloc",
+    "cat": "fastener",
+    "g": 0.35
+   },
+   {
+    "name": "RM/hip_mount",
+    "key": "hip_mount",
+    "cat": "printed",
+    "g": 12.09
+   },
+   {
+    "name": "RM/coxa_cap",
+    "key": "coxa_cap",
+    "cat": "printed",
+    "g": 1.92
+   },
+   {
+    "name": "RM/coxa",
+    "key": "coxa",
+    "cat": "printed",
+    "g": 10.6
+   },
+   {
+    "name": "RM/femur_horn",
+    "key": "femur_horn",
+    "cat": "printed",
+    "g": 5.19
+   },
+   {
+    "name": "RM/femur_pivot",
+    "key": "femur_pivot",
+    "cat": "printed",
+    "g": 5.11
+   },
+   {
+    "name": "RM/spider_tibia",
+    "key": "spider_tibia",
+    "cat": "printed",
+    "g": 7.38
+   },
+   {
+    "name": "RM/knee_accent_p",
+    "key": "knee_accent",
+    "cat": "printed",
+    "g": 0.05
+   },
+   {
+    "name": "RM/knee_accent_m",
+    "key": "knee_accent",
+    "cat": "printed",
+    "g": 0.05
+   },
+   {
+    "name": "RM/foot_cap",
+    "key": "foot_cap",
+    "cat": "tpu",
+    "g": 1.05
+   },
+   {
+    "name": "RM/yaw_servo",
+    "key": "MG90S",
+    "cat": "purchased",
+    "g": 13.4
+   },
+   {
+    "name": "RM/lift_servo",
+    "key": "MG90S",
+    "cat": "purchased",
+    "g": 13.4
+   },
+   {
+    "name": "RM/yaw_horn",
+    "key": "horn",
+    "cat": "purchased",
+    "g": 0.4
+   },
+   {
+    "name": "RM/lift_horn",
+    "key": "horn",
+    "cat": "purchased",
+    "g": 0.4
+   },
+   {
+    "name": "RM/yaw_bearing",
+    "key": "623ZZ",
+    "cat": "purchased",
+    "g": 1.6
+   },
+   {
+    "name": "RM/lift_bearing",
+    "key": "623ZZ",
+    "cat": "purchased",
+    "g": 1.6
+   },
+   {
+    "name": "RM/f00_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RM/f01_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "RM/f02_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RM/f03_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "RM/f04_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RM/f05_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "RM/f06_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RM/f07_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RM/f08_M3x10_button",
+    "key": "M3x10_button",
+    "cat": "fastener",
+    "g": 0.85
+   },
+   {
+    "name": "RM/f09_shim_3x5x0.5",
+    "key": "shim_3x5x0.5",
+    "cat": "fastener",
+    "g": 0.05
+   },
+   {
+    "name": "RM/f10_spacer_3x5x1.5",
+    "key": "spacer_3x5x1.5",
+    "cat": "fastener",
+    "g": 0.15
+   },
+   {
+    "name": "RM/f11_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RM/f12_M2x6_self_tap",
+    "key": "M2x6_self_tap",
+    "cat": "fastener",
+    "g": 0.2
+   },
+   {
+    "name": "RM/f13_M2x6_self_tap",
+    "key": "M2x6_self_tap",
+    "cat": "fastener",
+    "g": 0.2
+   },
+   {
+    "name": "RM/f14_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RM/f15_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "RM/f16_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RM/f17_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "RM/f18_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RM/f19_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RM/f20_M3x10_button",
+    "key": "M3x10_button",
+    "cat": "fastener",
+    "g": 0.85
+   },
+   {
+    "name": "RM/f21_shim_3x5x0.5",
+    "key": "shim_3x5x0.5",
+    "cat": "fastener",
+    "g": 0.05
+   },
+   {
+    "name": "RM/f22_spacer_3x5x1.5",
+    "key": "spacer_3x5x1.5",
+    "cat": "fastener",
+    "g": 0.15
+   },
+   {
+    "name": "RM/f23_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RM/f24_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RM/f25_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RM/f26_M3x45_socket",
+    "key": "M3x45_socket",
+    "cat": "fastener",
+    "g": 2.8
+   },
+   {
+    "name": "RM/f27_M3_nyloc",
+    "key": "M3_nyloc",
+    "cat": "fastener",
+    "g": 0.35
+   },
+   {
+    "name": "RM/f28_M3x45_socket",
+    "key": "M3x45_socket",
+    "cat": "fastener",
+    "g": 2.8
+   },
+   {
+    "name": "RM/f29_M3_nyloc",
+    "key": "M3_nyloc",
+    "cat": "fastener",
+    "g": 0.35
+   },
+   {
+    "name": "RR/hip_mount",
+    "key": "hip_mount",
+    "cat": "printed",
+    "g": 12.09
+   },
+   {
+    "name": "RR/coxa_cap",
+    "key": "coxa_cap",
+    "cat": "printed",
+    "g": 1.92
+   },
+   {
+    "name": "RR/coxa",
+    "key": "coxa",
+    "cat": "printed",
+    "g": 10.6
+   },
+   {
+    "name": "RR/femur_horn",
+    "key": "femur_horn",
+    "cat": "printed",
+    "g": 5.19
+   },
+   {
+    "name": "RR/femur_pivot",
+    "key": "femur_pivot",
+    "cat": "printed",
+    "g": 5.11
+   },
+   {
+    "name": "RR/spider_tibia",
+    "key": "spider_tibia",
+    "cat": "printed",
+    "g": 7.38
+   },
+   {
+    "name": "RR/knee_accent_p",
+    "key": "knee_accent",
+    "cat": "printed",
+    "g": 0.05
+   },
+   {
+    "name": "RR/knee_accent_m",
+    "key": "knee_accent",
+    "cat": "printed",
+    "g": 0.05
+   },
+   {
+    "name": "RR/foot_cap",
+    "key": "foot_cap",
+    "cat": "tpu",
+    "g": 1.05
+   },
+   {
+    "name": "RR/yaw_servo",
+    "key": "MG90S",
+    "cat": "purchased",
+    "g": 13.4
+   },
+   {
+    "name": "RR/lift_servo",
+    "key": "MG90S",
+    "cat": "purchased",
+    "g": 13.4
+   },
+   {
+    "name": "RR/yaw_horn",
+    "key": "horn",
+    "cat": "purchased",
+    "g": 0.4
+   },
+   {
+    "name": "RR/lift_horn",
+    "key": "horn",
+    "cat": "purchased",
+    "g": 0.4
+   },
+   {
+    "name": "RR/yaw_bearing",
+    "key": "623ZZ",
+    "cat": "purchased",
+    "g": 1.6
+   },
+   {
+    "name": "RR/lift_bearing",
+    "key": "623ZZ",
+    "cat": "purchased",
+    "g": 1.6
+   },
+   {
+    "name": "RR/f00_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RR/f01_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "RR/f02_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RR/f03_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "RR/f04_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RR/f05_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "RR/f06_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RR/f07_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RR/f08_M3x10_button",
+    "key": "M3x10_button",
+    "cat": "fastener",
+    "g": 0.85
+   },
+   {
+    "name": "RR/f09_shim_3x5x0.5",
+    "key": "shim_3x5x0.5",
+    "cat": "fastener",
+    "g": 0.05
+   },
+   {
+    "name": "RR/f10_spacer_3x5x1.5",
+    "key": "spacer_3x5x1.5",
+    "cat": "fastener",
+    "g": 0.15
+   },
+   {
+    "name": "RR/f11_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RR/f12_M2x6_self_tap",
+    "key": "M2x6_self_tap",
+    "cat": "fastener",
+    "g": 0.2
+   },
+   {
+    "name": "RR/f13_M2x6_self_tap",
+    "key": "M2x6_self_tap",
+    "cat": "fastener",
+    "g": 0.2
+   },
+   {
+    "name": "RR/f14_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RR/f15_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "RR/f16_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RR/f17_M3x8_csk",
+    "key": "M3x8_csk",
+    "cat": "fastener",
+    "g": 0.7
+   },
+   {
+    "name": "RR/f18_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RR/f19_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RR/f20_M3x10_button",
+    "key": "M3x10_button",
+    "cat": "fastener",
+    "g": 0.85
+   },
+   {
+    "name": "RR/f21_shim_3x5x0.5",
+    "key": "shim_3x5x0.5",
+    "cat": "fastener",
+    "g": 0.05
+   },
+   {
+    "name": "RR/f22_spacer_3x5x1.5",
+    "key": "spacer_3x5x1.5",
+    "cat": "fastener",
+    "g": 0.15
+   },
+   {
+    "name": "RR/f23_M3_insert_short",
+    "key": "M3_insert_short",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RR/f24_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RR/f25_M2x8_self_tap",
+    "key": "M2x8_self_tap",
+    "cat": "fastener",
+    "g": 0.25
+   },
+   {
+    "name": "RR/f26_M3x45_socket",
+    "key": "M3x45_socket",
+    "cat": "fastener",
+    "g": 2.8
+   },
+   {
+    "name": "RR/f27_M3_nyloc",
+    "key": "M3_nyloc",
+    "cat": "fastener",
+    "g": 0.35
+   },
+   {
+    "name": "RR/f28_M3x45_socket",
+    "key": "M3x45_socket",
+    "cat": "fastener",
+    "g": 2.8
+   },
+   {
+    "name": "RR/f29_M3_nyloc",
+    "key": "M3_nyloc",
+    "cat": "fastener",
+    "g": 0.35
+   },
+   {
+    "name": "body/tray",
+    "key": "tray",
+    "cat": "printed",
+    "g": 48.57
+   },
+   {
+    "name": "body/shell",
+    "key": "shell",
+    "cat": "printed",
+    "g": 31.0
+   },
+   {
+    "name": "body/face",
+    "key": "face",
+    "cat": "printed",
+    "g": 7.02
+   },
+   {
+    "name": "body/strip",
+    "key": "strip",
+    "cat": "printed",
+    "g": 1.03
+   },
+   {
+    "name": "body/rear_bar",
+    "key": "rear_bar",
+    "cat": "printed",
+    "g": 0.38
+   },
+   {
+    "name": "body/vent_L",
+    "key": "vent_L",
+    "cat": "printed",
+    "g": 0.72
+   },
+   {
+    "name": "body/vent_R",
+    "key": "vent_R",
+    "cat": "printed",
+    "g": 0.72
+   },
+   {
+    "name": "body/rvent_L",
+    "key": "rvent_L",
+    "cat": "printed",
+    "g": 0.33
+   },
+   {
+    "name": "body/rvent_R",
+    "key": "rvent_R",
+    "cat": "printed",
+    "g": 0.33
+   },
+   {
+    "name": "body/tof_frame_L",
+    "key": "tof_frame_L",
+    "cat": "printed",
+    "g": 0.58
+   },
+   {
+    "name": "body/tof_frame_R",
+    "key": "tof_frame_R",
+    "cat": "printed",
+    "g": 0.58
+   },
+   {
+    "name": "body/tof_frame_B",
+    "key": "tof_frame_B",
+    "cat": "printed",
+    "g": 0.58
+   },
+   {
+    "name": "body/pi5",
+    "key": "pi5",
+    "cat": "purchased",
+    "g": 75.0
+   },
+   {
+    "name": "body/oled",
+    "key": "oled",
+    "cat": "purchased",
+    "g": 6.0
+   },
+   {
+    "name": "body/cam_L",
+    "key": "cam",
+    "cat": "purchased",
+    "g": 6.0
+   },
+   {
+    "name": "body/cam_R",
+    "key": "cam",
+    "cat": "purchased",
+    "g": 6.0
+   },
+   {
+    "name": "body/bat_holder",
+    "key": "bat_holder",
+    "cat": "purchased",
+    "g": 10.0
+   },
+   {
+    "name": "body/cell",
+    "key": "cell_18650",
+    "cat": "purchased",
+    "g": 47.0
+   },
+   {
+    "name": "body/tof_L",
+    "key": "tof",
+    "cat": "purchased",
+    "g": 0.5
+   },
+   {
+    "name": "body/tof_R",
+    "key": "tof",
+    "cat": "purchased",
+    "g": 0.5
+   },
+   {
+    "name": "body/tof_B",
+    "key": "tof",
+    "cat": "purchased",
+    "g": 0.5
+   },
+   {
+    "name": "body/f000_M2.5x8_socket",
+    "key": "M2.5x8_socket",
+    "cat": "fastener",
+    "g": 0.5
+   },
+   {
+    "name": "body/f001_M2.5x8_socket",
+    "key": "M2.5x8_socket",
+    "cat": "fastener",
+    "g": 0.5
+   },
+   {
+    "name": "body/f002_M2.5x8_socket",
+    "key": "M2.5x8_socket",
+    "cat": "fastener",
+    "g": 0.5
+   },
+   {
+    "name": "body/f003_M2.5x8_socket",
+    "key": "M2.5x8_socket",
+    "cat": "fastener",
+    "g": 0.5
+   },
+   {
+    "name": "body/harness",
+    "key": "harness",
+    "cat": "purchased",
+    "g": 48.0
+   }
+  ]
+ },
+ "printability": [
+  {
+   "part": "shell",
+   "qty": 1,
+   "material": "PETG white",
+   "how": "open side down, standing on the locating lip; tree supports inside the dome (build plate only)",
+   "print_bbox_mm": [
+    114.9,
+    96.0,
+    24.7
+   ],
+   "fits_bed": true,
+   "overhang_gt50deg_mm2": 8993.6,
+   "volume_cm3": 24.41,
+   "watertight": true
+  },
+  {
+   "part": "tray",
+   "qty": 1,
+   "material": "PETG grey",
+   "how": "floor on the bed, no supports",
+   "print_bbox_mm": [
+    115.3,
+    96.0,
+    19.4
+   ],
+   "fits_bed": true,
+   "overhang_gt50deg_mm2": 364.1,
+   "volume_cm3": 39.67,
+   "watertight": true
+  },
+  {
+   "part": "face",
+   "qty": 1,
+   "material": "PETG black",
+   "how": "feet on the bed; supports under the stadium's lower arcs",
+   "print_bbox_mm": [
+    16.3,
+    71.5,
+    30.4
+   ],
+   "fits_bed": true,
+   "overhang_gt50deg_mm2": 500.4,
+   "volume_cm3": 5.53,
+   "watertight": true
+  },
+  {
+   "part": "strip",
+   "qty": 1,
+   "material": "PETG red",
+   "how": "on its edge, curve in the bed plane",
+   "print_bbox_mm": [
+    58.0,
+    4.2,
+    8.0
+   ],
+   "fits_bed": true,
+   "overhang_gt50deg_mm2": 5.2,
+   "volume_cm3": 0.81,
+   "watertight": true
+  },
+  {
+   "part": "rear_bar",
+   "qty": 1,
+   "material": "PETG red",
+   "how": "standing on its flat lower edge (a 1.8 mm curved wall), no supports",
+   "print_bbox_mm": [
+    4.5,
+    38.0,
+    4.0
+   ],
+   "fits_bed": true,
+   "overhang_gt50deg_mm2": 1.6,
+   "volume_cm3": 0.3,
+   "watertight": true
+  },
+  {
+   "part": "vent_L",
+   "qty": 1,
+   "material": "PETG red",
+   "how": "outer face up; supports under the flange",
+   "print_bbox_mm": [
+    19.0,
+    19.8,
+    8.9
+   ],
+   "fits_bed": true,
+   "overhang_gt50deg_mm2": 177.5,
+   "volume_cm3": 0.57,
+   "watertight": true
+  },
+  {
+   "part": "vent_R",
+   "qty": 1,
+   "material": "PETG red",
+   "how": "outer face up; supports under the flange",
+   "print_bbox_mm": [
+    19.0,
+    19.8,
+    8.9
+   ],
+   "fits_bed": true,
+   "overhang_gt50deg_mm2": 176.5,
+   "volume_cm3": 0.57,
+   "watertight": true
+  },
+  {
+   "part": "rvent_L",
+   "qty": 1,
+   "material": "PETG red",
+   "how": "outer face up; supports under the flange",
+   "print_bbox_mm": [
+    13.4,
+    12.8,
+    9.5
+   ],
+   "fits_bed": true,
+   "overhang_gt50deg_mm2": 84.1,
+   "volume_cm3": 0.26,
+   "watertight": true
+  },
+  {
+   "part": "rvent_R",
+   "qty": 1,
+   "material": "PETG red",
+   "how": "outer face up; supports under the flange",
+   "print_bbox_mm": [
+    13.4,
+    12.8,
+    9.5
+   ],
+   "fits_bed": true,
+   "overhang_gt50deg_mm2": 85.3,
+   "volume_cm3": 0.26,
+   "watertight": true
+  },
+  {
+   "part": "tof_frame_L",
+   "qty": 1,
+   "material": "PETG red",
+   "how": "flat ring, outer face up",
+   "print_bbox_mm": [
+    23.6,
+    14.6,
+    1.8
+   ],
+   "fits_bed": true,
+   "overhang_gt50deg_mm2": 0.0,
+   "volume_cm3": 0.46,
+   "watertight": true
+  },
+  {
+   "part": "tof_frame_R",
+   "qty": 1,
+   "material": "PETG red",
+   "how": "flat ring, outer face up",
+   "print_bbox_mm": [
+    23.6,
+    14.6,
+    1.8
+   ],
+   "fits_bed": true,
+   "overhang_gt50deg_mm2": 0.0,
+   "volume_cm3": 0.46,
+   "watertight": true
+  },
+  {
+   "part": "tof_frame_B",
+   "qty": 1,
+   "material": "PETG black",
+   "how": "flat ring, outer face up",
+   "print_bbox_mm": [
+    14.6,
+    23.6,
+    1.8
+   ],
+   "fits_bed": true,
+   "overhang_gt50deg_mm2": 0.0,
+   "volume_cm3": 0.46,
+   "watertight": true
+  },
+  {
+   "part": "hip_mount",
+   "qty": 6,
+   "material": "PETG dark grey",
+   "how": "on its -Y side (arms & teardrop holes grow cleanly in layer plane, zero supports)",
+   "print_bbox_mm": [
+    41.7,
+    40.6,
+    19.8
+   ],
+   "fits_bed": true,
+   "overhang_gt50deg_mm2": 1775.6,
+   "volume_cm3": 11.46,
+   "watertight": true
+  },
+  {
+   "part": "coxa",
+   "qty": 6,
+   "material": "PETG dark grey",
+   "how": "upright on lower bearing arm, 45 deg back-wall chamfer, zero supports",
+   "print_bbox_mm": [
+    44.8,
+    25.9,
+    40.8
+   ],
+   "fits_bed": true,
+   "overhang_gt50deg_mm2": 275.3,
+   "volume_cm3": 9.78,
+   "watertight": true
+  },
+  {
+   "part": "coxa_cap",
+   "qty": 6,
+   "material": "PETG dark grey",
+   "how": "upside-down flat on top face z=35.3 (horn pocket faces up, zero supports)",
+   "print_bbox_mm": [
+    40.6,
+    24.2,
+    4.5
+   ],
+   "fits_bed": true,
+   "overhang_gt50deg_mm2": 21.1,
+   "volume_cm3": 1.52,
+   "watertight": true
+  },
+  {
+   "part": "femur_horn",
+   "qty": 6,
+   "material": "PETG light grey",
+   "how": "flat on outer face (bosses grow upward, zero supports)",
+   "print_bbox_mm": [
+    45.1,
+    20.4,
+    19.6
+   ],
+   "fits_bed": true,
+   "overhang_gt50deg_mm2": 38.4,
+   "volume_cm3": 4.73,
+   "watertight": true
+  },
+  {
+   "part": "femur_pivot",
+   "qty": 6,
+   "material": "PETG light grey",
+   "how": "flat on outer face (bearing pocket & bosses grow upward, zero supports)",
+   "print_bbox_mm": [
+    45.1,
+    20.4,
+    19.6
+   ],
+   "fits_bed": true,
+   "overhang_gt50deg_mm2": 80.5,
+   "volume_cm3": 4.45,
+   "watertight": true
+  },
+  {
+   "part": "spider_tibia",
+   "qty": 6,
+   "material": "PETG dark grey",
+   "how": "flat on side face (9 mm profile extrusion, zero supports)",
+   "print_bbox_mm": [
+    34.1,
+    95.4,
+    7.0
+   ],
+   "fits_bed": true,
+   "overhang_gt50deg_mm2": 36.8,
+   "volume_cm3": 7.35,
+   "watertight": true
+  },
+  {
+   "part": "knee_accent",
+   "qty": 12,
+   "material": "PETG red",
+   "how": "flat chevron trim (1.1 mm thick, zero supports)",
+   "print_bbox_mm": [
+    10.2,
+    7.8,
+    1.1
+   ],
+   "fits_bed": true,
+   "overhang_gt50deg_mm2": 0.0,
+   "volume_cm3": 0.04,
+   "watertight": true
+  },
+  {
+   "part": "foot_cap",
+   "qty": 6,
+   "material": "TPU 95A black",
+   "how": "upright on sole, hollow socket upward, zero supports",
+   "print_bbox_mm": [
+    10.2,
+    10.2,
+    16.5
+   ],
+   "fits_bed": true,
+   "overhang_gt50deg_mm2": 0.0,
+   "volume_cm3": 0.87,
+   "watertight": true
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+[
+ {
+  "file": "chassis_x1.stl",
+  "part": "chassis",
+  "qty": 1,
+  "material": "PETG",
+  "watertight": true,
+  "triangles": 78404,
+  "bbox_mm": [
+   150.0,
+   125.0,
+   68.1
+  ],
+  "volume_cm3": 116.46,
+  "orientation": "floor on the bed; wall holes are teardrops / short bridges"
+ },
+ {
+  "file": "lid_x1.stl",
+  "part": "lid",
+  "qty": 1,
+  "material": "PETG",
+  "watertight": true,
+  "triangles": 7260,
+  "bbox_mm": [
+   150.0,
+   125.0,
+   5.4
+  ],
+  "volume_cm3": 39.9,
+  "orientation": "top face on the bed; locating lips point up"
+ },
+ {
+  "file": "deck_x1.stl",
+  "part": "deck",
+  "qty": 1,
+  "material": "PETG",
+  "watertight": true,
+  "triangles": 10636,
+  "bbox_mm": [
+   128.0,
+   119.8,
+   7.5
+  ],
+  "volume_cm3": 30.37,
+  "orientation": "plate on the bed, standoffs up"
+ },
+ {
+  "file": "eye_bar_x1.stl",
+  "part": "eye_bar",
+  "qty": 1,
+  "material": "PETG",
+  "watertight": true,
+  "triangles": 11724,
+  "bbox_mm": [
+   24.7,
+   102.0,
+   37.6
+  ],
+  "volume_cm3": 24.35,
+  "orientation": "foot on the bed; holder windows are vertical"
+ },
+ {
+  "file": "oled_clamp_x1.stl",
+  "part": "oled_clamp",
+  "qty": 1,
+  "material": "PETG",
+  "watertight": true,
+  "triangles": 1300,
+  "bbox_mm": [
+   29.0,
+   50.0,
+   3.0
+  ],
+  "volume_cm3": 2.3,
+  "orientation": "flat plate"
+ },
+ {
+  "file": "battery_door_x1.stl",
+  "part": "battery_door",
+  "qty": 1,
+  "material": "PETG",
+  "watertight": true,
+  "triangles": 1316,
+  "bbox_mm": [
+   25.5,
+   58.0,
+   4.5
+  ],
+  "volume_cm3": 5.07,
+  "orientation": "outer face on the bed, lip up"
+ },
+ {
+  "file": "socket_cover_x2.stl",
+  "part": "socket_cover",
+  "qty": 2,
+  "material": "PETG",
+  "watertight": true,
+  "triangles": 5092,
+  "bbox_mm": [
+   64.1,
+   30.0,
+   5.0
+  ],
+  "volume_cm3": 5.99,
+  "orientation": "plate on the bed, bosses up (print 2 for the 4-leg build)"
+ },
+ {
+  "file": "hip_bracket_x6.stl",
+  "part": "hip_bracket",
+  "qty": 6,
+  "material": "PETG",
+  "watertight": true,
+  "triangles": 3572,
+  "bbox_mm": [
+   48.5,
+   64.1,
+   30.0
+  ],
+  "volume_cm3": 18.94,
+  "orientation": "C-bracket on its side: arms grow in-plane (no layer-split under the horn load), pivot holes are teardrops"
+ },
+ {
+  "file": "coxa_x6.stl",
+  "part": "coxa",
+  "qty": 6,
+  "material": "PETG",
+  "watertight": true,
+  "triangles": 2344,
+  "bbox_mm": [
+   68.1,
+   26.7,
+   23.5
+  ],
+  "volume_cm3": 18.12,
+  "orientation": "servo pocket open upwards"
+ },
+ {
+  "file": "femur_horn_x6.stl",
+  "part": "femur_horn",
+  "qty": 6,
+  "material": "PETG",
+  "watertight": true,
+  "triangles": 4604,
+  "bbox_mm": [
+   41.5,
+   26.5,
+   19.4
+  ],
+  "volume_cm3": 5.69,
+  "orientation": "flat plate, horn recess up"
+ },
+ {
+  "file": "femur_pivot_x6.stl",
+  "part": "femur_pivot",
+  "qty": 6,
+  "material": "PETG",
+  "watertight": true,
+  "triangles": 4240,
+  "bbox_mm": [
+   41.5,
+   26.5,
+   19.4
+  ],
+  "volume_cm3": 5.61,
+  "orientation": "flat plate, nut pockets up"
+ },
+ {
+  "file": "tibia_x6.stl",
+  "part": "tibia",
+  "qty": 6,
+  "material": "PETG",
+  "watertight": true,
+  "triangles": 1976,
+  "bbox_mm": [
+   23.6,
+   79.2,
+   8.0
+  ],
+  "volume_cm3": 6.77,
+  "orientation": "flat plate (bending loads in the layer plane)"
+ },
+ {
+  "file": "foot_cap_x6.stl",
+  "part": "foot_cap",
+  "qty": 6,
+  "material": "TPU 95A",
+  "watertight": true,
+  "triangles": 36,
+  "bbox_mm": [
+   13.2,
+   11.2,
+   18.5
+  ],
+  "volume_cm3": 1.3,
+  "orientation": "sole on the bed, opening up"
+ }
+]

@@ -1,0 +1,756 @@
+{
+ "layout": {
+  "E_shell_white": {
+   "file": "plate_E_shell_white.3mf",
+   "material": "PETG white (unchanged from v2)",
+   "parts": [
+    {
+     "part": "shell",
+     "x": 5.0,
+     "y": 5.0,
+     "w": 114.9,
+     "h": 96.0,
+     "rot90": false,
+     "height": 24.7
+    }
+   ],
+   "max_height": 24.7
+  },
+  "F_tray_grey": {
+   "file": "plate_F_tray_grey.3mf",
+   "material": "PETG light grey (v3 spider floor holes)",
+   "parts": [
+    {
+     "part": "tray",
+     "x": 5.0,
+     "y": 5.0,
+     "w": 115.3,
+     "h": 96.0,
+     "rot90": false,
+     "height": 19.4
+    }
+   ],
+   "max_height": 19.4
+  },
+  "G_face_black": {
+   "file": "plate_G_face_black.3mf",
+   "material": "PETG black (unchanged from v2)",
+   "parts": [
+    {
+     "part": "face",
+     "x": 5.0,
+     "y": 5.0,
+     "w": 71.5,
+     "h": 16.3,
+     "rot90": true,
+     "height": 30.4
+    },
+    {
+     "part": "tof_frame_B",
+     "x": 82.5,
+     "y": 5.0,
+     "w": 23.6,
+     "h": 14.6,
+     "rot90": true,
+     "height": 1.8
+    }
+   ],
+   "max_height": 30.4
+  },
+  "I_accents_red": {
+   "file": "plate_I_accents_red.3mf",
+   "material": "PETG red (+ 12x spider knee_accent)",
+   "parts": [
+    {
+     "part": "strip",
+     "x": 115.8,
+     "y": 5.0,
+     "w": 58.0,
+     "h": 4.2,
+     "rot90": false,
+     "height": 8.0
+    },
+    {
+     "part": "rear_bar",
+     "x": 179.8,
+     "y": 5.0,
+     "w": 38.0,
+     "h": 4.5,
+     "rot90": true,
+     "height": 4.0
+    },
+    {
+     "part": "vent_L",
+     "x": 5.0,
+     "y": 5.0,
+     "w": 19.8,
+     "h": 19.0,
+     "rot90": true,
+     "height": 8.9
+    },
+    {
+     "part": "vent_R",
+     "x": 30.8,
+     "y": 5.0,
+     "w": 19.8,
+     "h": 19.0,
+     "rot90": true,
+     "height": 8.9
+    },
+    {
+     "part": "rvent_L",
+     "x": 223.8,
+     "y": 5.0,
+     "w": 13.4,
+     "h": 12.8,
+     "rot90": false,
+     "height": 9.5
+    },
+    {
+     "part": "rvent_R",
+     "x": 243.2,
+     "y": 5.0,
+     "w": 13.4,
+     "h": 12.8,
+     "rot90": false,
+     "height": 9.5
+    },
+    {
+     "part": "tof_frame_L",
+     "x": 56.6,
+     "y": 5.0,
+     "w": 23.6,
+     "h": 14.6,
+     "rot90": false,
+     "height": 1.8
+    },
+    {
+     "part": "tof_frame_R",
+     "x": 86.2,
+     "y": 5.0,
+     "w": 23.6,
+     "h": 14.6,
+     "rot90": false,
+     "height": 1.8
+    },
+    {
+     "part": "knee_accent",
+     "x": 115.8,
+     "y": 15.2,
+     "w": 10.2,
+     "h": 7.8,
+     "rot90": false,
+     "height": 1.1
+    },
+    {
+     "part": "knee_accent",
+     "x": 132.0,
+     "y": 15.2,
+     "w": 10.2,
+     "h": 7.8,
+     "rot90": false,
+     "height": 1.1
+    },
+    {
+     "part": "knee_accent",
+     "x": 148.2,
+     "y": 15.2,
+     "w": 10.2,
+     "h": 7.8,
+     "rot90": false,
+     "height": 1.1
+    },
+    {
+     "part": "knee_accent",
+     "x": 179.8,
+     "y": 15.5,
+     "w": 10.2,
+     "h": 7.8,
+     "rot90": false,
+     "height": 1.1
+    },
+    {
+     "part": "knee_accent",
+     "x": 196.0,
+     "y": 15.5,
+     "w": 10.2,
+     "h": 7.8,
+     "rot90": false,
+     "height": 1.1
+    },
+    {
+     "part": "knee_accent",
+     "x": 164.4,
+     "y": 15.2,
+     "w": 7.8,
+     "h": 10.2,
+     "rot90": true,
+     "height": 1.1
+    },
+    {
+     "part": "knee_accent",
+     "x": 243.2,
+     "y": 23.8,
+     "w": 10.2,
+     "h": 7.8,
+     "rot90": false,
+     "height": 1.1
+    },
+    {
+     "part": "knee_accent",
+     "x": 223.8,
+     "y": 23.8,
+     "w": 10.2,
+     "h": 7.8,
+     "rot90": false,
+     "height": 1.1
+    },
+    {
+     "part": "knee_accent",
+     "x": 56.6,
+     "y": 25.6,
+     "w": 10.2,
+     "h": 7.8,
+     "rot90": false,
+     "height": 1.1
+    },
+    {
+     "part": "knee_accent",
+     "x": 72.8,
+     "y": 25.6,
+     "w": 10.2,
+     "h": 7.8,
+     "rot90": false,
+     "height": 1.1
+    },
+    {
+     "part": "knee_accent",
+     "x": 89.0,
+     "y": 25.6,
+     "w": 10.2,
+     "h": 7.8,
+     "rot90": false,
+     "height": 1.1
+    },
+    {
+     "part": "knee_accent",
+     "x": 115.8,
+     "y": 29.0,
+     "w": 10.2,
+     "h": 7.8,
+     "rot90": false,
+     "height": 1.1
+    }
+   ],
+   "max_height": 9.5
+  },
+  "J_spider_hips_dark": {
+   "file": "plate_J_spider_hips_dark.3mf",
+   "material": "PETG dark grey",
+   "parts": [
+    {
+     "part": "hip_mount",
+     "x": 5.0,
+     "y": 5.0,
+     "w": 41.7,
+     "h": 40.6,
+     "rot90": false,
+     "height": 19.8
+    },
+    {
+     "part": "hip_mount",
+     "x": 52.7,
+     "y": 5.0,
+     "w": 41.7,
+     "h": 40.6,
+     "rot90": false,
+     "height": 19.8
+    },
+    {
+     "part": "hip_mount",
+     "x": 100.4,
+     "y": 5.0,
+     "w": 41.7,
+     "h": 40.6,
+     "rot90": false,
+     "height": 19.8
+    },
+    {
+     "part": "hip_mount",
+     "x": 148.1,
+     "y": 5.0,
+     "w": 41.7,
+     "h": 40.6,
+     "rot90": false,
+     "height": 19.8
+    },
+    {
+     "part": "hip_mount",
+     "x": 195.8,
+     "y": 5.0,
+     "w": 41.7,
+     "h": 40.6,
+     "rot90": false,
+     "height": 19.8
+    },
+    {
+     "part": "hip_mount",
+     "x": 5.0,
+     "y": 51.6,
+     "w": 41.7,
+     "h": 40.6,
+     "rot90": false,
+     "height": 19.8
+    },
+    {
+     "part": "coxa",
+     "x": 52.7,
+     "y": 51.6,
+     "w": 44.8,
+     "h": 25.8,
+     "rot90": false,
+     "height": 40.8
+    },
+    {
+     "part": "coxa",
+     "x": 103.5,
+     "y": 51.6,
+     "w": 44.8,
+     "h": 25.8,
+     "rot90": false,
+     "height": 40.8
+    },
+    {
+     "part": "coxa",
+     "x": 154.3,
+     "y": 51.6,
+     "w": 44.8,
+     "h": 25.8,
+     "rot90": false,
+     "height": 40.8
+    },
+    {
+     "part": "coxa",
+     "x": 205.1,
+     "y": 51.6,
+     "w": 44.8,
+     "h": 25.8,
+     "rot90": false,
+     "height": 40.8
+    },
+    {
+     "part": "coxa",
+     "x": 52.7,
+     "y": 83.4,
+     "w": 44.8,
+     "h": 25.8,
+     "rot90": false,
+     "height": 40.8
+    },
+    {
+     "part": "coxa",
+     "x": 103.5,
+     "y": 83.4,
+     "w": 44.8,
+     "h": 25.8,
+     "rot90": false,
+     "height": 40.8
+    },
+    {
+     "part": "coxa_cap",
+     "x": 154.3,
+     "y": 83.4,
+     "w": 40.6,
+     "h": 24.2,
+     "rot90": false,
+     "height": 4.5
+    },
+    {
+     "part": "coxa_cap",
+     "x": 200.9,
+     "y": 83.4,
+     "w": 40.6,
+     "h": 24.2,
+     "rot90": false,
+     "height": 4.5
+    },
+    {
+     "part": "coxa_cap",
+     "x": 5.0,
+     "y": 98.2,
+     "w": 40.6,
+     "h": 24.2,
+     "rot90": false,
+     "height": 4.5
+    },
+    {
+     "part": "coxa_cap",
+     "x": 154.3,
+     "y": 113.6,
+     "w": 40.6,
+     "h": 24.2,
+     "rot90": false,
+     "height": 4.5
+    },
+    {
+     "part": "coxa_cap",
+     "x": 200.9,
+     "y": 113.6,
+     "w": 40.6,
+     "h": 24.2,
+     "rot90": false,
+     "height": 4.5
+    },
+    {
+     "part": "coxa_cap",
+     "x": 52.7,
+     "y": 115.3,
+     "w": 40.6,
+     "h": 24.2,
+     "rot90": false,
+     "height": 4.5
+    }
+   ],
+   "max_height": 40.8
+  },
+  "K_spider_tibiae_dark": {
+   "file": "plate_K_spider_tibiae_dark.3mf",
+   "material": "PETG dark grey",
+   "parts": [
+    {
+     "part": "spider_tibia",
+     "x": 5.0,
+     "y": 5.0,
+     "w": 95.4,
+     "h": 34.1,
+     "rot90": true,
+     "height": 7.0
+    },
+    {
+     "part": "spider_tibia",
+     "x": 106.4,
+     "y": 5.0,
+     "w": 95.4,
+     "h": 34.1,
+     "rot90": true,
+     "height": 7.0
+    },
+    {
+     "part": "spider_tibia",
+     "x": 5.0,
+     "y": 45.1,
+     "w": 95.4,
+     "h": 34.1,
+     "rot90": true,
+     "height": 7.0
+    },
+    {
+     "part": "spider_tibia",
+     "x": 106.4,
+     "y": 45.1,
+     "w": 95.4,
+     "h": 34.1,
+     "rot90": true,
+     "height": 7.0
+    },
+    {
+     "part": "spider_tibia",
+     "x": 207.8,
+     "y": 5.0,
+     "w": 34.1,
+     "h": 95.4,
+     "rot90": false,
+     "height": 7.0
+    },
+    {
+     "part": "spider_tibia",
+     "x": 5.0,
+     "y": 85.2,
+     "w": 95.4,
+     "h": 34.1,
+     "rot90": true,
+     "height": 7.0
+    }
+   ],
+   "max_height": 7.0
+  },
+  "L_spider_femurs_grey": {
+   "file": "plate_L_spider_femurs_grey.3mf",
+   "material": "PETG light grey",
+   "parts": [
+    {
+     "part": "femur_horn",
+     "x": 5.0,
+     "y": 5.0,
+     "w": 45.1,
+     "h": 20.4,
+     "rot90": false,
+     "height": 19.6
+    },
+    {
+     "part": "femur_horn",
+     "x": 56.1,
+     "y": 5.0,
+     "w": 45.1,
+     "h": 20.4,
+     "rot90": false,
+     "height": 19.6
+    },
+    {
+     "part": "femur_horn",
+     "x": 107.2,
+     "y": 5.0,
+     "w": 45.1,
+     "h": 20.4,
+     "rot90": false,
+     "height": 19.6
+    },
+    {
+     "part": "femur_horn",
+     "x": 158.3,
+     "y": 5.0,
+     "w": 45.1,
+     "h": 20.4,
+     "rot90": false,
+     "height": 19.6
+    },
+    {
+     "part": "femur_horn",
+     "x": 209.4,
+     "y": 5.0,
+     "w": 45.1,
+     "h": 20.4,
+     "rot90": false,
+     "height": 19.6
+    },
+    {
+     "part": "femur_horn",
+     "x": 5.0,
+     "y": 31.4,
+     "w": 45.1,
+     "h": 20.4,
+     "rot90": false,
+     "height": 19.6
+    },
+    {
+     "part": "femur_pivot",
+     "x": 56.1,
+     "y": 31.4,
+     "w": 45.1,
+     "h": 20.4,
+     "rot90": false,
+     "height": 19.6
+    },
+    {
+     "part": "femur_pivot",
+     "x": 107.2,
+     "y": 31.4,
+     "w": 45.1,
+     "h": 20.4,
+     "rot90": false,
+     "height": 19.6
+    },
+    {
+     "part": "femur_pivot",
+     "x": 158.3,
+     "y": 31.4,
+     "w": 45.1,
+     "h": 20.4,
+     "rot90": false,
+     "height": 19.6
+    },
+    {
+     "part": "femur_pivot",
+     "x": 209.4,
+     "y": 31.4,
+     "w": 45.1,
+     "h": 20.4,
+     "rot90": false,
+     "height": 19.6
+    },
+    {
+     "part": "femur_pivot",
+     "x": 5.0,
+     "y": 57.8,
+     "w": 45.1,
+     "h": 20.4,
+     "rot90": false,
+     "height": 19.6
+    },
+    {
+     "part": "femur_pivot",
+     "x": 56.1,
+     "y": 57.8,
+     "w": 45.1,
+     "h": 20.4,
+     "rot90": false,
+     "height": 19.6
+    }
+   ],
+   "max_height": 19.6
+  },
+  "M_spider_feet_TPU": {
+   "file": "plate_M_spider_feet_TPU.3mf",
+   "material": "TPU 95A black",
+   "parts": [
+    {
+     "part": "foot_cap",
+     "x": 5.0,
+     "y": 5.0,
+     "w": 10.2,
+     "h": 10.2,
+     "rot90": false,
+     "height": 16.5
+    },
+    {
+     "part": "foot_cap",
+     "x": 21.2,
+     "y": 5.0,
+     "w": 10.2,
+     "h": 10.2,
+     "rot90": false,
+     "height": 16.5
+    },
+    {
+     "part": "foot_cap",
+     "x": 37.4,
+     "y": 5.0,
+     "w": 10.2,
+     "h": 10.2,
+     "rot90": false,
+     "height": 16.5
+    },
+    {
+     "part": "foot_cap",
+     "x": 53.6,
+     "y": 5.0,
+     "w": 10.2,
+     "h": 10.2,
+     "rot90": false,
+     "height": 16.5
+    },
+    {
+     "part": "foot_cap",
+     "x": 69.8,
+     "y": 5.0,
+     "w": 10.2,
+     "h": 10.2,
+     "rot90": false,
+     "height": 16.5
+    },
+    {
+     "part": "foot_cap",
+     "x": 86.0,
+     "y": 5.0,
+     "w": 10.2,
+     "h": 10.2,
+     "rot90": false,
+     "height": 16.5
+    }
+   ],
+   "max_height": 16.5
+  }
+ },
+ "print": {
+  "shell": {
+   "qty": 1,
+   "mat": "PETG white",
+   "why": "open side down, standing on the locating lip; tree supports inside the dome (build plate only)"
+  },
+  "tray": {
+   "qty": 1,
+   "mat": "PETG grey",
+   "why": "floor on the bed, no supports"
+  },
+  "face": {
+   "qty": 1,
+   "mat": "PETG black",
+   "why": "feet on the bed; supports under the stadium's lower arcs"
+  },
+  "strip": {
+   "qty": 1,
+   "mat": "PETG red",
+   "why": "on its edge, curve in the bed plane"
+  },
+  "rear_bar": {
+   "qty": 1,
+   "mat": "PETG red",
+   "why": "standing on its flat lower edge (a 1.8 mm curved wall), no supports"
+  },
+  "vent_L": {
+   "qty": 1,
+   "mat": "PETG red",
+   "why": "outer face up; supports under the flange"
+  },
+  "vent_R": {
+   "qty": 1,
+   "mat": "PETG red",
+   "why": "outer face up; supports under the flange"
+  },
+  "rvent_L": {
+   "qty": 1,
+   "mat": "PETG red",
+   "why": "outer face up; supports under the flange"
+  },
+  "rvent_R": {
+   "qty": 1,
+   "mat": "PETG red",
+   "why": "outer face up; supports under the flange"
+  },
+  "tof_frame_L": {
+   "qty": 1,
+   "mat": "PETG red",
+   "why": "flat ring, outer face up"
+  },
+  "tof_frame_R": {
+   "qty": 1,
+   "mat": "PETG red",
+   "why": "flat ring, outer face up"
+  },
+  "tof_frame_B": {
+   "qty": 1,
+   "mat": "PETG black",
+   "why": "flat ring, outer face up"
+  },
+  "hip_mount": {
+   "qty": 6,
+   "mat": "PETG dark grey",
+   "why": "on its -Y side (arms & teardrop holes grow cleanly in layer plane, zero supports)"
+  },
+  "coxa": {
+   "qty": 6,
+   "mat": "PETG dark grey",
+   "why": "upright on lower bearing arm, 45 deg back-wall chamfer, zero supports"
+  },
+  "coxa_cap": {
+   "qty": 6,
+   "mat": "PETG dark grey",
+   "why": "upside-down flat on top face z=35.3 (horn pocket faces up, zero supports)"
+  },
+  "femur_horn": {
+   "qty": 6,
+   "mat": "PETG light grey",
+   "why": "flat on outer face (bosses grow upward, zero supports)"
+  },
+  "femur_pivot": {
+   "qty": 6,
+   "mat": "PETG light grey",
+   "why": "flat on outer face (bearing pocket & bosses grow upward, zero supports)"
+  },
+  "spider_tibia": {
+   "qty": 6,
+   "mat": "PETG dark grey",
+   "why": "flat on side face (9 mm profile extrusion, zero supports)"
+  },
+  "knee_accent": {
+   "qty": 12,
+   "mat": "PETG red",
+   "why": "flat chevron trim (1.1 mm thick, zero supports)"
+  },
+  "foot_cap": {
+   "qty": 6,
+   "mat": "TPU 95A black",
+   "why": "upright on sole, hollow socket upward, zero supports"
+  }
+ }
+}

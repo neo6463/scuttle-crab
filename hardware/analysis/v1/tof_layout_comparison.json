@@ -1,0 +1,542 @@
+{
+ "A": {
+  "title": "A  current: 3 x front",
+  "sensors": {
+   "C": {
+    "pos": [
+     68.2,
+     0.0,
+     47.0
+    ],
+    "axis": [
+     0.906,
+     0.0,
+     -0.423
+    ],
+    "kind": "ground",
+    "floor_range_mm": 68,
+    "occlusion": {
+     "tripod": [
+      0.0,
+      0.0
+     ],
+     "4-leg crawl": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "L": {
+    "pos": [
+     68.0,
+     24.0,
+     47.0
+    ],
+    "axis": [
+     0.819,
+     0.574,
+     0.0
+    ],
+    "kind": "obstacle",
+    "floor_range_mm": 277,
+    "occlusion": {
+     "tripod": [
+      39.58333333333333,
+      9.342560553633218
+     ],
+     "4-leg crawl": [
+      38.88888888888889,
+      5.536332179930796
+     ]
+    }
+   },
+   "R": {
+    "pos": [
+     68.7,
+     -24.0,
+     47.0
+    ],
+    "axis": [
+     0.819,
+     -0.574,
+     0.0
+    ],
+    "kind": "obstacle",
+    "floor_range_mm": 277,
+    "occlusion": {
+     "tripod": [
+      38.54166666666667,
+      7.26643598615917
+     ],
+     "4-leg crawl": [
+      0.0,
+      1.384083044982699
+     ]
+    }
+   }
+  },
+  "coverage": {
+   "75 x 47 deg lens (Arducam B0165)": {
+    "300": {
+     "cameras_only_pct": 14,
+     "with_tof_pct": 21,
+     "largest_blind_arc_deg": 283,
+     "rear_covered": false,
+     "left_covered": false,
+     "right_covered": false
+    },
+    "600": {
+     "cameras_only_pct": 18,
+     "with_tof_pct": 18,
+     "largest_blind_arc_deg": 297,
+     "rear_covered": false,
+     "left_covered": false,
+     "right_covered": false
+    },
+    "1000": {
+     "cameras_only_pct": 19,
+     "with_tof_pct": 19,
+     "largest_blind_arc_deg": 293,
+     "rear_covered": false,
+     "left_covered": false,
+     "right_covered": false
+    },
+    "ground_strip_tof_pct": 41,
+    "ground_strip_cam_pct": 9
+   },
+   "110 x 90 deg lens (wide M12)": {
+    "300": {
+     "cameras_only_pct": 23,
+     "with_tof_pct": 23,
+     "largest_blind_arc_deg": 277,
+     "rear_covered": false,
+     "left_covered": false,
+     "right_covered": false
+    },
+    "600": {
+     "cameras_only_pct": 27,
+     "with_tof_pct": 27,
+     "largest_blind_arc_deg": 263,
+     "rear_covered": false,
+     "left_covered": false,
+     "right_covered": false
+    },
+    "1000": {
+     "cameras_only_pct": 29,
+     "with_tof_pct": 29,
+     "largest_blind_arc_deg": 257,
+     "rear_covered": false,
+     "left_covered": false,
+     "right_covered": false
+    },
+    "ground_strip_tof_pct": 41,
+    "ground_strip_cam_pct": 93
+   }
+  }
+ },
+ "B": {
+  "title": "B  rear + left + right (high, 8\u00b0 up)",
+  "sensors": {
+   "rear": {
+    "pos": [
+     -74.0,
+     18.0,
+     94.0
+    ],
+    "axis": [
+     -0.99,
+     0.0,
+     0.139
+    ],
+    "kind": "obstacle",
+    "floor_range_mm": 3294,
+    "occlusion": {
+     "tripod": [
+      0.0,
+      0.0
+     ],
+     "4-leg crawl": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "left": {
+    "pos": [
+     40.0,
+     61.5,
+     92.0
+    ],
+    "axis": [
+     0.0,
+     0.99,
+     0.139
+    ],
+    "kind": "obstacle",
+    "floor_range_mm": 3224,
+    "occlusion": {
+     "tripod": [
+      0.0,
+      0.34602076124567477
+     ],
+     "4-leg crawl": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "right": {
+    "pos": [
+     40.0,
+     -61.5,
+     92.0
+    ],
+    "axis": [
+     0.0,
+     -0.99,
+     0.139
+    ],
+    "kind": "obstacle",
+    "floor_range_mm": 3224,
+    "occlusion": {
+     "tripod": [
+      0.0,
+      0.34602076124567477
+     ],
+     "4-leg crawl": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "coverage": {
+   "75 x 47 deg lens (Arducam B0165)": {
+    "300": {
+     "cameras_only_pct": 14,
+     "with_tof_pct": 27,
+     "largest_blind_arc_deg": 86,
+     "rear_covered": true,
+     "left_covered": true,
+     "right_covered": true
+    },
+    "600": {
+     "cameras_only_pct": 18,
+     "with_tof_pct": 32,
+     "largest_blind_arc_deg": 79,
+     "rear_covered": true,
+     "left_covered": true,
+     "right_covered": true
+    },
+    "1000": {
+     "cameras_only_pct": 19,
+     "with_tof_pct": 33,
+     "largest_blind_arc_deg": 76,
+     "rear_covered": true,
+     "left_covered": true,
+     "right_covered": true
+    },
+    "ground_strip_tof_pct": 0,
+    "ground_strip_cam_pct": 9
+   },
+   "110 x 90 deg lens (wide M12)": {
+    "300": {
+     "cameras_only_pct": 23,
+     "with_tof_pct": 36,
+     "largest_blind_arc_deg": 86,
+     "rear_covered": true,
+     "left_covered": true,
+     "right_covered": true
+    },
+    "600": {
+     "cameras_only_pct": 27,
+     "with_tof_pct": 41,
+     "largest_blind_arc_deg": 79,
+     "rear_covered": true,
+     "left_covered": true,
+     "right_covered": true
+    },
+    "1000": {
+     "cameras_only_pct": 29,
+     "with_tof_pct": 43,
+     "largest_blind_arc_deg": 76,
+     "rear_covered": true,
+     "left_covered": true,
+     "right_covered": true
+    },
+    "ground_strip_tof_pct": 0,
+    "ground_strip_cam_pct": 93
+   }
+  }
+ },
+ "B0": {
+  "title": "B0 rear + left + right (low, level)",
+  "sensors": {
+   "rear": {
+    "pos": [
+     -74.0,
+     0.0,
+     47.0
+    ],
+    "axis": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "kind": "obstacle",
+    "floor_range_mm": 277,
+    "occlusion": {
+     "tripod": [
+      0.0,
+      0.0
+     ],
+     "4-leg crawl": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "left": {
+    "pos": [
+     40.0,
+     61.5,
+     47.0
+    ],
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "kind": "obstacle",
+    "floor_range_mm": 277,
+    "occlusion": {
+     "tripod": [
+      35.41666666666667,
+      10.034602076124568
+     ],
+     "4-leg crawl": [
+      1.3888888888888888,
+      2.422145328719723
+     ]
+    }
+   },
+   "right": {
+    "pos": [
+     40.0,
+     -61.5,
+     47.0
+    ],
+    "axis": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "kind": "obstacle",
+    "floor_range_mm": 277,
+    "occlusion": {
+     "tripod": [
+      35.41666666666667,
+      9.688581314878892
+     ],
+     "4-leg crawl": [
+      1.3888888888888888,
+      2.422145328719723
+     ]
+    }
+   }
+  },
+  "coverage": {
+   "75 x 47 deg lens (Arducam B0165)": {
+    "300": {
+     "cameras_only_pct": 14,
+     "with_tof_pct": 27,
+     "largest_blind_arc_deg": 82,
+     "rear_covered": true,
+     "left_covered": true,
+     "right_covered": true
+    },
+    "600": {
+     "cameras_only_pct": 18,
+     "with_tof_pct": 18,
+     "largest_blind_arc_deg": 297,
+     "rear_covered": false,
+     "left_covered": false,
+     "right_covered": false
+    },
+    "1000": {
+     "cameras_only_pct": 19,
+     "with_tof_pct": 19,
+     "largest_blind_arc_deg": 293,
+     "rear_covered": false,
+     "left_covered": false,
+     "right_covered": false
+    },
+    "ground_strip_tof_pct": 0,
+    "ground_strip_cam_pct": 9
+   },
+   "110 x 90 deg lens (wide M12)": {
+    "300": {
+     "cameras_only_pct": 23,
+     "with_tof_pct": 36,
+     "largest_blind_arc_deg": 82,
+     "rear_covered": true,
+     "left_covered": true,
+     "right_covered": true
+    },
+    "600": {
+     "cameras_only_pct": 27,
+     "with_tof_pct": 27,
+     "largest_blind_arc_deg": 263,
+     "rear_covered": false,
+     "left_covered": false,
+     "right_covered": false
+    },
+    "1000": {
+     "cameras_only_pct": 29,
+     "with_tof_pct": 29,
+     "largest_blind_arc_deg": 257,
+     "rear_covered": false,
+     "left_covered": false,
+     "right_covered": false
+    },
+    "ground_strip_tof_pct": 0,
+    "ground_strip_cam_pct": 93
+   }
+  }
+ },
+ "C": {
+  "title": "C  front-down + left + right",
+  "sensors": {
+   "front-down": {
+    "pos": [
+     68.2,
+     0.0,
+     47.0
+    ],
+    "axis": [
+     0.906,
+     0.0,
+     -0.423
+    ],
+    "kind": "ground",
+    "floor_range_mm": 68,
+    "occlusion": {
+     "tripod": [
+      0.0,
+      0.0
+     ],
+     "4-leg crawl": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "left": {
+    "pos": [
+     40.0,
+     61.5,
+     92.0
+    ],
+    "axis": [
+     0.0,
+     0.99,
+     0.139
+    ],
+    "kind": "obstacle",
+    "floor_range_mm": 3224,
+    "occlusion": {
+     "tripod": [
+      0.0,
+      0.34602076124567477
+     ],
+     "4-leg crawl": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "right": {
+    "pos": [
+     40.0,
+     -61.5,
+     92.0
+    ],
+    "axis": [
+     0.0,
+     -0.99,
+     0.139
+    ],
+    "kind": "obstacle",
+    "floor_range_mm": 3224,
+    "occlusion": {
+     "tripod": [
+      0.0,
+      0.34602076124567477
+     ],
+     "4-leg crawl": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "coverage": {
+   "75 x 47 deg lens (Arducam B0165)": {
+    "300": {
+     "cameras_only_pct": 14,
+     "with_tof_pct": 23,
+     "largest_blind_arc_deg": 179,
+     "rear_covered": false,
+     "left_covered": true,
+     "right_covered": true
+    },
+    "600": {
+     "cameras_only_pct": 18,
+     "with_tof_pct": 27,
+     "largest_blind_arc_deg": 171,
+     "rear_covered": false,
+     "left_covered": true,
+     "right_covered": true
+    },
+    "1000": {
+     "cameras_only_pct": 19,
+     "with_tof_pct": 29,
+     "largest_blind_arc_deg": 167,
+     "rear_covered": false,
+     "left_covered": true,
+     "right_covered": true
+    },
+    "ground_strip_tof_pct": 41,
+    "ground_strip_cam_pct": 9
+   },
+   "110 x 90 deg lens (wide M12)": {
+    "300": {
+     "cameras_only_pct": 23,
+     "with_tof_pct": 32,
+     "largest_blind_arc_deg": 179,
+     "rear_covered": false,
+     "left_covered": true,
+     "right_covered": true
+    },
+    "600": {
+     "cameras_only_pct": 27,
+     "with_tof_pct": 36,
+     "largest_blind_arc_deg": 171,
+     "rear_covered": false,
+     "left_covered": true,
+     "right_covered": true
+    },
+    "1000": {
+     "cameras_only_pct": 29,
+     "with_tof_pct": 39,
+     "largest_blind_arc_deg": 167,
+     "rear_covered": false,
+     "left_covered": true,
+     "right_covered": true
+    },
+    "ground_strip_tof_pct": 41,
+    "ground_strip_cam_pct": 93
+   }
+  }
+ }
+}

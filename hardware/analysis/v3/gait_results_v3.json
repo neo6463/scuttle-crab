@@ -1,0 +1,770 @@
+{
+ "com_B_mm": {
+  "6": [
+   0.3,
+   1.0,
+   83.0
+  ],
+  "5-LF": [
+   -8.3,
+   -5.1,
+   84.8
+  ],
+  "5p-LF": [
+   -0.0,
+   0.7,
+   83.9
+  ],
+  "5-LM": [
+   0.1,
+   -6.9,
+   84.8
+  ],
+  "5p-LM": [
+   0.3,
+   0.5,
+   83.9
+  ],
+  "5-LR": [
+   8.6,
+   -5.3,
+   84.8
+  ],
+  "5p-LR": [
+   0.5,
+   0.7,
+   83.9
+  ],
+  "5-RF": [
+   -8.0,
+   7.4,
+   84.8
+  ],
+  "5p-RF": [
+   -0.0,
+   1.2,
+   83.9
+  ],
+  "5-RM": [
+   0.4,
+   9.1,
+   84.8
+  ],
+  "5p-RM": [
+   0.3,
+   1.4,
+   83.9
+  ],
+  "5-RR": [
+   8.8,
+   7.2,
+   84.8
+  ],
+  "5p-RR": [
+   0.5,
+   1.2,
+   83.9
+  ],
+  "4": [
+   0.3,
+   1.2,
+   87.1
+  ],
+  "4p": [
+   0.3,
+   1.0,
+   84.8
+  ],
+  "fb-LM": [
+   0.1,
+   -6.5,
+   85.8
+  ],
+  "fb-RM": [
+   0.4,
+   8.6,
+   85.8
+  ]
+ },
+ "mass_g": {
+  "6": 832.2,
+  "5-LF": 742.4,
+  "5p-LF": 832.2,
+  "5-LM": 742.4,
+  "5p-LM": 832.2,
+  "5-LR": 742.4,
+  "5p-LR": 832.2,
+  "5-RF": 742.4,
+  "5p-RF": 832.2,
+  "5-RM": 742.4,
+  "5p-RM": 832.2,
+  "5-RR": 742.4,
+  "5p-RR": 832.2,
+  "4": 652.6,
+  "4p": 832.2,
+  "fb-LM": 742.4,
+  "fb-RM": 742.4
+ },
+ "gaits": [
+  {
+   "violation": 0.0,
+   "td_err": 5.47,
+   "jump": 3.26,
+   "per_err": 0.0,
+   "name": "6 legs - tripod",
+   "legs": 6,
+   "stroke": 22.0,
+   "kind": "wave",
+   "x_bias": 0.0,
+   "th0": {
+    "LF": -0.0,
+    "RF": 0.0,
+    "LR": 0.0,
+    "RR": -0.0
+   },
+   "min_margin": 37.01,
+   "mean_margin": 40.99,
+   "max_slip": 0.1,
+   "max_tau": 0.86,
+   "max_tau_dyn": 1.1,
+   "roll": 0.02,
+   "pitch": 1.67,
+   "yaw_body": 0.06,
+   "limits_ok": true,
+   "travel_per_cycle": 44.0,
+   "cycle_s": 0.6,
+   "speed": 73.33,
+   "chosen": "6 legs - tripod",
+   "target": 25.0,
+   "meets_target": true,
+   "leg_clearance_mm": 6.0,
+   "clearance_at": [
+    "LF",
+    "LM",
+    9.3,
+    -12.1,
+    0.0
+   ],
+   "yaw_extremes": {
+    "LR": [
+     -10.2,
+     7.9
+    ],
+    "LM": [
+     -12.1,
+     11.7
+    ],
+    "LF": [
+     -8.2,
+     9.7
+    ],
+    "RR": [
+     -7.9,
+     10.2
+    ],
+    "RM": [
+     -11.7,
+     12.1
+    ],
+    "RF": [
+     -9.7,
+     8.2
+    ]
+   },
+   "relaxed_torque": false,
+   "tau_pct_of_stall": 39,
+   "tau_dyn_pct_of_stall": 50,
+   "v2_min_margin": 32.45
+  },
+  {
+   "violation": 0.0,
+   "td_err": 5.96,
+   "jump": 7.32,
+   "per_err": 0.0,
+   "name": "6 legs - tetrapod",
+   "legs": 6,
+   "stroke": 24.0,
+   "kind": "wave",
+   "x_bias": 0.0,
+   "th0": {
+    "LF": 10.0,
+    "RF": -10.0,
+    "LR": -10.0,
+    "RR": 10.0
+   },
+   "min_margin": 34.19,
+   "mean_margin": 40.18,
+   "max_slip": 0.04,
+   "max_tau": 0.86,
+   "max_tau_dyn": 0.95,
+   "roll": 5.46,
+   "pitch": 1.41,
+   "yaw_body": 5.39,
+   "limits_ok": true,
+   "travel_per_cycle": 36.0,
+   "cycle_s": 0.9,
+   "speed": 40.0,
+   "chosen": "6 legs - tetrapod",
+   "target": 25.0,
+   "meets_target": true,
+   "leg_clearance_mm": 6.0,
+   "clearance_at": [
+    "LF",
+    "LM",
+    -18.7,
+    -4.7,
+    0.0
+   ],
+   "yaw_extremes": {
+    "LR": [
+     -21.8,
+     14.7
+    ],
+    "LM": [
+     -9.2,
+     11.4
+    ],
+    "LF": [
+     -32.7,
+     27.8
+    ],
+    "RR": [
+     3.7,
+     27.8
+    ],
+    "RM": [
+     -8.4,
+     6.9
+    ],
+    "RF": [
+     -21.3,
+     15.0
+    ]
+   },
+   "relaxed_torque": false,
+   "tau_pct_of_stall": 39,
+   "tau_dyn_pct_of_stall": 43,
+   "v2_min_margin": 34.9
+  },
+  {
+   "violation": 0.0,
+   "td_err": 4.39,
+   "jump": 1.59,
+   "per_err": 0.0,
+   "name": "6 legs - wave (5 in stance)",
+   "legs": 6,
+   "stroke": 12.0,
+   "kind": "wave",
+   "x_bias": 0.0,
+   "th0": {
+    "LF": -0.0,
+    "RF": 0.0,
+    "LR": 0.0,
+    "RR": -0.0
+   },
+   "min_margin": 39.4,
+   "mean_margin": 54.11,
+   "max_slip": 0.11,
+   "max_tau": 0.87,
+   "max_tau_dyn": 1.0,
+   "roll": 4.07,
+   "pitch": 0.31,
+   "yaw_body": 9.48,
+   "limits_ok": true,
+   "travel_per_cycle": 14.4,
+   "cycle_s": 1.8,
+   "speed": 8.0,
+   "chosen": "6 legs - wave (5 in stance)",
+   "target": 25.0,
+   "meets_target": true,
+   "leg_clearance_mm": 6.0,
+   "clearance_at": [
+    "LF",
+    "LM",
+    3.9,
+    25.2,
+    0.0
+   ],
+   "yaw_extremes": {
+    "LR": [
+     -5.1,
+     43.0
+    ],
+    "LM": [
+     -25.4,
+     25.3
+    ],
+    "LF": [
+     -42.9,
+     5.3
+    ],
+    "RR": [
+     -8.8,
+     31.4
+    ],
+    "RM": [
+     -20.3,
+     20.6
+    ],
+    "RF": [
+     -31.1,
+     9.1
+    ]
+   },
+   "relaxed_torque": false,
+   "tau_pct_of_stall": 40,
+   "tau_dyn_pct_of_stall": 45,
+   "v2_min_margin": 31.77
+  },
+  {
+   "violation": 7.79,
+   "td_err": 1.68,
+   "jump": 0.0,
+   "per_err": 0.0,
+   "name": "5 legs - LR lost",
+   "legs": 5,
+   "stroke": 12.0,
+   "kind": "crawl",
+   "x_bias": 0.0,
+   "th0": {
+    "LF": 6.0,
+    "RF": -6.0,
+    "RR": 6.0,
+    "LM": 10.0
+   },
+   "min_margin": 4.85,
+   "mean_margin": 30.05,
+   "max_slip": 0.05,
+   "max_tau": 1.27,
+   "max_tau_dyn": 1.49,
+   "roll": 2.81,
+   "pitch": 0.55,
+   "yaw_body": 5.04,
+   "limits_ok": true,
+   "travel_per_cycle": 12.0,
+   "cycle_s": 3.5,
+   "speed": 3.43,
+   "chosen": "5 legs - LR lost",
+   "target": 15.0,
+   "meets_target": false,
+   "leg_clearance_mm": 6.0,
+   "clearance_at": [
+    "LF",
+    "LM",
+    16.8,
+    20.6,
+    0.0
+   ],
+   "yaw_extremes": {
+    "LM": [
+     -1.5,
+     21.0
+    ],
+    "LF": [
+     -15.5,
+     18.6
+    ],
+    "RR": [
+     -9.3,
+     15.7
+    ],
+    "RM": [
+     -12.8,
+     12.8
+    ],
+    "RF": [
+     -20.7,
+     14.3
+    ]
+   },
+   "relaxed_torque": true,
+   "tau_pct_of_stall": 58,
+   "tau_dyn_pct_of_stall": 68,
+   "v2_min_margin": 9.54
+  },
+  {
+   "violation": 0.0,
+   "td_err": 1.92,
+   "jump": 0.0,
+   "per_err": 0.0,
+   "name": "5 legs - LM lost",
+   "legs": 4,
+   "stroke": 30.0,
+   "kind": "crawl",
+   "x_bias": 0.0,
+   "th0": {
+    "LF": 30.0,
+    "RF": -30.0,
+    "LR": -30.0,
+    "RR": 30.0
+   },
+   "min_margin": 8.65,
+   "mean_margin": 34.94,
+   "max_slip": 0.03,
+   "max_tau": 0.64,
+   "max_tau_dyn": 0.85,
+   "roll": 2.3,
+   "pitch": 0.52,
+   "yaw_body": 3.76,
+   "limits_ok": true,
+   "travel_per_cycle": 30.0,
+   "cycle_s": 2.8,
+   "speed": 10.71,
+   "chosen": "5 legs - LM lost (RM parked, 4-leg crawl)",
+   "target": 15.0,
+   "meets_target": false,
+   "leg_clearance_mm": 6.0,
+   "clearance_at": [
+    "LF",
+    "RF",
+    3.7,
+    -10.9,
+    0.0
+   ],
+   "yaw_extremes": {
+    "LF": [
+     -12.4,
+     49.1
+    ],
+    "LR": [
+     -48.7,
+     35.1
+    ],
+    "RF": [
+     -49.1,
+     12.4
+    ],
+    "RR": [
+     -35.1,
+     48.7
+    ]
+   },
+   "relaxed_torque": false,
+   "tau_pct_of_stall": 29,
+   "tau_dyn_pct_of_stall": 39,
+   "v2_min_margin": 8.91
+  },
+  {
+   "violation": 7.62,
+   "td_err": 2.85,
+   "jump": 0.0,
+   "per_err": 0.0,
+   "name": "5 legs - LF lost",
+   "legs": 5,
+   "stroke": 12.0,
+   "kind": "crawl",
+   "x_bias": -0.0,
+   "th0": {
+    "RF": -0.0,
+    "LR": -0.0,
+    "RR": 0.0,
+    "LM": -18.0
+   },
+   "min_margin": 8.9,
+   "mean_margin": 32.53,
+   "max_slip": 0.2,
+   "max_tau": 1.26,
+   "max_tau_dyn": 1.48,
+   "roll": 3.02,
+   "pitch": 0.59,
+   "yaw_body": 7.58,
+   "limits_ok": true,
+   "travel_per_cycle": 12.0,
+   "cycle_s": 3.5,
+   "speed": 3.43,
+   "chosen": "5 legs - LF lost",
+   "target": 15.0,
+   "meets_target": false,
+   "leg_clearance_mm": 6.0,
+   "clearance_at": [
+    "LM",
+    "LR",
+    -13.6,
+    7.9,
+    0.0
+   ],
+   "yaw_extremes": {
+    "LR": [
+     -16.8,
+     8.3
+    ],
+    "LM": [
+     -40.9,
+     -1.5
+    ],
+    "RR": [
+     -20.7,
+     9.9
+    ],
+    "RM": [
+     -17.6,
+     21.6
+    ],
+    "RF": [
+     -20.1,
+     18.8
+    ]
+   },
+   "relaxed_torque": true,
+   "tau_pct_of_stall": 57,
+   "tau_dyn_pct_of_stall": 67,
+   "v2_min_margin": 13.5
+  },
+  {
+   "violation": 7.21,
+   "td_err": 1.68,
+   "jump": 0.0,
+   "per_err": 0.0,
+   "name": "5 legs - RR lost",
+   "legs": 5,
+   "stroke": 12.0,
+   "kind": "crawl",
+   "x_bias": 0.0,
+   "th0": {
+    "LF": 6.0,
+    "RF": -6.0,
+    "LR": -6.0,
+    "RM": -10.0
+   },
+   "min_margin": 4.95,
+   "mean_margin": 30.55,
+   "max_slip": 0.05,
+   "max_tau": 1.24,
+   "max_tau_dyn": 1.46,
+   "roll": 2.81,
+   "pitch": 0.55,
+   "yaw_body": 5.04,
+   "limits_ok": true,
+   "travel_per_cycle": 12.0,
+   "cycle_s": 3.5,
+   "speed": 3.43,
+   "chosen": "5 legs - RR lost",
+   "target": 15.0,
+   "meets_target": false,
+   "leg_clearance_mm": 6.0,
+   "clearance_at": [
+    "LF",
+    "LM",
+    18.7,
+    8.6,
+    0.0
+   ],
+   "yaw_extremes": {
+    "LR": [
+     -15.7,
+     9.3
+    ],
+    "LM": [
+     -12.8,
+     12.8
+    ],
+    "LF": [
+     -14.3,
+     20.7
+    ],
+    "RM": [
+     -21.0,
+     1.5
+    ],
+    "RF": [
+     -18.6,
+     15.5
+    ]
+   },
+   "relaxed_torque": true,
+   "tau_pct_of_stall": 56,
+   "tau_dyn_pct_of_stall": 66,
+   "v2_min_margin": 10.98
+  },
+  {
+   "violation": 0.0,
+   "td_err": 1.92,
+   "jump": 0.0,
+   "per_err": 0.0,
+   "name": "5 legs - RM lost",
+   "legs": 4,
+   "stroke": 30.0,
+   "kind": "crawl",
+   "x_bias": 0.0,
+   "th0": {
+    "LF": 30.0,
+    "RF": -30.0,
+    "LR": -30.0,
+    "RR": 30.0
+   },
+   "min_margin": 6.93,
+   "mean_margin": 34.88,
+   "max_slip": 0.03,
+   "max_tau": 0.66,
+   "max_tau_dyn": 0.88,
+   "roll": 2.3,
+   "pitch": 0.52,
+   "yaw_body": 3.76,
+   "limits_ok": true,
+   "travel_per_cycle": 30.0,
+   "cycle_s": 2.8,
+   "speed": 10.71,
+   "chosen": "5 legs - RM lost (LM parked, 4-leg crawl)",
+   "target": 15.0,
+   "meets_target": false,
+   "leg_clearance_mm": 6.0,
+   "clearance_at": [
+    "LF",
+    "RF",
+    3.7,
+    -10.9,
+    0.0
+   ],
+   "yaw_extremes": {
+    "LF": [
+     -12.4,
+     49.1
+    ],
+    "LR": [
+     -48.7,
+     35.1
+    ],
+    "RF": [
+     -49.1,
+     12.4
+    ],
+    "RR": [
+     -35.1,
+     48.7
+    ]
+   },
+   "relaxed_torque": false,
+   "tau_pct_of_stall": 30,
+   "tau_dyn_pct_of_stall": 40,
+   "v2_min_margin": 20.09
+  },
+  {
+   "violation": 7.2,
+   "td_err": 2.85,
+   "jump": 0.0,
+   "per_err": 0.0,
+   "name": "5 legs - RF lost",
+   "legs": 5,
+   "stroke": 12.0,
+   "kind": "crawl",
+   "x_bias": -0.0,
+   "th0": {
+    "LF": 0.0,
+    "LR": -0.0,
+    "RR": 0.0,
+    "RM": 18.0
+   },
+   "min_margin": 9.03,
+   "mean_margin": 33.08,
+   "max_slip": 0.2,
+   "max_tau": 1.24,
+   "max_tau_dyn": 1.45,
+   "roll": 3.02,
+   "pitch": 0.59,
+   "yaw_body": 7.58,
+   "limits_ok": true,
+   "travel_per_cycle": 12.0,
+   "cycle_s": 3.5,
+   "speed": 3.43,
+   "chosen": "5 legs - RF lost",
+   "target": 15.0,
+   "meets_target": false,
+   "leg_clearance_mm": 6.0,
+   "clearance_at": [
+    "LF",
+    "LM",
+    19.6,
+    13.8,
+    0.0
+   ],
+   "yaw_extremes": {
+    "LR": [
+     -9.9,
+     20.7
+    ],
+    "LM": [
+     -21.6,
+     17.6
+    ],
+    "LF": [
+     -18.8,
+     20.1
+    ],
+    "RR": [
+     -8.3,
+     16.8
+    ],
+    "RM": [
+     1.5,
+     40.9
+    ]
+   },
+   "relaxed_torque": true,
+   "tau_pct_of_stall": 56,
+   "tau_dyn_pct_of_stall": 66,
+   "v2_min_margin": 14.62
+  },
+  {
+   "violation": 0.0,
+   "td_err": 2.71,
+   "jump": 0.0,
+   "per_err": 0.0,
+   "name": "4 legs - crawl (middle pair lost)",
+   "legs": 4,
+   "stroke": 32.0,
+   "kind": "crawl",
+   "x_bias": 0.0,
+   "th0": {
+    "LF": 30.0,
+    "RF": -30.0,
+    "LR": -30.0,
+    "RR": 30.0
+   },
+   "min_margin": 14.49,
+   "mean_margin": 38.02,
+   "max_slip": 0.02,
+   "max_tau": 0.68,
+   "max_tau_dyn": 0.9,
+   "roll": 2.75,
+   "pitch": 0.36,
+   "yaw_body": 4.57,
+   "limits_ok": true,
+   "travel_per_cycle": 32.0,
+   "cycle_s": 2.0,
+   "speed": 16.0,
+   "chosen": "4 legs - crawl (middle pair lost)",
+   "target": 12.0,
+   "meets_target": true,
+   "leg_clearance_mm": 6.0,
+   "clearance_at": [
+    "LF",
+    "RF",
+    15.4,
+    -8.4,
+    0.0
+   ],
+   "yaw_extremes": {
+    "LF": [
+     6.6,
+     58.7
+    ],
+    "LR": [
+     -54.6,
+     30.6
+    ],
+    "RF": [
+     -58.7,
+     -6.6
+    ],
+    "RR": [
+     -30.6,
+     54.6
+    ]
+   },
+   "relaxed_torque": false,
+   "tau_pct_of_stall": 31,
+   "tau_dyn_pct_of_stall": 41,
+   "v2_min_margin": 16.81
+  }
+ ]
+}

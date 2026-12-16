@@ -1,0 +1,53 @@
+section,item,spec,qty,used_for,unit_mass_g,notes
+1 Printed parts,chassis,"PETG, stl/chassis_x1.stl",1,"body tub: 6 pod sockets (inserts + blind-mate sleeve), battery bay, ToF + OLED mounts, vents",147.9,print: floor on the bed; wall holes are teardrops / short bridges
+1 Printed parts,lid,"PETG, stl/lid_x1.stl",1,"top cover: eye-bar seat, camera FFC slots, vents",50.7,print: top face on the bed; locating lips point up
+1 Printed parts,deck,"PETG, stl/deck_x1.stl",1,"electronics deck: Pi 5 standoffs, PCA9685 seat, cable + tie-wrap slots",38.3,"print: plate on the bed, standoffs up"
+1 Printed parts,eye_bar,"PETG, stl/eye_bar_x1.stl",1,"stereo camera bar (70 mm baseline, 10 deg down-tilt)",22.3,print: foot on the bed; holder windows are vertical
+1 Printed parts,oled_clamp,"PETG, stl/oled_clamp_x1.stl",1,clamps the OLED behind the front window,2.9,print: flat plate
+1 Printed parts,battery_door,"PETG, stl/battery_door_x1.stl",1,rear battery hatch (2 screws),5.5,"print: outer face on the bed, lip up"
+1 Printed parts,socket_cover,"PETG, stl/socket_cover_x2.stl",2,blanking plate for an empty pod socket,6.9,"print: plate on the bed, bosses up (print 2 for the 4-leg build); not used in the 6-leg build"
+1 Printed parts,hip_bracket,"PETG, stl/hip_bracket_x6.stl",6,"static C-bracket: bolts to the body, holds yaw horn (top) + yaw bearing (bottom)",17.3,"print: C-bracket on its side: arms grow in-plane (no layer-split under the horn load), pivot holes are teardrops"
+1 Printed parts,coxa,"PETG, stl/coxa_x6.stl",6,rotating hip block carrying both servos,16.6,print: servo pocket open upwards
+1 Printed parts,femur_horn,"PETG, stl/femur_horn_x6.stl",6,"femur plate, lift-horn side",5.7,"print: flat plate, horn recess up"
+1 Printed parts,femur_pivot,"PETG, stl/femur_pivot_x6.stl",6,"femur plate, bearing side (nyloc pockets)",5.7,"print: flat plate, nut pockets up"
+1 Printed parts,tibia,"PETG, stl/tibia_x6.stl",6,"near-vertical shank, clamped between the femur plates",6.3,print: flat plate (bending loads in the layer plane)
+1 Printed parts,foot_cap,"TPU 95A, stl/foot_cap_x6.stl",6,TPU boot = ground contact,1.6,"print: sole on the bed, opening up"
+2 Purchased mechanical + electronics,623ZZ,623ZZ / 623-2Z ball bearing 3 x 10 x 4 mm,12,2 per leg: opposite-side support of both joints,1.6,
+2 Purchased mechanical + electronics,MG90S,TowerPro MG90S metal-gear micro servo,12,2 per leg: yaw (hip) + lift,13.4,"each comes with horns, a horn centre screw and 2 tab screws - the BOM counts tab screws separately"
+2 Purchased mechanical + electronics,battery,"2S 7.4 V 2200 mAh LiPo, approx. 105 x 35 x 20 mm, XT30",1,main battery,120.0,envelope parameter body/batt - measure your pack
+2 Purchased mechanical + electronics,cam,"OV9281 1 MP global-shutter mono camera, 25 x 24 mm board, M12 lens",2,front stereo pair (70 mm baseline),6.0,"needs a 22-pin (Pi 5) to 15-pin FFC, 150-200 mm"
+2 Purchased mechanical + electronics,dupont_2x3,2x3 Dupont (0.1 in) housing + 6 male crimp pins,6,pod side of the blind-mate connector,0.6,"glued into the bracket web window, pins protrude 6 mm"
+2 Purchased mechanical + electronics,dupont_2x3_female,2x3 Dupont (0.1 in) housing + 6 female crimp pins,6,"body side, in the socket sleeve",0.6,
+2 Purchased mechanical + electronics,horn,MG90S single-arm horn (supplied with the servo),12,1 per servo,0.4,"yaw horn is screwed to the bracket, lift horn to the femur plate"
+2 Purchased mechanical + electronics,oled,"1.3 in 128x64 OLED, SH1106, I2C (4-pin)",1,expressive face,6.0,envelope from vendor drawings - measure
+2 Purchased mechanical + electronics,pca9685,PCA9685 16-channel PWM servo driver (Adafruit 815 or clone),1,servo PWM over I2C,9.0,"V+ terminal fed by the 6 V UBEC, NOT by the Pi"
+2 Purchased mechanical + electronics,pi5,Raspberry Pi 5 (4 or 8 GB) + official Active Cooler,1,main computer,75.0,
+2 Purchased mechanical + electronics,pi_buck,5.1 V / 5 A step-down regulator (e.g. Pololu D36V50F5),1,Pi 5 supply (separate from servos),10.0,
+2 Purchased mechanical + electronics,switch,"panel toggle switch, 6 mm bushing, >= 10 A",1,main power,4.0,"rear wall, hole 6.2 mm"
+2 Purchased mechanical + electronics,tof,"VL53L1X ToF carrier (Pololu 3415 size, 12.7 x 17.8 mm)",3,front + left + right obstacle sensing,0.5,same I2C address: wire each XSHUT to a Pi GPIO and re-address at boot
+2 Purchased mechanical + electronics,ubec,"6.0 V UBEC, >= 8 A continuous (e.g. 8-10 A switching BEC)",1,servo power rail,25.0,12 x MG90S stall = 8.4 A worst case
+3 Fasteners,M2.5_insert,"M2.5 heat-set insert, L 4.0 mm (hole 3.2 mm)",4,Pi standoffs in the deck (4),0.2,buy 6 (spares)
+3 Fasteners,M2.5x5_button,ISO 7380 M2.5x5 button head screw,4,Raspberry Pi 5 (4),0.2,buy 6 (spares)
+3 Fasteners,M2x5_self_tap,M2x5 pan head self-tapping screw,14,"ToF carriers (2 each), cameras (4 each)",0.15,buy 16 (spares)
+3 Fasteners,M2x6_self_tap,M2x6 pan head self-tapping screw,2,OLED clamp (2),0.2,buy 4 (spares)
+3 Fasteners,M2x8_self_tap,M2x8 pan head self-tapping screw for plastics (PT / ST2.2),48,servo tabs (2 per servo) + horn-to-printed-part (2 per horn),0.25,buy 53 (spares)
+3 Fasteners,M3_insert,"M3 heat-set insert, L 5.7 mm, OD 4.6 mm (hole 4.0 mm)",34,"body sockets (24), lid (4), deck (4), door (2)",0.35,buy 37 (spares)
+3 Fasteners,M3_insert_short,"M3 heat-set insert, L 4.0 mm (hole 4.0 mm)",12,pivot axle anchors in the coxa (2 per pod),0.25,buy 14 (spares)
+3 Fasteners,M3_nyloc,ISO 10511 M3 nyloc nut,14,"knee clamp (2 per leg), eye bar (2)",0.35,buy 16 (spares)
+3 Fasteners,M3x10_button,ISO 7380 M3x10 button head screw,12,yaw + lift pivot axles through the 623ZZ (2 per pod),0.85,buy 14 (spares)
+3 Fasteners,M3x10_socket,ISO 4762 M3x10 socket head cap screw,24,pod -> body ear bolts (4 per pod),0.95,buy 26 (spares)
+3 Fasteners,M3x12_socket,ISO 4762 M3x12 socket head cap screw,2,eye bar through the lid (2),1.1,buy 4 (spares)
+3 Fasteners,M3x50_socket,"ISO 4762 M3x50 socket head cap screw, A2 or 8.8",12,knee clamp: femur plates + tibia (2 per leg),3.15,buy 14 (spares)
+3 Fasteners,M3x8_button,ISO 7380 M3x8 button head screw,10,"lid (4), deck (4), battery door (2)",0.75,buy 12 (spares)
+3 Fasteners,shim_3x5x0.5,DIN 988 shim washer 3 x 5 x 0.5 mm,12,under each pivot axle head (2 per pod),0.05,buy 14 (spares)
+3 Fasteners,spacer_3x5x1.5,inner-race spacer 3.2 x 5 x 1.5 mm (or 3 x DIN 988 3x5x0.5 shims),12,keeps the 623ZZ shield off the coxa (2 per pod),0.15,buy 14 (spares)
+3 Fasteners,horn_centre_screw,servo horn centre screw (supplied with MG90S),12,horn to output spline,0.1,from the servo bags
+4 Wiring + consumables,FFC 22-pin 0.5 mm to 15-pin 1.0 mm camera cable,"FFC 22-pin 0.5 mm to 15-pin 1.0 mm camera cable, 200 mm",2,camera -> Pi 5 CAM/DISP ports,,lumped in the 55 g harness allowance
+4 Wiring + consumables,XT30 connector pair,XT30 connector pair,2,battery lead + power distribution,,lumped in the 55 g harness allowance
+4 Wiring + consumables,inline blade-fuse holder + 10 A fuse,inline blade-fuse holder + 10 A fuse,1,"battery positive, before the switch",,lumped in the 55 g harness allowance
+4 Wiring + consumables,silicone wire 18 AWG (red/black),"silicone wire 18 AWG (red/black), 0.5 m each",1,battery -> switch -> UBEC / buck,,lumped in the 55 g harness allowance
+4 Wiring + consumables,silicone wire 22-24 AWG,"silicone wire 22-24 AWG, 3 colours, approx. 3 m",1,"pod harness: 6 wires per pod, 120-150 mm service loop",,lumped in the 55 g harness allowance
+4 Wiring + consumables,female-female jumper wires / JST-SH (Qwiic) leads,female-female jumper wires / JST-SH (Qwiic) leads,10,"I2C bus to OLED, PCA9685, 3 x ToF; XSHUT lines",,lumped in the 55 g harness allowance
+4 Wiring + consumables,hook-and-loop strap 20 mm x 200 mm,hook-and-loop strap 20 mm x 200 mm,1,battery retention (battery slides for COM trim),,lumped in the 55 g harness allowance
+4 Wiring + consumables,zip ties 2.5 mm,zip ties 2.5 mm,20,harness to deck tie slots,,lumped in the 55 g harness allowance
+4 Wiring + consumables,heat-shrink tubing assortment,heat-shrink tubing assortment,1,servo extension joints,,lumped in the 55 g harness allowance

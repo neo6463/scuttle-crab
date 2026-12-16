@@ -1,0 +1,25 @@
+leg,moving,against,min_gap_mm,at_yaw_lift,overlap_mm3
+LF,coxa group,body + other pods,7.3,"[-30, -25.0]",0.0
+LF,coxa group,own bracket,0.0,"[70, -25.0]",0.0
+LF,leg group,body + other pods,10.0,"[-70, -25.0]",0.0
+LF,leg group,own bracket,9.52,"[-30, 70.0]",0.0
+LM,coxa group,body + other pods,7.3,"[-30, -25.0]",0.0
+LM,coxa group,own bracket,0.0,"[30, -25.0]",0.0
+LM,leg group,body + other pods,10.0,"[-70, -25.0]",0.0
+LM,leg group,own bracket,9.52,"[-30, 70.0]",0.0
+LR,coxa group,body + other pods,7.3,"[-30, -25.0]",0.0
+LR,coxa group,own bracket,0.0,"[70, -25.0]",0.0
+LR,leg group,body + other pods,10.0,"[-70, -25.0]",0.0
+LR,leg group,own bracket,9.52,"[-30, 70.0]",0.0
+RF,coxa group,body + other pods,7.3,"[-30, -25.0]",0.0
+RF,coxa group,own bracket,0.0,"[70, -25.0]",0.0
+RF,leg group,body + other pods,10.0,"[-70, -25.0]",0.0
+RF,leg group,own bracket,9.52,"[60, 70.0]",0.0
+RM,coxa group,body + other pods,7.3,"[-30, -25.0]",0.0
+RM,coxa group,own bracket,0.0,"[30, -25.0]",0.0
+RM,leg group,body + other pods,10.0,"[-70, -25.0]",0.0
+RM,leg group,own bracket,9.52,"[-30, 70.0]",0.0
+RR,coxa group,body + other pods,7.3,"[-30, -25.0]",0.0
+RR,coxa group,own bracket,0.0,"[70, -25.0]",0.0
+RR,leg group,body + other pods,10.0,"[-70, -25.0]",0.0
+RR,leg group,own bracket,9.52,"[60, 70.0]",0.0
