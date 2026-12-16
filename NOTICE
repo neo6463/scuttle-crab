@@ -1,0 +1,26 @@
+SCUTTLE Crab — Embodied Computer Vision Hexapod
+Copyright (c) 2026 Mirkomol Mirjalolov, Maksat Kendjebekov, Rustam Ismailov
+Central Asian University — Computer Vision (Category B: Robotics and Embodied Vision)
+
+Third-Party Acknowledgements & Citations
+--------------------------------------
+1. MuJoCo Physics Engine (Apache-2.0)
+   E. Todorov, T. Erez, and Y. Tassa, "MuJoCo: A physics engine for model-based
+   control," IROS 2012. https://mujoco.org/
+
+2. KingKongRobotics/jumper (Apache-2.0)
+   The MuJoCo terrain contact-priority modelling patterns (explicit geom priority=2
+   overriding foot priority=1 for soft/sand, low-friction ice, and high-grip rubber
+   scenes) and multi-terrain simulation benchmark structure are informed by the
+   open-source Jumper crab-robot toolkit: https://github.com/KingKongRobotics/jumper
+
+3. Sir-Kuhnhero/Hexapod (MIT)
+   Early reference study consulted during the initial mechanical proposal phase:
+   https://github.com/Sir-Kuhnhero/Hexapod
+
+4. Open-Source Scientific & Vision Libraries
+   - CadQuery / OpenCASCADE (Apache-2.0 / LGPL-2.1) for parametric B-rep CAD
+   - manifold3d & trimesh for watertight manifold verification and mesh processing
+   - OpenCV (Apache-2.0) for StereoSGBM depth estimation, HSV, and calibration
+   - Ultralytics YOLO11 & PyTorch / torchvision (MobileNetV3) for edge vision models
+   - JAX / MuJoCo MJX (Apache-2.0) for GPU-accelerated parallel physics rollouts

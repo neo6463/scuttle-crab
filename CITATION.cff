@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use SCUTTLE in your research, please cite the midterm paper and repository."
+title: "SCUTTLE: A Low-Cost Hexapod Robot for Low-Viewpoint Object Riddling and Proactive Visual Terrain-Adaptive Locomotion"
+type: software
+authors:
+  - family-names: Mirjalolov
+    given-names: Mirkomol
+    email: 230696@centralasian.uz
+    affiliation: Central Asian University
+  - family-names: Kendjebekov
+    given-names: Maksat
+    email: 230571@centralasian.uz
+    affiliation: Central Asian University
+  - family-names: Ismailov
+    given-names: Rustam
+    email: 230219@centralasian.uz
+    affiliation: Central Asian University
+date-released: 2026-12-16
+license: MIT
+repository-code: "https://github.com/neo6463/scuttle-crab"
+keywords:
+  - embodied-computer-vision
+  - hexapod-robot
+  - mujoco
+  - mujoco-mjx
+  - stereo-vision
+  - terrain-adaptive-locomotion
+  - raspberry-pi-5

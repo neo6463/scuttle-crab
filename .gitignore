@@ -1,0 +1,36 @@
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# CAD / build caches
+.cache_v2/
+*.pkl
+*.brep
+
+# Jupyter / Colab checkpoints
+.ipynb_checkpoints/
+*.ckpt
+*.pt
+*.onnx
+
+# Raw media masters / temporary renders
+*.mkv
+*.tmp
+*.log
+
+# Build & distribution artifacts
+build/
+dist/
+*.egg-info/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

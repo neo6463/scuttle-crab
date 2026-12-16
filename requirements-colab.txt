@@ -1,0 +1,14 @@
+# Google Colab T4 GPU dependencies for SCUTTLE v3 simulation, CV, and MJX
+numpy>=1.24
+scipy>=1.11
+pyyaml>=6.0
+pillow>=10.0
+matplotlib>=3.7
+mujoco>=3.2
+mujoco-mjx>=3.2
+jax[cuda12]>=0.4.28
+trimesh>=4.0
+opencv-python-headless>=4.8
+ultralytics>=8.3
+nbformat>=5.10
+pytest>=8.0

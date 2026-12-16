@@ -1,0 +1,475 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{9}{9}{8}{8}
+\DeclareMathSizes{8}{8}{8}{8}
+\DeclareMathSizes{7}{8}{8}{8}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{cite}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{teal}{HTML}{2A7B76}
+\definecolor{orange}{HTML}{C85A32}
+\definecolor{slatebg}{HTML}{EEF2F7}
+\definecolor{tealbg}{HTML}{E7F3F1}
+\definecolor{orangebg}{HTML}{FBEDE7}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\graphicspath{{figures/}}
+
+\hypersetup{
+  pdftitle={SCUTTLE: A Low-Cost Hexapod Robot for Low-Viewpoint Object Riddling and Proactive Visual Terrain-Adaptive Locomotion},
+  pdfauthor={Mirkomol Mirjalolov; Maksat Kendjebekov; Rustam Ismailov},
+  pdfsubject={Computer Vision -- Category B: Robotics and Embodied Computer Vision}
+}
+
+\begin{document}
+
+\title{SCUTTLE: A Low-Cost Hexapod Robot for Low-Viewpoint Object Riddling and Proactive Visual Terrain-Adaptive Locomotion}
+
+\author{
+\IEEEauthorblockN{Mirkomol Mirjalolov}
+\IEEEauthorblockA{Computer Science\\
+Central Asian University\\
+Tashkent, Uzbekistan\\
+230696@centralasian.uz}
+\and
+\IEEEauthorblockN{Maksat Kendjebekov}
+\IEEEauthorblockA{Computer Science\\
+Central Asian University\\
+Tashkent, Uzbekistan\\
+230571@centralasian.uz}
+\and
+\IEEEauthorblockN{Rustam Ismailov}
+\IEEEauthorblockA{Computer Science\\
+Central Asian University\\
+Tashkent, Uzbekistan\\
+230219@centralasian.uz}
+}
+
+\maketitle
+
+\vspace{-0.5em}
+\begin{center}
+\small\textit{Lecturer: Ibragim Atadjanov, Central Asian University \textperiodcentered{} Computer Vision (Category B: Robotics \& Embodied Vision)}
+\end{center}
+\vspace{0.5em}
+
+\begin{abstract}
+Low-cost legged robots operating in everyday human spaces face two tightly coupled embodied-vision challenges: object recognition from a near-ground viewpoint that differs sharply from curated benchmarks, and proactive gait adaptation across surfaces that alter foot traction before proprioceptive sensors register slip. This paper presents \textbf{SCUTTLE}, a compact six-legged, 12-degree-of-freedom (2-DOF/leg) robotic platform and dual-branch computer vision architecture that turns a single forward visual stream into two embodied behaviours: (1)~\emph{Riddle Mode}, which pairs fine-tuned YOLO11n detection, multi-frame IoU tracking, and IMU-compensated ground homography with per-class attribute cards and live visual cues (colour, lateral bearing, distance) to speak two-clue non-naming riddles; and (2)~\emph{Ground Sense}, which classifies a look-ahead bottom image patch via MobileNetV3-Small with IMU vibration confirmation to switch gaits ahead of terrain transitions. Alongside the vision pipeline, we report the completed mechanical evolution from the initial 1214\,g octagonal chassis (v1) and 866.6\,g beetle body (v2) to the 832.2\,g \textbf{SCUTTLE v3} high-arched spider platform. Parametric B-rep/manifold verification confirms zero static interferences across 633 close pairs, zero joint-sweep overlap, 62.0\,mm vertical foot lift (clean 50\,mm step-up), and 37.0\,mm tripod / 39.4\,mm wave stability margins within the 40\,\% MG90S continuous torque ceiling. An analytical time-of-flight (ToF) trade study raises 0.6\,m obstacle coverage from 18\,\% to 32\,\% (75° lens) while cutting leg occlusion from 39.6\,\% to 0.35\,\%. All computer-vision, blind-listener, and MuJoCo/physical terrain-adaptation trials are formally protocol-locked and reported transparently as pending execution.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Embodied computer vision, hexapod robotics, low-viewpoint object detection, attribute-based riddle generation, visual terrain classification, adaptive gait control, parametric CAD verification.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+The overarching goal of this project is to build and empirically characterise a low-cost, six-legged embodied vision platform—\textbf{SCUTTLE}—whose forward camera simultaneously drives semantic scene interaction and proactive terrain-adaptive locomotion. No proprioceptive sensor on a legged robot can distinguish a sleeping cat from a chair before collision, or tell loose sand from firm paving before the feet sink or slip; visual sensing is therefore the indispensable front end for both capabilities. Following our 2 November project proposal, which scoped autonomous litter pick-up, we re-focused the mission into a cohesive Category~B (\emph{Robotics and Embodied Computer Vision}) system centred on two behaviours from one camera stream: \emph{Riddle Mode}, where SCUTTLE identifies everyday objects and animals and describes them aloud as non-naming riddles for human listeners to guess, and \emph{Ground Sense}, where the lower image band classifies the terrain one to two steps ahead so the controller selects an appropriate gait before contact.
+
+Realising both behaviours on sub-kilogram hobby hardware introduces three coupled scientific and engineering problems. First, the camera sits only 11.3--22\,cm above the ground, creating a severe viewpoint domain shift: instead of clean side-on views typical of MS COCO~\cite{lin2014coco}, the detector observes chair legs, shoes, and animal paws against cluttered floor textures, which we expect to dominate error rates more than network capacity. Second, translating a bounding box into a non-naming riddle exposes recognition failures immediately to human listeners—a misclassified object produces an incoherent clue—requiring temporal filtering, attribute-grounded clue synthesis, and metric localisation from a calibrated ground homography~\cite{zhang2000calibration}. Third, visual gait switching is physically meaningless unless the underlying 2-DOF-per-leg hexapod possesses sufficient ground clearance, collision-free joint travel, low sensor occlusion, and static stability margin under actuator torque constraints.
+
+Prior research addresses these threads in isolation rather than inside one measured, low-cost embodied loop. Attribute-based visual recognition pioneered by Farhadi et al.~\cite{farhadi2009describing} and Lampert et al.~\cite{lampert2009learning} demonstrated that objects can be described via semantic properties (\emph{``four legs''}, \emph{``furry''}) rather than category labels alone, while Mao et al.~\cite{mao2016generation} established human listener comprehension as an objective test of referring expressions; however, those studies operated on disembodied still photographs rather than a mobile robot speaking live clues without naming the target. On the locomotion side, the RUGD dataset~\cite{wigness2019rugd} benchmarks robot-mounted terrain classification across grass, sand, and gravel on a wheeled platform without closing the loop to gait selection, whereas Kumar et al.~\cite{kumar2021rma} (\emph{Rapid Motor Adaptation}) adapt legged gaits across sand and grass purely from proprioceptive history after foot contact, lacking look-ahead vision. The remaining gap is an end-to-end, reproducible low-cost hexapod that bridges low-viewpoint object detection, grounded non-naming riddles, proactive visual gait selection, and verified compact mechanics.
+
+To close this gap, we formulate three falsifiable hypotheses and four measurable research objectives. \textbf{H1 (See):} fine-tuning a quantised YOLO11n detector on SCUTTLE's own low-viewpoint frames will substantially outperform COCO-only weights on scene-held-out tests, testing whether viewpoint shift dominates model capacity (\textbf{RQa}: $\text{mAP}@0.5 \ge 0.60$ at $\ge 8$\,Hz on a Raspberry Pi~5). \textbf{H2 (Describe):} riddles combining per-class attribute cards with live camera measurements (dominant colour, side, distance) will achieve human-comparable solve rates (\textbf{RQb}: $\ge 70\,\%$ solved within two clues, $0\,\%$ name leakage, $\le 10\,\%$ wrong-object riddles in a blind study of $\ge 20$ listeners). \textbf{H3 (Sense \& Adapt):} a compact MobileNetV3-Small terrain classifier on the look-ahead ground band, cross-checked by IMU vibration, will reach $\text{macro-F1} \ge 0.85$ with $\le 10$-point drop on an unseen surface (\textbf{RQc}) and allow proactive gait switching to outperform a fixed tripod gait on sand and grass in MuJoCo simulation and physical walks (\textbf{RQd}). As the concrete engineering foundation, this paper also completes and verifies the \textbf{SCUTTLE v3} spider-leg mechanical redesign, multi-sensor ToF placement, and 10-configuration quasi-static gait library (Fig.~\ref{fig:v3_views}).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_scuttle_v3_views.png}
+  \caption{SCUTTLE v3 Spider hexapod (832.2\,g estimated total mass, 115\,$\times$\,96\,$\times$\,41\,mm compact beetle shell, 12\,$\times$\,TowerPro MG90S servos) rendered from exact CadQuery B-rep geometry in Blender Cycles: (a) isometric hero stance, (b) front face with dual global-shutter OV9281 stereo cameras (52\,mm baseline) and 1.3" SH1106 OLED display, (c) side profile illustrating 45.4\,mm belly clearance and red-framed VL53L1X ToF window, and (d) top plan view showing the symmetric six-pod layout.}
+  \label{fig:v3_views}
+\end{figure*}
+
+\section{Related Work}
+
+\subsection{Attribute-Based Recognition and Referring Expressions}
+Farhadi et al.~\cite{farhadi2009describing} reframed object recognition from flat category assignment to predicting semantic and discriminative attributes (shape, parts, materials), showing that rich descriptions transfer across categories. Lampert et al.~\cite{lampert2009learning} extended attribute transfer to zero-shot recognition via direct and indirect attribute prediction. While both works motivate our per-class attribute cards, neither evaluates spoken descriptions on an embodied robot or under severe low-viewpoint foreshortening. Mao et al.~\cite{mao2016generation} introduced referring-expression generation and comprehension evaluated by whether a human listener uniquely identifies the target object; we adopt their listener-comprehension paradigm for RQb while enforcing strict forbidden-word filtering so the object's name and synonyms are never uttered.
+
+\subsection{Compact Edge Detectors, Classical Baselines, and Calibration}
+Modern real-time detection on embedded CPUs relies on lightweight single-stage networks such as YOLO11n~\cite{jocher2024yolo11} pre-trained on MS COCO~\cite{lin2014coco} and compact backbones such as MobileNetV3~\cite{howard2019mobilenetv3}. To isolate the empirical value of deep features on low-viewpoint and ground-texture tasks, we benchmark against classical computer-vision baselines: Histograms of Oriented Gradients (HOG) with linear SVMs~\cite{dalal2005hog} for object detection, and HSV colour histograms paired with Local Binary Patterns (LBP)~\cite{ojala2002lbp} for surface texture classification. Metric target range from bounding boxes uses Zhang's planar checkerboard calibration~\cite{zhang2000calibration} and standard projective ray--plane geometry~\cite{hartley2004mvg}.
+
+\subsection{Visual Terrain Perception and Legged Locomotion}
+Wigness et al.~\cite{wigness2019rugd} released the RUGD outdoor navigation dataset providing pixel-wise terrain annotations (grass, gravel, mulch, asphalt) from a robot perspective, yet on a wheeled platform without gait modulation. Conversely, dynamic legged platforms such as the MIT Mini Cheetah~\cite{katz2019minicheetah} and Kumar et al.'s RMA~\cite{kumar2021rma} achieve robust traversal over sand, mud, and grass via proprioceptive adaptation policies, reacting only after foot-ground contact occurs. For sim-to-real gait tuning on deformable and low-friction substrates, we leverage the MuJoCo physics engine~\cite{todorov2012mujoco} and the open Jumper 22-DoF crab-robot toolkit~\cite{kingkong2026jumper}, which supplies ready-made sand, turf, rough, ice, and rubber terrain scenes. Table~\ref{tab:related_work} summarises the positioning of SCUTTLE relative to these closest baselines.
+
+\begin{table*}[t]
+\centering
+\caption{Comparison of SCUTTLE Against Closest Prior Work in Attribute Description, Terrain Vision, and Adaptive Locomotion}
+\label{tab:related_work}
+\begin{tabularx}{\textwidth}{@{}P{2.85cm}P{2.15cm}P{5.25cm}L@{}}
+\toprule
+\textbf{Work / Venue} & \textbf{Setting} & \textbf{What It Establishes} & \textbf{Gap Addressed by SCUTTLE} \\
+\midrule
+Farhadi et al.~\cite{farhadi2009describing}; Lampert et al.~\cite{lampert2009learning} (CVPR 2009) & Curated still images & Objects can be described via semantic attributes (\emph{furry}, \emph{four legs}) beyond class labels. & No embodied robot, no low-height viewpoint shift, and no interactive human listener evaluation. \\
+Mao et al.~\cite{mao2016generation} (CVPR 2016) & Still images + crowdsourced text & Description quality measured by whether a listener selects the intended referent. & Descriptions may name the object; not constrained to embedded Pi~5 inference or spoken clues. \\
+Wigness et al. / RUGD~\cite{wigness2019rugd} (IROS 2019) & Wheeled robot camera & Robot-perspective RGB taxonomy for unstructured terrain (grass, sand, gravel, paving). & Wheeled platform; terrain predictions are logged for navigation rather than gait modulation. \\
+Kumar et al. / RMA~\cite{kumar2021rma} (RSS 2021) & Quadruped legged robot & Online adaptation across sand, grass, and mud from proprioceptive state history. & Blind controller: reacts after foot contact and slip rather than switching proactively via vision. \\
+\textbf{SCUTTLE (Ours)} & \textbf{Sub-1\,kg 12-DOF hexapod} & \textbf{Single-camera low-view detection + non-naming riddles + look-ahead terrain gait switch.} & \textbf{End-to-end measured chain on a verified 832.2\,g spider hexapod with full CAD/gait validation.} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Methodology}
+
+\subsection{Dual-Branch Embodied Vision Pipeline}
+Fig.~\ref{fig:arch} illustrates the complete sensing-to-action architecture. A single forward-facing RGB stream (640\,$\times$\,480, 10--15\,fps) and a 100\,Hz MPU-6050 6-axis IMU feed a Raspberry Pi~5 companion computer, while three VL53L1X Time-of-Flight (ToF) sensors monitor side and rear clearance. Real-time servo pulse generation and gait timing execute on a dedicated microcontroller (ESP32-S3 or compact 12-channel servo controller over UART/USB), maintaining strict separation between high-level perception on the Pi and deterministic 100\,Hz joint actuation.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  node distance=0.40cm and 0.34cm,
+  blk/.style={draw=navy, rounded corners=3pt, minimum height=0.88cm, minimum width=1.90cm, align=center, inner sep=3pt, line width=0.65pt},
+  sens/.style={blk, fill=slatebg, draw=navy},
+  rid/.style={blk, fill=orangebg, draw=orange},
+  gnd/.style={blk, fill=tealbg, draw=teal},
+  outb/.style={blk, fill=white, draw=ink},
+  arr/.style={->, >=stealth, line width=0.75pt, color=ink}
+]
+% Sensors (left)
+\node[sens, minimum width=2.3cm, minimum height=1.35cm] (cam) {\textbf{Forward Vision}\\640$\times$480 @ 10--15\,fps\\OV9281 / ESP32-CAM};
+\node[sens, below=0.35cm of cam, minimum width=2.3cm, minimum height=0.90cm] (imu) {\textbf{MPU-6050 IMU}\\Roll / Pitch (100\,Hz)\\+ Terrain Vibration};
+\node[sens, below=0.35cm of imu, minimum width=2.3cm, minimum height=0.80cm] (tof) {\textbf{3$\times$ VL53L1X ToF}\\Left / Right / Rear (8° up)};
+
+% Branch 1: Riddle Mode (top row)
+\node[rid, right=0.65cm of cam, yshift=0.35cm] (det) {\textbf{1. Detect}\\YOLO11n INT8\\320$\times$320 ($\le$140\,ms)};
+\node[rid, right=of det] (trk) {\textbf{2. Track \& Localise}\\IoU ($\ge$0.3) 5-fr. vote\\+ Ground Homography};
+\node[rid, right=of trk] (card) {\textbf{3. Attribute + Cues}\\12-Class Card\\+ HSV Hue, Side, Dist.};
+\node[rid, right=of card] (wri) {\textbf{4. Riddle Writer}\\2 Clues (10\,s apart)\\+ Name/Synonym Filter};
+\node[outb, right=of wri, draw=orange] (say) {\textbf{5. Express}\\Offline Piper TTS\\+ 1.3" SH1106 OLED};
+
+% Branch 2: Ground Sense (bottom row)
+\node[gnd, right=0.65cm of imu, yshift=0.10cm] (crop) {\textbf{1. Bottom Band}\\Crop Ground Patch\\(1--2 steps ahead)};
+\node[gnd, right=of crop] (cnn) {\textbf{2. Terrain CNN}\\MobileNetV3-Small\\(5 seen + unseen)};
+\node[gnd, right=of cnn] (chk) {\textbf{3. IMU Gate}\\Vibration Check\\+ 1\,s Hysteresis Vote};
+\node[gnd, right=of chk] (gait) {\textbf{4. Gait Select}\\Tripod / Short / High\\Ripple / Wave Fallback};
+\node[outb, right=of gait, draw=teal] (mcu) {\textbf{5. Servo Loop}\\12$\times$ MG90S (2-DOF/leg)\\6\,V Rail, 500\,ms Watchdog};
+
+% Arrows
+\draw[arr] (cam.east) -- ++(0.25,0) |- (det.west);
+\draw[arr] (cam.east) -- ++(0.25,0) |- (crop.west);
+\draw[arr] (imu.east) -- ++(0.35,0) |- ([yshift=-0.22cm]det.south east) -| (trk.south);
+\draw[arr] (imu.east) -- ++(0.35,0) -- ++(0,-0.55) -| (chk.south);
+\draw[arr] (tof.east) -| (gait.south);
+
+\draw[arr] (det) -- (trk);
+\draw[arr] (trk) -- (card);
+\draw[arr] (card) -- (wri);
+\draw[arr] (wri) -- (say);
+
+\draw[arr] (crop) -- (cnn);
+\draw[arr] (cnn) -- (chk);
+\draw[arr] (chk) -- (gait);
+\draw[arr] (gait) -- (mcu);
+\end{tikzpicture}
+\caption{Dual-branch embodied vision architecture running on the Raspberry Pi~5. A single forward image stream feeds both \emph{Riddle Mode} (top, orange) and \emph{Ground Sense} (bottom, teal), while the MPU-6050 IMU stabilises ground-plane projection and corroborates terrain vibration.}
+\label{fig:arch}
+\end{figure*}
+
+\subsubsection{Branch 1 — Riddle Mode (Detection, Ground Homography, and Clue Synthesis)}
+Full frames are letterboxed to $320\times 320$ and processed by YOLO11n~\cite{jocher2024yolo11} exported to NCNN INT8 (targeting $\le 140$\,ms glass-to-decision latency and $\ge 8$\,Hz on the Pi~5) across 12 everyday MS COCO classes: \emph{person, cat, dog, bird, chair, bench, bottle, cup, sports ball, backpack, potted plant, bicycle}. To suppress single-frame flicker, detections feed a greedy IoU tracker ($\text{IoU}\ge 0.3$, max age 5 frames) requiring a 5-frame class majority vote before triggering a riddle.
+
+To estimate lateral bearing and metric range without assuming a rigidly level floor, we intersect the ray through the bounding-box bottom-centre pixel $\mathbf{p} = (u, v, 1)^\top$ with the IMU-estimated ground plane. Using intrinsic matrix $\mathbf{K}$ from Zhang calibration~\cite{zhang2000calibration} ($\text{RMS} \le 0.5$\,px) and complementary-filtered IMU roll $\phi$ and pitch $\theta$ ($\alpha = 0.98$), the ground normal in the body frame is $\mathbf{n} = \mathbf{R}(\phi,\theta)[0, 0, 1]^\top$ and the ray intersection is:
+\begin{equation}
+  \mathbf{d}_{\text{b}} = \mathbf{R}_{\text{bc}}\mathbf{K}^{-1}\mathbf{p}, \quad
+  s = -\frac{h}{\mathbf{n}\cdot\mathbf{d}_{\text{b}}}, \quad
+  \mathbf{P}_{\text{b}} = s\,\mathbf{d}_{\text{b}} + \mathbf{t}_{\text{bc}},
+  \label{eq:homography}
+\end{equation}
+where $\mathbf{R}_{\text{bc}}$ and $\mathbf{t}_{\text{bc}}$ denote the fixed camera-to-body rotation and offset and $h$ is the optical height above ground. Confirmed tracks retrieve a static hand-authored \emph{attribute card} (e.g., for \emph{cat}: four legs, fur, sleeps often, purrs, smaller than a chair) and fuse three live camera measurements: dominant HSV hue inside the box, lateral side (left/centre/right), and rounded metric distance. A deterministic two-clue template emits a general clue first (e.g., \emph{``On my left, about a metre away: a ginger creature with four legs that sleeps a lot''}) followed 10\,s later by a sharper clue (\emph{``It purrs when you stroke it''}), guarded by a lexical filter banning the class name and synonyms. Speech is synthesised offline via Piper TTS while the 1.3" SH1106 OLED renders six expressive pixel states (Fig.~\ref{fig:oled}). If detection confidence is low or the tracker vote splits, SCUTTLE outputs \emph{``Not sure yet, let me look closer''} and walks forward as a lightweight active-vision step.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig4_oled_faces.pdf}
+  \caption{Six 1.3" SH1106 OLED expression states rendered in response to perception events: \emph{idle}, \emph{curious} (track acquisition), \emph{happy} (listener solves riddle), \emph{working} (gait transition), \emph{sleepy}, and \emph{oops} (rejected/misclassified track).}
+  \label{fig:oled}
+\end{figure}
+
+\subsubsection{Branch 2 — Ground Sense (Look-Ahead Terrain Classification and Gait Mapping)}
+Because the bottom band of the same camera frame views the ground one to two steps ahead of the front tarsi, we crop this region of interest and classify it with a MobileNetV3-Small~\cite{howard2019mobilenetv3} network into five surfaces—\emph{paving, tile, grass, gravel, sand}—while withholding a sixth surface (\emph{carpet}) exclusively for unseen-domain testing. Vision predictions are gated by a 1\,s temporal vote and cross-checked against high-frequency IMU acceleration variance when feet are in stance. Table~\ref{tab:gait_presets} maps each recognised terrain to its target gait preset; whenever classifier entropy is high or visual and IMU evidence disagree, SCUTTLE defaults conservatively to the five-feet-down \emph{wave} gait.
+
+\begin{table}[t]
+\centering
+\caption{Terrain-to-Gait Mapping Presets for Ground Sense}
+\label{tab:gait_presets}
+\begin{tabularx}{\columnwidth}{@{}l l l l L@{}}
+\toprule
+\textbf{Surface} & \textbf{Gait} & \textbf{Lift} & \textbf{Speed} & \textbf{Physical Rationale} \\
+\midrule
+Paving & Tripod (3 down) & Low & Fast & High friction, firm support \\
+Tile & Tripod, short & Low & Med. & Smooth; short stride limits slip \\
+Grass & Tripod (3 down) & High & Med. & High swing clears grass blades \\
+Gravel & Ripple / Tetr. & High & Slow & 4 feet down resists rolling stones \\
+Sand & Wave (5 down) & High & Slow & Max support limits sinkage \\
+\emph{Unsure} & \emph{Wave fallback} & \emph{High} & \emph{Slow} & \emph{Safe conservative default} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Mechanical Platform Evolution and SCUTTLE v3 Spider Architecture}
+The physical chassis underwent three documented parametric CAD iterations in CadQuery (Table~\ref{tab:evolution}). Although our 2 November proposal budgeted a 3.2\,kg custom brushless platform with a 20:1 cycloidal actuator stack and single ESP32-CAM at 22\,cm height, prototyping revealed prohibitive actuator mass (1.7\,kg for 12 joints alone) and assembly bulk. We therefore standardised on 12\,$\times$\,TowerPro MG90S micro servos (2.2\,kgf$\cdot$cm stall at 6\,V, 13.4\,g each) across three progressive airframes:
+\begin{itemize}
+  \item \textbf{v1 (Octagonal Tub, 1214\,g):} 150\,$\times$\,125\,mm hull ($\approx$1.3\,L), blind-mate hot-swap leg pods, elevated eye bar ($z = 144$\,mm), and three front-mounted VL53L1X sensors.
+  \item \textbf{v2 (Compact Beetle Body, 866.6\,g):} Shrunk upper body to a 115\,$\times$\,96\,$\times$\,41\,mm two-piece lofted superellipse dome and grey tray ($\approx$0.38\,L, $-71\,\%$ volume) housing the Raspberry Pi~5 with Active Cooler, single 18650 cell in a Keystone 1042 holder, 1.3" OLED, dual OV9281 global-shutter cameras (52\,mm stereo baseline at eye height $z = 113.0$\,mm, providing an eventual stereo-disparity upgrade path alongside monocular homography), and three perimeter ToF windows; reused boxy v1 crab legs.
+  \item \textbf{v3 (6-Leg Spider Redesign, 832.2\,g):} Replaced the boxy crab legs and hangers with six identical, rotated high-arched 2-DOF spider pods (89.8\,g/pod, zero mirrored parts) and an updated lower \texttt{tray} floor with countersunk holes and inboard cable slots.
+\end{itemize}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_cad_engineering.png}
+  \caption{SCUTTLE v3 mechanical engineering and kinematic detail: (a) exploded view showing the white lofted dome, red glued accents, Raspberry Pi~5, 18650 cell, light-grey \texttt{tray}, and six identical spider pods; (b) cross-sectional view of one double-supported 2-DOF pod highlighting the static upright yaw MG90S in \texttt{hip\_mount}, vertical lift MG90S in \texttt{coxa}, dual 623ZZ ball bearings, and bolted clevis; (c) 50\,mm stair-climb verification at +58° lift ($x = 121.9$\,mm).}
+  \label{fig:cad_detail}
+\end{figure*}
+
+As shown in Fig.~\ref{fig:cad_detail}(b), each v3 pod eliminates cantilever bending loads on servo gearboxes via four precision mechanical interfaces:
+\begin{enumerate}
+  \item \textbf{Body-to-Hip Interface:} Each static \texttt{hip\_mount} bolts flush beneath \texttt{tray} ($z = 93.6$\,mm) using 3\,$\times$\,M3\,$\times$\,8 ISO~10642 countersunk screws driven downward from inside the tray into an anti-twist triangle of M3\,$\times$\,4 heat-set inserts at $(-26.0, \pm 6.0)$ and $(-13.0, 0.0)$\,mm in pod frame $P$. Screw heads sit 0.25\,mm below the tray floor to clear the Pi~5 (5.5\,mm standoffs) and 18650 holder. A $4\times 9$\,mm floor slot ($x_{\text{P}} = -34.5$\,mm) aligns with a $10.4\times 24.5$\,mm window in \texttt{hip\_mount} so both yaw and lift leads pass straight upward with zero yaw-induced cable flex.
+  \item \textbf{Double-Supported Yaw Joint:} The upright yaw MG90S (spline $+Z$) sits statically inside \texttt{hip\_mount} (2\,$\times$\,M2\,$\times$\,8 screws; a 4.6\,mm top-flange hole permits vertical screwdriver access). \texttt{coxa\_cap} clamps the single-arm horn ($+X$, 2\,$\times$\,M2\,$\times$\,6 counterbored screws clearing the tray by 0.8\,mm) and bolts to \texttt{coxa} via 2\,$\times$\,M3\,$\times$\,8 countersunk screws. Underneath, \texttt{coxa}'s lower arm carries a 623ZZ bearing ($3\times 10\times 4$\,mm), $0.5$\,mm shim, $1.5$\,mm spacer, and M3\,$\times$\,10 button-head screw into a coaxial M3\,$\times$\,4 insert in \texttt{hip\_mount}.
+  \item \textbf{Double-Supported Lift Joint:} The lift MG90S mounts vertically in \texttt{coxa} (horizontal $+Y$ shaft at $c = 28.0$\,mm, $z_{\text{L}} = 9.0$\,mm, top cable exit) driving \texttt{femur\_horn}, while \texttt{femur\_pivot} houses a coaxial 623ZZ bearing stack threading into \texttt{coxa}'s back wall.
+  \item \textbf{Arched Spider Limb:} Two M3\,$\times$\,45 socket screws clamp the 7.0\,mm-thick \texttt{spider\_tibia} between \texttt{femur\_horn} and \texttt{femur\_pivot} into M3 nyloc hex pockets at $(31.5, \pm 4.8)$\,mm. The tibia arches up to knee crest $K=(44.0, +24.0)$\,mm (rising above the tray parting line for high step clearance) with truss cutouts, dual red \texttt{knee\_accent} chevrons (0.1\,mm glue gap), and a domed TPU~95A \texttt{foot\_cap} at ankle $F=(22.0, -66.5)$\,mm.
+\end{enumerate}
+
+Table~\ref{tab:bom_plates} details the complete Snapmaker U1 additive manufacturing schedule (0.4\,mm nozzle, 0.2\,mm layers, 3 perimeters, 30\,\% gyroid infill, 0.015\,mm chord tolerance) and hardware bill of materials. Two compact body electronics items noted in \texttt{README\_v2.md} and \texttt{README\_v3.md} remain unmodelled pending final board selection: a 12-channel servo controller (e.g., Pololu Mini Maestro, $28\times 29$\,mm, fitting the 14.5\,mm vertical clearance pocket above the Pi cooler/battery) and a 5\,V/5\,A+ boost-buck regulator (already budgeted in the 48\,g wiring/electronics allowance).
+
+\begin{table}[t]
+\centering
+\caption{SCUTTLE v3 Print Plates (270\,$\times$\,270\,mm Snapmaker U1) and Hardware Summary}
+\label{tab:bom_plates}
+\begin{tabularx}{\columnwidth}{@{}P{1.55cm} P{2.25cm} P{1.05cm} L@{}}
+\toprule
+\textbf{Plate} & \textbf{Parts (Qty)} & \textbf{Mat.} & \textbf{Supports / Notes} \\
+\midrule
+E (\texttt{shell}) & Upper dome (1) & PETG W & Tree, bed only; 4\,mm inner brim \\
+F (\texttt{tray}) & Updated v3 tray (1) & PETG G & Off; 18 CSK holes + 6 cable slots \\
+G (\texttt{face}) & Face (1), rear ToF (1) & PETG K & Bed only (under face arch) \\
+I (accents) & Body (8) + knee (12) & PETG R & Bed only (body vents) \\
+J (hips) & \texttt{hip\_mount}, \texttt{coxa}, \texttt{coxa\_cap} ($\times$6) & PETG DG & Off (10--17\,mm bridges on $-Y$ side) \\
+K (tibiae) & \texttt{spider\_tibia} ($\times$6) & PETG DG & Off; prints flat on 7.0\,mm side face \\
+L (femurs) & \texttt{femur\_horn}, \texttt{femur\_pivot} ($\times$6) & PETG G & Off; 0.0\,mm\textsuperscript{2} cheek overhang \\
+M (feet) & \texttt{foot\_cap} ($\times$6) & TPU 95A & Off; 100\,\% infill, flat sole down \\
+\midrule
+\multicolumn{4}{@{}p{\columnwidth}@{}}{{\footnotesize \textbf{Leg Hardware ($\times$6 pods):} 12\,$\times$\,MG90S servos + horns; 12\,$\times$\,623ZZ bearings; 42\,$\times$\,M3$\times$4 inserts; 30\,$\times$\,M3$\times$8 CSK; 12\,$\times$\,M3$\times$10 button; 12\,$\times$\,M3$\times$45 socket + nylocs; 36\,$\times$\,M2$\times$8 + 12\,$\times$\,M2$\times$6 screws; 12\,$\times$\,shims + 12\,$\times$\,spacers. \textbf{Body:} Pi~5, 2\,$\times$\,OV9281, 3\,$\times$\,VL53L1X, 1.3" OLED, 18650 cell + holder (servo controller + 5\,V/5\,A regulator pending mount). Colours: W=white, G=light grey, DG=dark grey, K=black, R=red.}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Kinematic Modelling and Quasi-Static Gait Synthesis}
+Each 2-DOF leg constrains its planted foot to lie on a torus centred on its yaw axis. In \texttt{analysis\_gait.py}, for every phase sample of a candidate gait (grid over stroke length, initial yaw offsets $\theta_0$, lateral body sway, and cycle timing), the 6-DOF body pose $(y, z, \text{roll}, \text{pitch}, \text{yaw})$ at prescribed forward $x$ is solved by nonlinear least squares so all stance feet remain on their respective tori; residual foot motion is recorded as \emph{slip}. The static stability margin $M_{\text{s}}$ is computed as the shortest signed distance from the ground projection of the CAD centre of mass (COM) to the convex hull of planted feet. Foot forces are solved via minimum-norm non-negative static equilibrium to obtain peak lift torque $\tau_{\text{static}} = F_{\text{foot}}\,r_\perp$, while dynamic torque $\tau_{\text{dyn}}$ adds a 10\,\% horizontal traction/acceleration load acting through the vertical foot lever. Candidate gaits must satisfy joint limits, slip $<0.5$\,mm, touchdown error $<6$\,mm, neighbouring leg clearance $\ge 6.0$\,mm (enforced strictly in v3), cycle-to-cycle repeatability within $0.5$\,mm / $0.5$° over three simulated cycles, and torque ceilings ($\le 40\,\%$ continuous static, $<70\,\%$ dynamic peak of 6\,V MG90S $2.2$\,kgf$\cdot$cm stall; corner-leg-loss fallback modes relax the static ceiling above 40\,\% while remaining under the 70\,\% dynamic bound).
+
+\section{Evaluation}
+
+\subsection{Completed Mechanical, Sensor-Coverage, and Gait Verification}
+All v3 mechanical, sensor-placement, and gait evaluations execute deterministically from the parametric CAD pipeline (\texttt{build\_v3.py check} and \texttt{build\_v3.py gait}):
+\begin{enumerate}
+  \item \textbf{Exact B-rep \& Manifold Fit Checks:} Using \texttt{manifold3d}, every part, fastener, and electronic envelope in the standing pose is tested pairwise for volumetric overlap and unintended gaps $<1$\,mm. Joint-range sweeps sample yaw $\times$ lift ($-30^\circ\ldots +68^\circ$) against the body, other pods, own \texttt{hip\_mount}, and own \texttt{coxa}, alongside an adjacent-leg yaw-closure grid and 50\,mm stair-climb reach kinematics. Printability checks verify watertightness and $270\times 270$\,mm bed fit for all 20 STL/3MF meshes, plus STEP re-import validity for all 15 STEP solids.
+  \item \textbf{ToF Coverage Analysis} (\texttt{tof\_layouts.py}): Four 3-sensor VL53L1X configurations—Layout~A (3\,$\times$\,front at $z=47$\,mm), Layout~B (rear + left + right high at $z=92$--$94$\,mm tilted $8$° upward), Layout~B0 (rear + left + right low/level at $z=47$\,mm), and Layout~C (front-down + high left/right)—are ray-cast against 120\,mm obstacles at 0.3, 0.6, and 1.0\,m under both $75$°$\times 47$° (Arducam B0165) and $110$°$\times 90$° stereo lens fields of view, measuring total azimuthal coverage, largest blind arc, floor-hit distance, and leg occlusion across tripod and 4-leg crawl cycles.
+  \item \textbf{10-Configuration Quasi-Static Gait Suite:} We evaluate 6-leg tripod, tetrapod, and wave (5 in stance) gaits, all six single-leg-loss fault configurations (LF, LM, LR, RF, RM, RR), and 4-leg crawl (both middle legs lost), comparing v3 Spider directly against v2 Crab and v1 targets (25\,mm for 6 legs, 15\,mm for 5 legs, 12\,mm for 4 legs).
+\end{enumerate}
+
+\subsection{Planned Computer Vision, Listener, and Terrain-Adaptation Studies}
+To prevent circular validation or data leakage when evaluating RQa--RQd, we lock the following experimental protocol prior to physical data collection:
+\begin{itemize}
+  \item \textbf{Dataset \& Scene-Level Split:} We will capture 1,500 low-view frames (10 distinct indoor/outdoor scenes $\times$ 150 frames) across the 12 COCO classes, annotated in CVAT with 20\,\% double-labelling to quantify inter-annotator agreement. Ground-sense training captures dedicated single-surface sessions across \emph{paving, tile, grass, gravel, sand} under overcast, direct sun, and indoor illumination, holding out \emph{carpet} exclusively as an unseen test surface. All partitions follow a strict \emph{scene-level} 60/20/20 split (900/300/300 frames); public COCO images never enter the test split.
+  \item \textbf{Study 1 — Detection \& Compute (RQa / H1):} Compare HOG + linear SVM~\cite{dalal2005hog}, COCO-only YOLO11n, and low-view fine-tuned YOLO11n on identical held-out scenes using $\text{mAP}@0.5$ (target $\ge 0.60$), per-class recall, and confusion matrices; benchmark Pi~5 latency ($p_{50}/p_{95} \le 140$\,ms, $\ge 8$\,Hz) across $320\times 320$ vs.\ $416\times 416$ inputs and FP32 vs.\ NCNN INT8.
+  \item \textbf{Study 2 — Ablation \& Blind Listener Study (RQb / H2):} Ablate single-frame detections vs.\ 5-frame tracker voting and attribute cards alone vs.\ attribute cards + camera cues (wrong riddles per 100, false alarms per minute). Conduct a blind, randomised listener evaluation with $\ge 20$ participants comparing SCUTTLE-generated riddles against human-written riddles for the same objects, measuring solve rate after clue~1 and clue~2 (target $\ge 70\,\%$), name-leakage count (must be 0), wrong-object rate ($\le 10\,\%$), and 1--5 clarity rating.
+  \item \textbf{Study 3 — Terrain Classification \& Adaptive Walk (RQc--RQd / H3):} Benchmark an HSV + LBP + SVM baseline against MobileNetV3-Small on held-out scenes and the unseen \emph{carpet} surface (target $\text{macro-F1} \ge 0.85$, $\le 10$-point unseen drop). Evaluate three locomotion controllers—fixed tripod, camera+IMU switched gait, and a ground-truth oracle—across Jumper MuJoCo~\cite{todorov2012mujoco,kingkong2026jumper} scenes (sand, turf, rough terrain, ice $\mu=0.03$, rubber $\mu=1.8$) and $10\times 3$\,m physical runs on grass, sand, paving, and tile, logging falls, foot slips, speed error, energy per metre, and boundary-crossing switch latency.
+  \item \textbf{Ethics \& Safety Safeguards:} Human and pet captures require consent, identifiable faces are blurred prior to release, no audio is recorded, SCUTTLE maintains $\ge 0.5$\,m standoff from animals, and physical trials enforce a hardware e-stop and 500\,ms motor watchdog.
+\end{itemize}
+
+\section{Results}
+
+Subsections~\ref{sec:res_mech}--\ref{sec:res_gait} report verified quantitative results produced by the v1--v3 CAD, ray-casting, and quasi-static gait pipelines (\texttt{analysis/}, \texttt{analysis\_v2/}, \texttt{analysis\_v3/}); Subsection~\ref{sec:res_cv} records the locked status of pending physical vision, listener, and terrain trials.
+
+\subsection{Platform Evolution and SCUTTLE v3 Mechanical Verification}
+\label{sec:res_mech}
+Table~\ref{tab:evolution} traces the quantitative evolution across SCUTTLE v1, v2, and v3. Moving from the v2 crab legs to the v3 high-arched spider geometry trims total estimated robot mass from 866.6\,g to \textbf{832.2\,g} ($-34.4$\,g, $-4.0\,\%$; pods $538.8$\,g at $89.8$\,g/leg, body $293.3$\,g), places the COM at $(0.3, 1.0, 83.0)$\,mm, provides \textbf{45.4\,mm} of belly ground clearance (tray underside $z = 93.6$\,mm), and expands nominal LF stance radius from 98.7\,mm to \textbf{114.4\,mm}. Maximum vertical foot lift increases by $+7.7$\,mm ($+14\,\%$) from 54.3\,mm to \textbf{62.0\,mm} at $+68$° lift (64.1\,mm theoretical step height with 2.1\,mm body rise), enabling a clean \textbf{50\,mm step-up} ($z = 49.9$\,mm at $+58$° lift, $x = 121.9$\,mm; Fig.~\ref{fig:cad_detail}(c)).
+
+\begin{table}[t]
+\centering
+\caption{Quantitative Platform Evolution: SCUTTLE v1 vs. v2 vs. v3}
+\label{tab:evolution}
+\begin{tabularx}{\columnwidth}{@{}L r r r@{}}
+\toprule
+\textbf{Metric} & \textbf{v1 (Tub)} & \textbf{v2 (Crab)} & \textbf{v3 (Spider)} \\
+\midrule
+Body volume (approx.) & 1.3\,L & 0.38\,L & \textbf{0.38\,L} \\
+Total mass (est.) & 1214\,g & 866.6\,g & \textbf{832.2\,g} \\
+Pod mass (each) & 93.0\,g & 95.5\,g & \textbf{89.8\,g} \\
+Belly ground clearance & 35.5\,mm & --- & \textbf{45.4\,mm} \\
+Max vertical foot lift & --- & 54.3\,mm & \textbf{62.0\,mm} \\
+LF stance radius & --- & 98.7\,mm & \textbf{114.4\,mm} \\
+6L tripod min margin & 47.4\,mm & 32.5\,mm & \textbf{37.0\,mm} \\
+6L wave min margin & 53.5\,mm & 31.8\,mm & \textbf{39.4\,mm} \\
+4L crawl speed (mid. lost) & 20\,mm/s & 13\,mm/s & \textbf{16\,mm/s} \\
+Yaw servo cable flex & Coxa loop & Coxa loop & \textbf{Zero (static)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Automated geometric verification in \texttt{checks\_v3.json} confirms:
+\begin{itemize}
+  \item \textbf{Static Fit:} \textbf{0 interferences} and \textbf{0 unintended gaps $<1$\,mm} across 633 checked close part/fastener/electronic pairs in the standing pose.
+  \item \textbf{Joint Sweeps \& Software Limits:} \textbf{0.000\,mm\textsuperscript{3}} overlap across all 30 swept pod-group checks over full yaw and lift ($-30$°\ldots$+68$°). Corner legs (LF, RF, LR, RR) remain collision-free across the full $\pm 70$° servo range at all lifts, whereas middle legs (LM, RM) clear $\pm 55$° up to $+45$° lift and $\pm 45$° at $+68$° lift (first contacting \texttt{body/tray}), establishing a strict \textbf{$\pm 45$° software yaw limit} on LM/RM.
+  \item \textbf{Adjacent-Leg Clearance:} Neighbouring ipsilateral pairs (LF--LM, LM--LR) remain collision-free within $\pm 20$° and exhibit a \textbf{1.61\,mm} clearance at $\pm 25$° ($+52\,\%$ wider than v2's 1.06\,mm); front/rear contralateral pairs (LF--RF, LR--RR) are completely clear within $\pm 45$°.
+  \item \textbf{Manufacturing Integrity:} All \textbf{20/20} exported STL/3MF meshes are watertight manifolds fitting within the $270\times 270$\,mm bed, and all \textbf{15/15} STEP files re-import cleanly (\texttt{valid=True}, 0 open shells).
+\end{itemize}
+
+\subsection{Multi-Sensor Coverage Trade Study}
+Fig.~\ref{fig:tof} and Table~\ref{tab:tof} compare the four VL53L1X ToF arrangements quantified in \texttt{tof\_layout\_comparison.json}. Placing all three ToF sensors on the low front face (Layout~A, as in v1) leaves a $297^\circ$ blind arc at 0.6\,m, sees the floor at just 277\,mm on the angled beams, and suffers \textbf{39.6\,\%} tripod-cycle leg occlusion. Moving the three sensors to high rear and side tray windows tilted $8^\circ$ upward (Layout~B, adopted in v2 and retained in v3) extends floor-strike distance beyond 3.2\,m, lowers largest blind arc from $297^\circ$ to \textbf{79$^\circ$}, raises 0.6\,m total coverage from 18\,\% to \textbf{32\,\%} (75$^\circ$ lens) or 27\,\% to \textbf{41\,\%} (110$^\circ$ lens), and reduces tripod leg occlusion by two orders of magnitude to \textbf{0.35\,\%} peak FOV.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig5_tof_layouts.png}
+  \caption{Top-down multi-sensor coverage comparison for a 120\,mm obstacle at 0.6\,m across three VL53L1X layouts (\texttt{tof\_layout\_comparison.png}): Layout~A (v1 three-front), Layout~B (high rear + left + right tilted 8° upward, adopted in v2/v3), and Layout~C (hybrid front-down + high sides).}
+  \label{fig:tof}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{VL53L1X ToF Placement Trade Study at 0.6\,m Obstacle Range}
+\label{tab:tof}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\columnwidth}{@{}L r r r r r@{}}
+\toprule
+\textbf{Layout} & \textbf{75°} & \textbf{110°} & \textbf{Blind} & \textbf{Floor Hit} & \textbf{Occl.} \\
+\midrule
+A (3\,$\times$\,front) & 18\,\% & 27\,\% & 297° & 277\,mm & 39.6\,\% \\
+\textbf{B (rear+L/R 8° up)} & \textbf{32\,\%} & \textbf{41\,\%} & \textbf{79°} & \textbf{3224\,mm} & \textbf{0.35\,\%} \\
+B0 (rear+L/R level) & 18\,\% & 27\,\% & 297° & 277\,mm & 35.4\,\% \\
+C (front-down+L/R) & 27\,\% & 36\,\% & 171° & 68/3224\,mm & 0.35\,\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Quasi-Static Gait and Fault-Tolerance Results}
+\label{sec:res_gait}
+Fig.~\ref{fig:gait} and Table~\ref{tab:gait_all} present all ten configurations computed in \texttt{gait\_results\_v3.json} alongside v2 baselines. On six healthy legs, v3 improves stability margin across both primary and cautious gaits: \textbf{6-leg tripod} rises from 32.45\,mm to \textbf{37.01\,mm} ($+14\,\%$) at 73.3\,mm/s and 39\,\% static torque, \textbf{tetrapod} maintains 34.19\,mm at 40.0\,mm/s and 39\,\% static torque, and \textbf{wave (5 in stance)} rises from 31.77\,mm to \textbf{39.40\,mm} ($+24\,\%$) at 8.0\,mm/s while strictly meeting the \textbf{40\,\%} static torque ceiling (resolving v2's 45\,\% relaxation). Under bilateral middle-leg failure (\textbf{4-leg crawl}), v3 maintains a 14.49\,mm minimum margin (above the 12\,mm target) while accelerating $+23\,\%$ from 13.0\,mm/s to \textbf{16.0\,mm/s} at just 31\,\% static torque.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig6_gait_comparison.pdf}
+  \caption{Quasi-static gait performance from \texttt{gait\_results\_v2.json} and \texttt{gait\_results\_v3.json} across all 10 configurations: (a) minimum static stability margin vs.\ mode targets (25\,mm / 15\,mm / 12\,mm), and (b) peak lift-servo torque as a percentage of 6\,V MG90S stall ($2.2$\,kgf$\cdot$cm) relative to the 40\,\% continuous and 70\,\% dynamic limits.}
+  \label{fig:gait}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Quasi-Static Gait Results Across All 10 Configurations (SCUTTLE v3 vs. v2, 6\,V MG90S 2.2\,kgf$\cdot$cm Stall)}
+\label{tab:gait_all}
+\begin{tabularx}{\textwidth}{@{}L r r r r r r r r r@{}}
+\toprule
+\textbf{Configuration} & \textbf{v2 Min} & \textbf{v3 Min} & \textbf{v3 Mean} & \textbf{Target} & \textbf{v3 Speed} & \textbf{$\tau_{\text{static}}$} & \textbf{$\tau_{\text{dyn}}$} & \textbf{Max Slip} & \textbf{TD Err.} \\
+ & \textbf{Marg. (mm)} & \textbf{Marg. (mm)} & \textbf{Marg. (mm)} & \textbf{(mm)} & \textbf{(mm/s)} & \textbf{(\% stall)} & \textbf{(\% stall)} & \textbf{(mm)} & \textbf{(mm)} \\
+\midrule
+6 legs -- tripod & 32.45 & \textbf{37.01} & 40.99 & 25.0 & 73.33 & \textbf{39\,\%} & 50\,\% & 0.10 & 5.47 \\
+6 legs -- tetrapod & 34.90 & \textbf{34.19} & 40.18 & 25.0 & 40.00 & \textbf{39\,\%} & 43\,\% & 0.04 & 5.96 \\
+6 legs -- wave (5 in stance) & 31.77 & \textbf{39.40} & 54.11 & 25.0 & 8.00 & \textbf{40\,\%} & 45\,\% & 0.11 & 4.39 \\
+\midrule
+5 legs -- LM lost (RM parked, 4L) & 8.91 & 8.65 & 34.94 & 15.0 & 10.71 & \textbf{29\,\%} & 39\,\% & 0.03 & 1.92 \\
+5 legs -- RM lost (LM parked, 4L) & 20.09 & 6.93 & 34.88 & 15.0 & 10.71 & \textbf{30\,\%} & 40\,\% & 0.03 & 1.92 \\
+5 legs -- LF lost & 13.50 & 8.90 & 32.53 & 15.0 & 3.43 & 57\,\%\textdagger & 67\,\% & 0.20 & 2.85 \\
+5 legs -- RF lost & 14.62 & 9.03 & 33.08 & 15.0 & 3.43 & 56\,\%\textdagger & 66\,\% & 0.20 & 2.85 \\
+5 legs -- LR lost & 9.54 & 4.85 & 30.05 & 15.0 & 3.43 & 58\,\%\textdagger & 68\,\% & 0.05 & 1.68 \\
+5 legs -- RR lost & 10.98 & 4.95 & 30.55 & 15.0 & 3.43 & 56\,\%\textdagger & 66\,\% & 0.05 & 1.68 \\
+\midrule
+4 legs -- crawl (middle pair lost) & 16.81 & \textbf{14.49} & 38.02 & 12.0 & \textbf{16.00} & \textbf{31\,\%} & 41\,\% & 0.02 & 2.71 \\
+\bottomrule
+\multicolumn{10}{@{}p{\textwidth}@{}}{\footnotesize \textdagger Corner-leg-loss fallback mode evaluated under relaxed static ceiling; dynamic peak remains below the 70\,\% limit. All v3 gaits maintain $\ge 6.0$\,mm leg-to-leg clearance and full cycle periodicity.}
+\end{tabularx}
+\end{table*}
+
+We report single-leg-loss trade-offs transparently. Because the compact beetle body pulls the hip axes inward relative to the 150\,mm v1 tub, single-leg-loss minimum margins in v3 remain positive throughout the cycle (4.85--9.03\,mm) but fall below the original 15\,mm v1 target. When LM or RM fails, parking the opposite middle leg and executing a 4-leg crawl preserves 10.71\,mm/s speed at just 29--30\,\% static torque. When a corner leg (LF, RF, LR, or RR) fails, slow 5-leg crawling at 3.43\,mm/s remains feasible on level ground, with static torque reaching 56--58\,\% and dynamic peak 66--68\,\% (below the 70\,\% dynamic ceiling).
+
+\subsection{Status of Computer Vision, Listener, and Physical-Trial Benchmarks}
+\label{sec:res_cv}
+No computer-vision accuracy, blind-listener solve rate, or physical sand/grass walking telemetry has been fabricated or prematurely claimed. Table~\ref{tab:status} summarises all project milestones and separates verified engineering deliverables from the locked empirical trials queued immediately after 3D printing and electronics integration.
+
+\begin{table}[t]
+\centering
+\caption{Verification Matrix Across Mechanical, Vision, and Locomotion Objectives}
+\label{tab:status}
+\begin{tabularx}{\columnwidth}{@{}P{1.85cm} L P{2.25cm}@{}}
+\toprule
+\textbf{Objective} & \textbf{Primary Metric \& Target} & \textbf{Current Status} \\
+\midrule
+Mechanical \& ToF (v3 CAD) & 0 interferences; 15 STEP valid; $\ge 6$\,mm leg gap; ToF occl. $<1\,\%$ & \textbf{Verified} (633 pairs, 0.35\,\% ToF occl.) \\
+Gait Library (Nominal) & 6L tripod/tetrapod/wave \& 4L crawl; $\tau_{\text{static}}\le 40\,\%$, meets target & \textbf{Verified} (37.0 / 34.2 / 39.4 / 14.5\,mm) \\
+RQa (See) & Fine-tuned YOLO11n INT8 $\text{mAP}@0.5\ge 0.60$, $\ge 8$\,Hz on Pi~5 & \emph{Protocol locked} (pending print/capture) \\
+RQb (Describe) & $\ge 70\,\%$ listener solve ($\le 2$ clues), 0\,\% name leak, $\le 10\,\%$ wrong & \emph{Protocol locked} (pending $\ge 20$ users) \\
+RQc (Sense) & MobileNetV3 terrain $\text{macro-F1}\ge 0.85$, $\le 10$\,pt unseen drop & \emph{Protocol locked} (5 seen + carpet) \\
+RQd (Adapt) & Camera-switched vs.\ fixed tripod \& oracle (MuJoCo + $10\times 3$\,m walks) & \emph{Protocol locked} (Jumper sim ready) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusion}
+
+We presented the complete embodied-vision design and verified mechanical/kinematic foundation of \textbf{SCUTTLE v3}, a low-cost 832.2\,g six-legged robot uniting low-viewpoint object riddling with proactive look-ahead terrain adaptation from a single forward camera stream. Starting from the core limitations of prior disembodied attribute models and blind proprioceptive locomotion controllers, we defined a dual-branch Raspberry Pi~5 pipeline, strict scene-level evaluation protocols, and a lightweight high-arched spider hexapod chassis. Automated verification across 633 assembly pairs, 30 joint sweeps, 20 watertight print meshes, 15 STEP solids, four ToF placements, and ten quasi-static gait configurations confirms that v3 resolves v2's wave-gait torque relaxation, increases tripod and wave stability margins by 14--24\,\%, boosts 4-leg crawl speed by 23\,\%, raises 50\,mm step capability to 62.0\,mm lift, and cuts ToF leg occlusion from 39.6\,\% to 0.35\,\%.
+
+Two engineering limitations remain open for the hardware build: (1)~the compact 2-DOF leg couples radial foot motion to hip height, restricting corner-leg-loss operation to slow level-ground crawling (3.43\,mm/s, 56--58\,\% static torque), and (2)~mounts for the compact 12-channel servo controller and 5\,V/5\,A regulator remain to be finalised inside the 14.5\,mm upper-tray clearance pocket. Immediate next steps are printing Snapmaker U1 plates E--M, mounting the power and servo controller boards, capturing the 1,500-frame low-view and five-surface ground datasets, and executing the locked YOLO11n INT8, MobileNetV3-Small, blind 20-listener, and MuJoCo/physical sand-and-grass locomotion trials.
+
+\section*{Acknowledgment}
+This work was conducted for the 4th-year Computer Vision course (2026--2027) at Central Asian University, supervised by Lecturer Ibragim Atadjanov. In accordance with course transparency standards, generative AI tools assisted in structuring the presentation, drafting portions of the parametric CAD/paper text, and formatting LaTeX; all mathematical formulations, CAD checks, JSON metrics, and source citations were independently verified by the authors.
+
+\begin{thebibliography}{15}
+
+\bibitem{farhadi2009describing}
+A.~Farhadi, I.~Endres, D.~Hoiem, and D.~Forsyth, ``Describing objects by their attributes,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2009, pp.~1778--1785.
+
+\bibitem{lampert2009learning}
+C.~H. Lampert, H.~Nickisch, and S.~Harmeling, ``Learning to detect unseen object classes by between-class attribute transfer,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2009, pp.~951--958.
+
+\bibitem{mao2016generation}
+J.~Mao, J.~Huang, A.~Toshev, O.~Camburu, A.~Yuille, and K.~Murphy, ``Generation and comprehension of unambiguous object descriptions,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2016, pp.~11--20.
+
+\bibitem{wigness2019rugd}
+M.~Wigness, S.~Eum, J.~G. Rogers, D.~Han, and H.~Kwon, ``A RUGD dataset for autonomous navigation and visual perception in unstructured outdoor environments,'' in \emph{Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)}, 2019, pp.~5000--5007.
+
+\bibitem{kumar2021rma}
+A.~Kumar, Z.~Fu, D.~Pathak, and J.~Malik, ``RMA: Rapid motor adaptation for legged robots,'' in \emph{Proc. Robotics: Science and Systems (RSS)}, 2021.
+
+\bibitem{lin2014coco}
+T.-Y. Lin \emph{et al.}, ``Microsoft COCO: Common objects in context,'' in \emph{Proc. Eur. Conf. Comput. Vis. (ECCV)}, 2014, pp.~740--755.
+
+\bibitem{jocher2024yolo11}
+G.~Jocher, J.~Qiu, and A.~Chaurasia, ``Ultralytics YOLO11,'' 2024. [Online]. Available: \url{https://github.com/ultralytics/ultralytics}
+
+\bibitem{howard2019mobilenetv3}
+A.~Howard \emph{et al.}, ``Searching for MobileNetV3,'' in \emph{Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)}, 2019, pp.~1314--1324.
+
+\bibitem{zhang2000calibration}
+Z.~Zhang, ``A flexible new technique for camera calibration,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~22, no.~11, pp.~1330--1334, Nov.~2000.
+
+\bibitem{todorov2012mujoco}
+E.~Todorov, T.~Erez, and Y.~Tassa, ``MuJoCo: A physics engine for model-based control,'' in \emph{Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)}, 2012, pp.~5026--5033.
+
+\bibitem{kingkong2026jumper}
+KingKong Robotics, ``Jumper: A 22-DoF crab robot toolkit and simulation scenes,'' GitHub repository, Apache-2.0, 2026.
+
+\bibitem{katz2019minicheetah}
+B.~Katz, J.~Di Carlo, and S.~Kim, ``Mini Cheetah: A platform for pushing the limits of dynamic quadruped control,'' in \emph{Proc. IEEE Int. Conf. Robot. Autom. (ICRA)}, 2019, pp.~6295--6301.
+
+\bibitem{dalal2005hog}
+N.~Dalal and B.~Triggs, ``Histograms of oriented gradients for human detection,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2005, pp.~886--893.
+
+\bibitem{ojala2002lbp}
+T.~Ojala, M.~Pietikainen, and T.~Maenpaa, ``Multiresolution gray-scale and rotation invariant texture classification with local binary patterns,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~24, no.~7, pp.~971--987, Jul.~2002.
+
+\bibitem{hartley2004mvg}
+R.~Hartley and A.~Zisserman, \emph{Multiple View Geometry in Computer Vision}, 2nd~ed. Cambridge, U.K.: Cambridge Univ. Press, 2004.
+
+\end{thebibliography}
+
+\end{document}
