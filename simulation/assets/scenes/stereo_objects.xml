@@ -1,0 +1,37 @@
+<mujoco model="scuttle_scene_stereo_objects">
+  <include file="../scuttle_v3.xml"/>
+  <visual>
+    <headlight diffuse="0.72 0.72 0.74" ambient="0.35 0.35 0.38" specular="0.3 0.3 0.3"/>
+    <map znear="0.01" zfar="25"/>
+    <global offwidth="1280" offheight="960"/>
+  </visual>
+  <asset>
+    <texture name="floor_tex" type="2d" builtin="checker" rgb1="0.56 0.58 0.61" rgb2="0.44 0.46 0.49" width="256" height="256"/>
+    <material name="floor_mat" texture="floor_tex" texrepeat="16 16" texuniform="true" reflectance="0.05"/>
+    <texture name="target_tex" type="2d" builtin="checker" rgb1="0.86 0.20 0.18" rgb2="0.68 0.12 0.12" width="128" height="128"/>
+    <material name="red_tex_mat" texture="target_tex" texrepeat="4 4"/>
+    <texture name="green_tex" type="2d" builtin="checker" rgb1="0.16 0.66 0.30" rgb2="0.10 0.48 0.20" width="128" height="128"/>
+    <material name="green_tex_mat" texture="green_tex" texrepeat="4 4"/>
+    <texture name="blue_tex" type="2d" builtin="checker" rgb1="0.18 0.36 0.78" rgb2="0.11 0.24 0.56" width="128" height="128"/>
+    <material name="blue_tex_mat" texture="blue_tex" texrepeat="4 4"/>
+    <texture name="wall_tex" type="2d" builtin="checker" rgb1="0.90 0.90 0.90" rgb2="0.18 0.18 0.20" width="256" height="256"/>
+    <material name="wall_mat" texture="wall_tex" texrepeat="10 4"/>
+  </asset>
+  <worldbody>
+    <light pos="0.3 -0.5 1.6" dir="-0.15 0.25 -1.0" directional="true"/>
+    <light pos="0.8 0.5 1.4" dir="-0.2 -0.2 -1.0" directional="true"/>
+    <camera name="overview" pos="-0.20 -0.55 0.36" xyaxes="0.82 0.57 0 -0.24 0.34 0.91" fovy="50"/>
+    <geom name="ground" type="plane" pos="0 0 0" size="8 8 0.1" material="floor_mat" priority="2" friction="1.10 0.010 0.005" solref="0.010 1.0" solimp="0.90 0.95 0.001"/>
+
+    <!-- Metric targets at known ground-truth coordinates for stereo depth & Eq.(1) homography -->
+    <geom name="target_red_box" type="box" pos="0.46 0.13 0.08" size="0.06 0.06 0.08" material="red_tex_mat"/>
+    <geom name="target_green_cyl" type="cylinder" pos="0.72 -0.14 0.09" size="0.055 0.09" material="green_tex_mat"/>
+    <geom name="target_blue_box" type="box" pos="0.98 0.03 0.105" size="0.07 0.07 0.105" material="blue_tex_mat"/>
+    <geom name="back_calib_wall" type="box" pos="1.55 0.0 0.25" size="0.03 0.90 0.25" material="wall_mat"/>
+
+    <!-- Side & rear obstacle panels inside Layout B 8-deg upward ToF cones -->
+    <geom name="tof_wall_left" type="box" pos="0.0 0.45 0.18" size="0.30 0.02 0.18" rgba="0.65 0.68 0.72 1"/>
+    <geom name="tof_wall_right" type="box" pos="0.0 -0.60 0.18" size="0.30 0.02 0.18" rgba="0.65 0.68 0.72 1"/>
+    <geom name="tof_wall_rear" type="box" pos="-0.52 0.0 0.18" size="0.02 0.35 0.18" rgba="0.65 0.68 0.72 1"/>
+  </worldbody>
+</mujoco>

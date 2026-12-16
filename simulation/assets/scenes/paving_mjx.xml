@@ -1,0 +1,18 @@
+<mujoco model="scuttle_scene_paving_mjx">
+  <include file="../scuttle_v3_mjx.xml"/>
+  <visual>
+    <headlight diffuse="0.72 0.72 0.74" ambient="0.35 0.35 0.38" specular="0.3 0.3 0.3"/>
+    <map znear="0.01" zfar="25"/>
+    <global offwidth="1280" offheight="960"/>
+  </visual>
+  <asset>
+    <texture name="ground_tex" type="2d" builtin="checker" rgb1="0.52 0.54 0.57" rgb2="0.43 0.45 0.48" width="256" height="256"/>
+    <material name="ground_mat" texture="ground_tex" texrepeat="16 16" texuniform="true" reflectance="0.08"/>
+  </asset>
+  <worldbody>
+    <light pos="0.5 -0.6 1.5" dir="-0.3 0.3 -1.0" directional="true"/>
+    <camera name="overview" pos="0.32 -0.35 0.24" xyaxes="0.72 0.69 0 -0.34 0.36 0.87" fovy="45"/>
+    <camera name="top_down" pos="0.25 0.0 0.85" xyaxes="0 1 0 -1 0 0" fovy="45"/>
+    <geom name="ground" type="plane" pos="0 0 0" size="8 8 0.1" material="ground_mat" priority="2" friction="1.10 0.010 0.005" solref="0.010 1.0" solimp="0.90 0.95 0.001"/>
+  </worldbody>
+</mujoco>

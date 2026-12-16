@@ -1,0 +1,26 @@
+<mujoco model="scuttle_scene_multi_terrain_course">
+  <include file="../scuttle_v3.xml"/>
+  <visual>
+    <headlight diffuse="0.72 0.72 0.74" ambient="0.35 0.35 0.38" specular="0.3 0.3 0.3"/>
+    <map znear="0.01" zfar="25"/>
+    <global offwidth="1280" offheight="960"/>
+  </visual>
+  <asset>
+    <texture name="paving_tex" type="2d" builtin="checker" rgb1="0.52 0.54 0.57" rgb2="0.43 0.45 0.48" width="128" height="128"/>
+    <material name="paving_mat" texture="paving_tex" texrepeat="8 8" texuniform="true"/>
+    <texture name="grass_tex" type="2d" builtin="flat" mark="random" rgb1="0.22 0.48 0.19" rgb2="0.16 0.37 0.13" markrgb="0.16 0.37 0.13" width="128" height="128"/>
+    <material name="grass_mat" texture="grass_tex" texrepeat="6 6" texuniform="true"/>
+    <texture name="sand_tex" type="2d" builtin="flat" mark="random" rgb1="0.82 0.72 0.50" rgb2="0.71 0.60 0.39" markrgb="0.71 0.60 0.39" width="128" height="128"/>
+    <material name="sand_mat" texture="sand_tex" texrepeat="8 8" texuniform="true"/>
+    <texture name="tile_tex" type="2d" builtin="checker" rgb1="0.86 0.87 0.89" rgb2="0.76 0.78 0.81" width="128" height="128"/>
+    <material name="tile_mat" texture="tile_tex" texrepeat="10 10" texuniform="true"/>
+  </asset>
+  <worldbody>
+    <light pos="0.8 -0.8 1.8" dir="-0.2 0.2 -1.0" directional="true"/>
+    <camera name="overview" pos="0.85 -1.10 0.55" xyaxes="1 0 0 0 0.45 0.89" fovy="45"/>
+    <geom name="strip_paving" type="box" pos="-0.10 0 -0.025" size="0.30 0.8 0.025" material="paving_mat" priority="2" friction="1.10 0.010 0.005" solref="0.010 1.0" solimp="0.90 0.95 0.001"/>
+    <geom name="strip_grass" type="box" pos="0.375 0 -0.025" size="0.175 0.8 0.025" material="grass_mat" priority="2" friction="0.95 0.020 0.010" solref="0.035 1.0" solimp="0.65 0.90 0.018"/>
+    <geom name="strip_sand" type="box" pos="0.725 0 -0.025" size="0.175 0.8 0.025" material="sand_mat" priority="2" friction="0.65 0.020 0.010" solref="0.050 1.0" solimp="0.45 0.85 0.025"/>
+    <geom name="strip_tile" type="box" pos="1.25 0 -0.025" size="0.35 0.8 0.025" material="tile_mat" priority="2" friction="0.28 0.005 0.002" solref="0.008 1.0" solimp="0.95 0.98 0.001"/>
+  </worldbody>
+</mujoco>

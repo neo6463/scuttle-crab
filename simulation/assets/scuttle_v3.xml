@@ -1,0 +1,276 @@
+<!-- SCUTTLE v3 Spider Hexapod MJCF (Full CAD Visual + Sensors) -->
+<mujoco model="scuttle_v3">
+  <compiler angle="degree" coordinate="local"/>
+  <option timestep="0.002" gravity="0 0 -9.80665" integrator="implicitfast" iterations="30"/>
+
+  <default>
+    <joint damping="0.015" armature="0.0005"/>
+    <default class="visual">
+      <geom contype="0" conaffinity="0" group="1"/>
+    </default>
+    <default class="collision">
+      <!-- contype=2, conaffinity=1 prevents self-collision while colliding with ground (contype=1) -->
+      <geom contype="2" conaffinity="1" group="3" rgba="0.2 0.8 0.3 0.25"/>
+    </default>
+    <default class="foot">
+      <geom type="sphere" contype="2" conaffinity="1" group="2" priority="1" friction="1.1 0.01 0.005" solref="0.01 1.0" solimp="0.9 0.95 0.001" rgba="0.11 0.11 0.12 1"/>
+    </default>
+    <default class="mg90s">
+      <position kp="5.0" kv="0.2" ctrllimited="true" forcelimited="true" forcerange="-0.215746 0.215746"/>
+    </default>
+  </default>
+
+  <asset>
+    <material name="v2_white" rgba="0.925 0.925 0.906 1" specular="0.3" shininess="0.4"/>
+    <material name="v2_grey" rgba="0.737 0.753 0.776 1" specular="0.2" shininess="0.3"/>
+    <material name="v2_black" rgba="0.055 0.055 0.063 1" specular="0.5" shininess="0.6"/>
+    <material name="v2_red" rgba="0.769 0.102 0.133 1" specular="0.3" shininess="0.4"/>
+    <material name="v2_dark" rgba="0.220 0.235 0.267 1" specular="0.2" shininess="0.3"/>
+    <material name="v2_leg" rgba="0.329 0.345 0.376 1" specular="0.2" shininess="0.3"/>
+    <material name="v2_gunmetal" rgba="0.275 0.282 0.306 1" specular="0.6" shininess="0.7"/>
+    <material name="tpu_black" rgba="0.110 0.110 0.118 1" specular="0.1" shininess="0.1"/>
+    <material name="servo_blue" rgba="0.086 0.173 0.471 1" specular="0.3" shininess="0.4"/>
+    <material name="oled_glow" rgba="0.769 0.878 1.0 1" emission="0.6" specular="0.1"/>
+    <mesh name="shell" file="meshes/shell.stl"/>
+    <mesh name="tray" file="meshes/tray.stl"/>
+    <mesh name="face" file="meshes/face.stl"/>
+    <mesh name="body_accents_red" file="meshes/body_accents_red.stl"/>
+    <mesh name="tof_frame_B" file="meshes/tof_frame_B.stl"/>
+    <mesh name="body_optics_dark" file="meshes/body_optics_dark.stl"/>
+    <mesh name="body_lens_rings" file="meshes/body_lens_rings.stl"/>
+    <mesh name="oled_glow" file="meshes/oled_glow.stl"/>
+    <mesh name="hip_mount" file="meshes/hip_mount.stl"/>
+    <mesh name="mg90s" file="meshes/mg90s.stl"/>
+    <mesh name="coxa_asm" file="meshes/coxa_asm.stl"/>
+    <mesh name="femur" file="meshes/femur.stl"/>
+    <mesh name="spider_tibia" file="meshes/spider_tibia.stl"/>
+    <mesh name="knee_accents" file="meshes/knee_accents.stl"/>
+    <mesh name="foot_cap" file="meshes/foot_cap.stl"/>
+  </asset>
+
+  <worldbody>
+    <body name="torso" pos="0 0 0.0936">
+      <freejoint name="root"/>
+      <inertial pos="0.0003 0.0010 0.0080" mass="0.47420" diaginertia="0.00062 0.00078 0.00105"/>
+      <site name="imu_site" pos="0 0 0.006" size="0.004" rgba="1 0.8 0 0.6"/>
+      <!-- Torso CAD visual meshes -->
+      <geom class="visual" type="mesh" mesh="shell" material="v2_white"/>
+      <geom class="visual" type="mesh" mesh="tray" material="v2_grey"/>
+      <geom class="visual" type="mesh" mesh="face" material="v2_black"/>
+      <geom class="visual" type="mesh" mesh="body_accents_red" material="v2_red"/>
+      <geom class="visual" type="mesh" mesh="tof_frame_B" material="v2_black"/>
+      <geom class="visual" type="mesh" mesh="body_optics_dark" material="v2_black"/>
+      <geom class="visual" type="mesh" mesh="body_lens_rings" material="v2_gunmetal"/>
+      <geom class="visual" type="mesh" mesh="oled_glow" material="oled_glow"/>
+
+      <!-- Dual OV9281 stereo cameras (52 mm baseline, 75 deg HFOV) -->
+      <camera name="cam_left" mode="fixed" pos="0.06072 0.02600 0.01940" xyaxes="0 -1 0 0 0 1" fovy="59.80"/>
+      <camera name="cam_right" mode="fixed" pos="0.06072 -0.02600 0.01940" xyaxes="0 -1 0 0 0 1" fovy="59.80"/>
+      <camera name="follow_side" mode="trackcom" pos="0.0 -0.45 0.22" xyaxes="1 0 0 0 0.45 0.9" fovy="45"/>
+      <camera name="follow_iso" mode="trackcom" pos="0.34 -0.32 0.24" xyaxes="0.68 0.73 0 -0.35 0.33 0.88" fovy="45"/>
+
+      <!-- Layout B 3x VL53L1X ToF sites (8 deg upward tilt, +Z is ray direction) -->
+      <site name="tof_left" pos="0.00000 0.04800 0.00990" zaxis="0.000000 0.990268 0.139173" size="0.003" rgba="1 0 0 0.7"/>
+      <site name="tof_right" pos="0.00000 -0.04800 0.00990" zaxis="0.000000 -0.990268 0.139173" size="0.003" rgba="1 0 0 0.7"/>
+      <site name="tof_rear" pos="-0.05770 0.00000 0.00990" zaxis="-0.990268 0.000000 0.139173" size="0.003" rgba="1 0 0 0.7"/>
+      <geom class="collision" name="torso_col" type="box" pos="0 0 0.019" size="0.056 0.046 0.019"/>
+
+      <!-- Leg LF -->
+      <geom class="visual" type="mesh" mesh="hip_mount" pos="0.0540 0.0360 -0.0361" quat="0.923880 0 0 0.382683" material="v2_dark"/>
+      <geom class="visual" type="mesh" mesh="mg90s" pos="0.0540 0.0360 -0.0361" quat="0.923880 0 0 0.382683" material="servo_blue"/>
+      <body name="LF_pod" pos="0.0540 0.0360 -0.0361" quat="0.923880 0 0 0.382683">
+        <body name="LF_coxa" pos="0 0 0">
+          <joint name="LF_yaw" type="hinge" axis="0 0 1" range="-70.0 70.0"/>
+          <inertial pos="0.021 -0.004 0.011" mass="0.03072" diaginertia="1.2e-5 1.4e-5 1.1e-5"/>
+          <geom class="visual" type="mesh" mesh="coxa_asm" material="v2_dark"/>
+          <geom class="visual" type="mesh" mesh="mg90s" pos="0.02800 -0.01265 0.00900" xyaxes="0 0 -1 -1 0 0" material="servo_blue"/>
+          <geom class="collision" type="capsule" fromto="0 0 0.009 0.0280 0 0.0090" size="0.008"/>
+          <body name="LF_leg" pos="0.0280 0 0.0090">
+            <!-- axis (0, -1, 0): +lift angle raises the foot upward, matching parts_spider.lift_rot -->
+            <joint name="LF_lift" type="hinge" axis="0 -1 0" range="-30.0 68.0"/>
+            <inertial pos="0.028 0 -0.014" mass="0.02893" diaginertia="2.4e-5 2.6e-5 0.6e-5"/>
+            <geom class="visual" type="mesh" mesh="femur" material="v2_leg"/>
+            <geom class="visual" type="mesh" mesh="spider_tibia" material="v2_dark"/>
+            <geom class="visual" type="mesh" mesh="knee_accents" material="v2_red"/>
+            <geom class="visual" type="mesh" mesh="foot_cap" material="tpu_black"/>
+            <geom class="collision" type="capsule" fromto="0 0 0 0.0440 0 0.0240" size="0.006"/>
+            <geom class="collision" type="capsule" fromto="0.0440 0 0.0240 0.0220 0 -0.0615" size="0.005"/>
+            <geom class="foot" name="LF_foot_geom" pos="0.0220 0 -0.0615" size="0.0050"/>
+            <site name="LF_foot_site" pos="0.0220 0 -0.0665" size="0.0070" rgba="0 0 0 0"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- Leg LM -->
+      <geom class="visual" type="mesh" mesh="hip_mount" pos="0.0000 0.0440 -0.0361" quat="0.707107 0 0 0.707107" material="v2_dark"/>
+      <geom class="visual" type="mesh" mesh="mg90s" pos="0.0000 0.0440 -0.0361" quat="0.707107 0 0 0.707107" material="servo_blue"/>
+      <body name="LM_pod" pos="0.0000 0.0440 -0.0361" quat="0.707107 0 0 0.707107">
+        <body name="LM_coxa" pos="0 0 0">
+          <joint name="LM_yaw" type="hinge" axis="0 0 1" range="-45.0 45.0"/>
+          <inertial pos="0.021 -0.004 0.011" mass="0.03072" diaginertia="1.2e-5 1.4e-5 1.1e-5"/>
+          <geom class="visual" type="mesh" mesh="coxa_asm" material="v2_dark"/>
+          <geom class="visual" type="mesh" mesh="mg90s" pos="0.02800 -0.01265 0.00900" xyaxes="0 0 -1 -1 0 0" material="servo_blue"/>
+          <geom class="collision" type="capsule" fromto="0 0 0.009 0.0280 0 0.0090" size="0.008"/>
+          <body name="LM_leg" pos="0.0280 0 0.0090">
+            <!-- axis (0, -1, 0): +lift angle raises the foot upward, matching parts_spider.lift_rot -->
+            <joint name="LM_lift" type="hinge" axis="0 -1 0" range="-30.0 68.0"/>
+            <inertial pos="0.028 0 -0.014" mass="0.02893" diaginertia="2.4e-5 2.6e-5 0.6e-5"/>
+            <geom class="visual" type="mesh" mesh="femur" material="v2_leg"/>
+            <geom class="visual" type="mesh" mesh="spider_tibia" material="v2_dark"/>
+            <geom class="visual" type="mesh" mesh="knee_accents" material="v2_red"/>
+            <geom class="visual" type="mesh" mesh="foot_cap" material="tpu_black"/>
+            <geom class="collision" type="capsule" fromto="0 0 0 0.0440 0 0.0240" size="0.006"/>
+            <geom class="collision" type="capsule" fromto="0.0440 0 0.0240 0.0220 0 -0.0615" size="0.005"/>
+            <geom class="foot" name="LM_foot_geom" pos="0.0220 0 -0.0615" size="0.0050"/>
+            <site name="LM_foot_site" pos="0.0220 0 -0.0665" size="0.0070" rgba="0 0 0 0"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- Leg LR -->
+      <geom class="visual" type="mesh" mesh="hip_mount" pos="-0.0540 0.0360 -0.0361" quat="0.382683 0 0 0.923880" material="v2_dark"/>
+      <geom class="visual" type="mesh" mesh="mg90s" pos="-0.0540 0.0360 -0.0361" quat="0.382683 0 0 0.923880" material="servo_blue"/>
+      <body name="LR_pod" pos="-0.0540 0.0360 -0.0361" quat="0.382683 0 0 0.923880">
+        <body name="LR_coxa" pos="0 0 0">
+          <joint name="LR_yaw" type="hinge" axis="0 0 1" range="-70.0 70.0"/>
+          <inertial pos="0.021 -0.004 0.011" mass="0.03072" diaginertia="1.2e-5 1.4e-5 1.1e-5"/>
+          <geom class="visual" type="mesh" mesh="coxa_asm" material="v2_dark"/>
+          <geom class="visual" type="mesh" mesh="mg90s" pos="0.02800 -0.01265 0.00900" xyaxes="0 0 -1 -1 0 0" material="servo_blue"/>
+          <geom class="collision" type="capsule" fromto="0 0 0.009 0.0280 0 0.0090" size="0.008"/>
+          <body name="LR_leg" pos="0.0280 0 0.0090">
+            <!-- axis (0, -1, 0): +lift angle raises the foot upward, matching parts_spider.lift_rot -->
+            <joint name="LR_lift" type="hinge" axis="0 -1 0" range="-30.0 68.0"/>
+            <inertial pos="0.028 0 -0.014" mass="0.02893" diaginertia="2.4e-5 2.6e-5 0.6e-5"/>
+            <geom class="visual" type="mesh" mesh="femur" material="v2_leg"/>
+            <geom class="visual" type="mesh" mesh="spider_tibia" material="v2_dark"/>
+            <geom class="visual" type="mesh" mesh="knee_accents" material="v2_red"/>
+            <geom class="visual" type="mesh" mesh="foot_cap" material="tpu_black"/>
+            <geom class="collision" type="capsule" fromto="0 0 0 0.0440 0 0.0240" size="0.006"/>
+            <geom class="collision" type="capsule" fromto="0.0440 0 0.0240 0.0220 0 -0.0615" size="0.005"/>
+            <geom class="foot" name="LR_foot_geom" pos="0.0220 0 -0.0615" size="0.0050"/>
+            <site name="LR_foot_site" pos="0.0220 0 -0.0665" size="0.0070" rgba="0 0 0 0"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- Leg RF -->
+      <geom class="visual" type="mesh" mesh="hip_mount" pos="0.0540 -0.0360 -0.0361" quat="0.923880 0 0 -0.382683" material="v2_dark"/>
+      <geom class="visual" type="mesh" mesh="mg90s" pos="0.0540 -0.0360 -0.0361" quat="0.923880 0 0 -0.382683" material="servo_blue"/>
+      <body name="RF_pod" pos="0.0540 -0.0360 -0.0361" quat="0.923880 0 0 -0.382683">
+        <body name="RF_coxa" pos="0 0 0">
+          <joint name="RF_yaw" type="hinge" axis="0 0 1" range="-70.0 70.0"/>
+          <inertial pos="0.021 -0.004 0.011" mass="0.03072" diaginertia="1.2e-5 1.4e-5 1.1e-5"/>
+          <geom class="visual" type="mesh" mesh="coxa_asm" material="v2_dark"/>
+          <geom class="visual" type="mesh" mesh="mg90s" pos="0.02800 -0.01265 0.00900" xyaxes="0 0 -1 -1 0 0" material="servo_blue"/>
+          <geom class="collision" type="capsule" fromto="0 0 0.009 0.0280 0 0.0090" size="0.008"/>
+          <body name="RF_leg" pos="0.0280 0 0.0090">
+            <!-- axis (0, -1, 0): +lift angle raises the foot upward, matching parts_spider.lift_rot -->
+            <joint name="RF_lift" type="hinge" axis="0 -1 0" range="-30.0 68.0"/>
+            <inertial pos="0.028 0 -0.014" mass="0.02893" diaginertia="2.4e-5 2.6e-5 0.6e-5"/>
+            <geom class="visual" type="mesh" mesh="femur" material="v2_leg"/>
+            <geom class="visual" type="mesh" mesh="spider_tibia" material="v2_dark"/>
+            <geom class="visual" type="mesh" mesh="knee_accents" material="v2_red"/>
+            <geom class="visual" type="mesh" mesh="foot_cap" material="tpu_black"/>
+            <geom class="collision" type="capsule" fromto="0 0 0 0.0440 0 0.0240" size="0.006"/>
+            <geom class="collision" type="capsule" fromto="0.0440 0 0.0240 0.0220 0 -0.0615" size="0.005"/>
+            <geom class="foot" name="RF_foot_geom" pos="0.0220 0 -0.0615" size="0.0050"/>
+            <site name="RF_foot_site" pos="0.0220 0 -0.0665" size="0.0070" rgba="0 0 0 0"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- Leg RM -->
+      <geom class="visual" type="mesh" mesh="hip_mount" pos="0.0000 -0.0440 -0.0361" quat="0.707107 0 0 -0.707107" material="v2_dark"/>
+      <geom class="visual" type="mesh" mesh="mg90s" pos="0.0000 -0.0440 -0.0361" quat="0.707107 0 0 -0.707107" material="servo_blue"/>
+      <body name="RM_pod" pos="0.0000 -0.0440 -0.0361" quat="0.707107 0 0 -0.707107">
+        <body name="RM_coxa" pos="0 0 0">
+          <joint name="RM_yaw" type="hinge" axis="0 0 1" range="-45.0 45.0"/>
+          <inertial pos="0.021 -0.004 0.011" mass="0.03072" diaginertia="1.2e-5 1.4e-5 1.1e-5"/>
+          <geom class="visual" type="mesh" mesh="coxa_asm" material="v2_dark"/>
+          <geom class="visual" type="mesh" mesh="mg90s" pos="0.02800 -0.01265 0.00900" xyaxes="0 0 -1 -1 0 0" material="servo_blue"/>
+          <geom class="collision" type="capsule" fromto="0 0 0.009 0.0280 0 0.0090" size="0.008"/>
+          <body name="RM_leg" pos="0.0280 0 0.0090">
+            <!-- axis (0, -1, 0): +lift angle raises the foot upward, matching parts_spider.lift_rot -->
+            <joint name="RM_lift" type="hinge" axis="0 -1 0" range="-30.0 68.0"/>
+            <inertial pos="0.028 0 -0.014" mass="0.02893" diaginertia="2.4e-5 2.6e-5 0.6e-5"/>
+            <geom class="visual" type="mesh" mesh="femur" material="v2_leg"/>
+            <geom class="visual" type="mesh" mesh="spider_tibia" material="v2_dark"/>
+            <geom class="visual" type="mesh" mesh="knee_accents" material="v2_red"/>
+            <geom class="visual" type="mesh" mesh="foot_cap" material="tpu_black"/>
+            <geom class="collision" type="capsule" fromto="0 0 0 0.0440 0 0.0240" size="0.006"/>
+            <geom class="collision" type="capsule" fromto="0.0440 0 0.0240 0.0220 0 -0.0615" size="0.005"/>
+            <geom class="foot" name="RM_foot_geom" pos="0.0220 0 -0.0615" size="0.0050"/>
+            <site name="RM_foot_site" pos="0.0220 0 -0.0665" size="0.0070" rgba="0 0 0 0"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- Leg RR -->
+      <geom class="visual" type="mesh" mesh="hip_mount" pos="-0.0540 -0.0360 -0.0361" quat="0.382683 0 0 -0.923880" material="v2_dark"/>
+      <geom class="visual" type="mesh" mesh="mg90s" pos="-0.0540 -0.0360 -0.0361" quat="0.382683 0 0 -0.923880" material="servo_blue"/>
+      <body name="RR_pod" pos="-0.0540 -0.0360 -0.0361" quat="0.382683 0 0 -0.923880">
+        <body name="RR_coxa" pos="0 0 0">
+          <joint name="RR_yaw" type="hinge" axis="0 0 1" range="-70.0 70.0"/>
+          <inertial pos="0.021 -0.004 0.011" mass="0.03072" diaginertia="1.2e-5 1.4e-5 1.1e-5"/>
+          <geom class="visual" type="mesh" mesh="coxa_asm" material="v2_dark"/>
+          <geom class="visual" type="mesh" mesh="mg90s" pos="0.02800 -0.01265 0.00900" xyaxes="0 0 -1 -1 0 0" material="servo_blue"/>
+          <geom class="collision" type="capsule" fromto="0 0 0.009 0.0280 0 0.0090" size="0.008"/>
+          <body name="RR_leg" pos="0.0280 0 0.0090">
+            <!-- axis (0, -1, 0): +lift angle raises the foot upward, matching parts_spider.lift_rot -->
+            <joint name="RR_lift" type="hinge" axis="0 -1 0" range="-30.0 68.0"/>
+            <inertial pos="0.028 0 -0.014" mass="0.02893" diaginertia="2.4e-5 2.6e-5 0.6e-5"/>
+            <geom class="visual" type="mesh" mesh="femur" material="v2_leg"/>
+            <geom class="visual" type="mesh" mesh="spider_tibia" material="v2_dark"/>
+            <geom class="visual" type="mesh" mesh="knee_accents" material="v2_red"/>
+            <geom class="visual" type="mesh" mesh="foot_cap" material="tpu_black"/>
+            <geom class="collision" type="capsule" fromto="0 0 0 0.0440 0 0.0240" size="0.006"/>
+            <geom class="collision" type="capsule" fromto="0.0440 0 0.0240 0.0220 0 -0.0615" size="0.005"/>
+            <geom class="foot" name="RR_foot_geom" pos="0.0220 0 -0.0615" size="0.0050"/>
+            <site name="RR_foot_site" pos="0.0220 0 -0.0665" size="0.0070" rgba="0 0 0 0"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position class="mg90s" name="LF_yaw_act" joint="LF_yaw" ctrlrange="-1.22173 1.22173"/>
+    <position class="mg90s" name="LF_lift_act" joint="LF_lift" ctrlrange="-0.52360 1.18682"/>
+    <position class="mg90s" name="LM_yaw_act" joint="LM_yaw" ctrlrange="-0.78540 0.78540"/>
+    <position class="mg90s" name="LM_lift_act" joint="LM_lift" ctrlrange="-0.52360 1.18682"/>
+    <position class="mg90s" name="LR_yaw_act" joint="LR_yaw" ctrlrange="-1.22173 1.22173"/>
+    <position class="mg90s" name="LR_lift_act" joint="LR_lift" ctrlrange="-0.52360 1.18682"/>
+    <position class="mg90s" name="RF_yaw_act" joint="RF_yaw" ctrlrange="-1.22173 1.22173"/>
+    <position class="mg90s" name="RF_lift_act" joint="RF_lift" ctrlrange="-0.52360 1.18682"/>
+    <position class="mg90s" name="RM_yaw_act" joint="RM_yaw" ctrlrange="-0.78540 0.78540"/>
+    <position class="mg90s" name="RM_lift_act" joint="RM_lift" ctrlrange="-0.52360 1.18682"/>
+    <position class="mg90s" name="RR_yaw_act" joint="RR_yaw" ctrlrange="-1.22173 1.22173"/>
+    <position class="mg90s" name="RR_lift_act" joint="RR_lift" ctrlrange="-0.52360 1.18682"/>
+  </actuator>
+
+  <sensor>
+    <accelerometer name="imu_accel" site="imu_site"/>
+    <gyro name="imu_gyro" site="imu_site"/>
+    <rangefinder name="tof_left" site="tof_left" cutoff="4.0"/>
+    <rangefinder name="tof_right" site="tof_right" cutoff="4.0"/>
+    <rangefinder name="tof_rear" site="tof_rear" cutoff="4.0"/>
+    <touch name="LF_foot_touch" site="LF_foot_site"/>
+    <actuatorfrc name="LF_yaw_frc" actuator="LF_yaw_act"/>
+    <actuatorfrc name="LF_lift_frc" actuator="LF_lift_act"/>
+    <touch name="LM_foot_touch" site="LM_foot_site"/>
+    <actuatorfrc name="LM_yaw_frc" actuator="LM_yaw_act"/>
+    <actuatorfrc name="LM_lift_frc" actuator="LM_lift_act"/>
+    <touch name="LR_foot_touch" site="LR_foot_site"/>
+    <actuatorfrc name="LR_yaw_frc" actuator="LR_yaw_act"/>
+    <actuatorfrc name="LR_lift_frc" actuator="LR_lift_act"/>
+    <touch name="RF_foot_touch" site="RF_foot_site"/>
+    <actuatorfrc name="RF_yaw_frc" actuator="RF_yaw_act"/>
+    <actuatorfrc name="RF_lift_frc" actuator="RF_lift_act"/>
+    <touch name="RM_foot_touch" site="RM_foot_site"/>
+    <actuatorfrc name="RM_yaw_frc" actuator="RM_yaw_act"/>
+    <actuatorfrc name="RM_lift_frc" actuator="RM_lift_act"/>
+    <touch name="RR_foot_touch" site="RR_foot_site"/>
+    <actuatorfrc name="RR_yaw_frc" actuator="RR_yaw_act"/>
+    <actuatorfrc name="RR_lift_frc" actuator="RR_lift_act"/>
+  </sensor>
+</mujoco>

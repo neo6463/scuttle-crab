@@ -1,0 +1,19 @@
+<mujoco model="scuttle_scene_stair_50mm">
+  <include file="../scuttle_v3.xml"/>
+  <visual>
+    <headlight diffuse="0.72 0.72 0.74" ambient="0.35 0.35 0.38" specular="0.3 0.3 0.3"/>
+    <map znear="0.01" zfar="25"/>
+    <global offwidth="1280" offheight="960"/>
+  </visual>
+  <asset>
+    <texture name="ground_tex" type="2d" builtin="checker" rgb1="0.52 0.54 0.57" rgb2="0.43 0.45 0.48" width="256" height="256"/>
+    <material name="ground_mat" texture="ground_tex" texrepeat="16 16" texuniform="true"/>
+  </asset>
+  <worldbody>
+    <light pos="0.4 -0.5 1.5" dir="-0.2 0.2 -1.0" directional="true"/>
+    <camera name="overview" pos="0.18 -0.36 0.18" xyaxes="0.88 0.47 0 -0.18 0.34 0.92" fovy="45"/>
+    <geom name="ground" type="plane" pos="0 0 0" size="8 8 0.1" material="ground_mat" priority="2" friction="1.10 0.010 0.005" solref="0.010 1.0" solimp="0.90 0.95 0.001"/>
+    <!-- 50 mm step matching build_v3.py _step_prop -->
+    <geom name="step_50mm" type="box" pos="0.195 0 0.025" size="0.08 0.18 0.025" priority="2" friction="1.10 0.010 0.005" rgba="0.68 0.70 0.73 1"/>
+  </worldbody>
+</mujoco>

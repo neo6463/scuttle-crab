@@ -1,0 +1,42 @@
+<mujoco model="scuttle_scene_gravel">
+  <include file="../scuttle_v3.xml"/>
+  <visual>
+    <headlight diffuse="0.72 0.72 0.74" ambient="0.35 0.35 0.38" specular="0.3 0.3 0.3"/>
+    <map znear="0.01" zfar="25"/>
+    <global offwidth="1280" offheight="960"/>
+  </visual>
+  <asset>
+    <texture name="ground_tex" type="2d" builtin="flat" mark="random" markrgb="0.34 0.31 0.28" rgb1="0.48 0.45 0.41" rgb2="0.34 0.31 0.28" width="256" height="256"/>
+    <material name="ground_mat" texture="ground_tex" texrepeat="18 18" texuniform="true" reflectance="0.08"/>
+  </asset>
+  <worldbody>
+    <light pos="0.5 -0.6 1.5" dir="-0.3 0.3 -1.0" directional="true"/>
+    <camera name="overview" pos="0.32 -0.35 0.24" xyaxes="0.72 0.69 0 -0.34 0.36 0.87" fovy="45"/>
+    <camera name="top_down" pos="0.25 0.0 0.85" xyaxes="0 1 0 -1 0 0" fovy="45"/>
+    <geom name="ground" type="plane" pos="0 0 0" size="8 8 0.1" material="ground_mat" priority="2" friction="0.75 0.015 0.008" solref="0.022 1.0" solimp="0.78 0.92 0.008"/>
+    <geom name="pebble_0" type="ellipsoid" pos="0.180 -0.240 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_1" type="ellipsoid" pos="0.370 -0.240 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_2" type="ellipsoid" pos="0.460 -0.240 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_3" type="ellipsoid" pos="0.650 -0.240 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_4" type="ellipsoid" pos="0.740 -0.240 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_5" type="ellipsoid" pos="0.930 -0.240 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_6" type="ellipsoid" pos="0.180 -0.080 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_7" type="ellipsoid" pos="0.370 -0.080 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_8" type="ellipsoid" pos="0.460 -0.080 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_9" type="ellipsoid" pos="0.650 -0.080 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_10" type="ellipsoid" pos="0.740 -0.080 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_11" type="ellipsoid" pos="0.930 -0.080 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_12" type="ellipsoid" pos="0.180 0.080 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_13" type="ellipsoid" pos="0.370 0.080 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_14" type="ellipsoid" pos="0.460 0.080 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_15" type="ellipsoid" pos="0.650 0.080 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_16" type="ellipsoid" pos="0.740 0.080 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_17" type="ellipsoid" pos="0.930 0.080 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_18" type="ellipsoid" pos="0.180 0.240 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_19" type="ellipsoid" pos="0.370 0.240 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_20" type="ellipsoid" pos="0.460 0.240 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_21" type="ellipsoid" pos="0.650 0.240 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_22" type="ellipsoid" pos="0.740 0.240 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_23" type="ellipsoid" pos="0.930 0.240 0.0025" size="0.016 0.013 0.004" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+  </worldbody>
+</mujoco>
