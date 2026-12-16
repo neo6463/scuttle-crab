@@ -1,0 +1,91 @@
+{
+  "benchmark": "SCUTTLE physics throughput - MuJoCo simulation on a GPU workstation (not hardware)",
+  "scene": "paving_mjx",
+  "host": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "AMD64 Family 25 Model 124 Stepping 0, AuthenticAMD",
+    "logical_cpus": 12,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "results": [
+    {
+      "engine": "cpu_mj_step_loop",
+      "batch_size": 1,
+      "threads": 1,
+      "env_steps_per_s": 43058.3
+    },
+    {
+      "engine": "cpu_env_step_python",
+      "batch_size": 1,
+      "threads": 1,
+      "env_steps_per_s": 12446.0
+    },
+    {
+      "engine": "cpu_rollout_threads",
+      "batch_size": 64,
+      "threads": 12,
+      "env_steps_per_s": 319553.9
+    },
+    {
+      "engine": "mjx_cpu",
+      "batch_size": 1,
+      "env_steps_per_s": 1343.8,
+      "compile_s": 8.172,
+      "devices": "TFRT_CPU_0"
+    },
+    {
+      "engine": "mjx_cpu",
+      "batch_size": 16,
+      "env_steps_per_s": 2960.4,
+      "compile_s": 8.321,
+      "devices": "TFRT_CPU_0"
+    },
+    {
+      "engine": "mjx_cpu",
+      "batch_size": 64,
+      "env_steps_per_s": 3328.3,
+      "compile_s": 8.521,
+      "devices": "TFRT_CPU_0"
+    },
+    {
+      "engine": "warp_cuda",
+      "batch_size": 1,
+      "env_steps_per_s": 2100.2,
+      "setup_compile_s": 1.398,
+      "cuda_graph": true,
+      "device_name": "NVIDIA GeForce RTX 4050 Laptop GPU"
+    },
+    {
+      "engine": "warp_cuda",
+      "batch_size": 64,
+      "env_steps_per_s": 105043.7,
+      "setup_compile_s": 0.348,
+      "cuda_graph": true,
+      "device_name": "NVIDIA GeForce RTX 4050 Laptop GPU"
+    },
+    {
+      "engine": "warp_cuda",
+      "batch_size": 256,
+      "env_steps_per_s": 331467.4,
+      "setup_compile_s": 0.448,
+      "cuda_graph": true,
+      "device_name": "NVIDIA GeForce RTX 4050 Laptop GPU"
+    },
+    {
+      "engine": "warp_cuda",
+      "batch_size": 1024,
+      "env_steps_per_s": 759447.1,
+      "setup_compile_s": 0.863,
+      "cuda_graph": true,
+      "device_name": "NVIDIA GeForce RTX 4050 Laptop GPU"
+    },
+    {
+      "engine": "warp_cuda",
+      "batch_size": 4096,
+      "env_steps_per_s": 999316.3,
+      "setup_compile_s": 2.668,
+      "cuda_graph": true,
+      "device_name": "NVIDIA GeForce RTX 4050 Laptop GPU"
+    }
+  ]
+}

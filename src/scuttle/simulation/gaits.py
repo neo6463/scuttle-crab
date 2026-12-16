@@ -39,34 +39,45 @@ GAIT_PRESETS: Dict[str, GaitPreset] = {
         duty_factor=0.52,
         phase_offsets={"LF": 0.0, "RM": 0.0, "LR": 0.0, "RF": 0.5, "LM": 0.5, "RR": 0.5},
     ),
-    # Tile: short-stride tripod to minimize lateral foot slip
+    # Tile / ice: short-yaw (9.8 deg), fast tripod for slippery floors
     "tripod_short": GaitPreset(
         name="tripod_short",
-        cycle_hz=1.15,
-        yaw_amp_deg=6.5,
-        lift_amp_deg=18.0,
-        stance_lift_deg=-2.0,
-        duty_factor=0.55,
+        # GPU sweep (MuJoCo Warp, cfg 358) + C MuJoCo re-validation, Dec 2026 [simulation only]:
+        # tile 20.9 -> 52.7 mm/s, ice 20.4 -> 46.2 mm/s; worst-servo mean <= 28.3 %, p95 <= 50.5 % stall;
+        # oracle course 113.5 -> 92.4 s. Yaw kept <= 10 deg on purpose: the faster 14.1 deg pick
+        # (cfg 94) yawed off multi_terrain_course at the sand -> tile boundary
+        # (experiments/results/gpu_gait_sweep/course_check_tripod_short.json).
+        # Previous: 1.15 Hz, yaw 6.5, lift 18.0, stance -2.0, duty 0.55.
+        cycle_hz=1.85,
+        yaw_amp_deg=9.8,
+        lift_amp_deg=19.6,
+        stance_lift_deg=-0.7,
+        duty_factor=0.54,
         phase_offsets={"LF": 0.0, "RM": 0.0, "LR": 0.0, "RF": 0.5, "LM": 0.5, "RR": 0.5},
     ),
     # Grass: high-swing tripod to clear turf blades
     "tripod_high": GaitPreset(
         name="tripod_high",
-        cycle_hz=1.00,
-        yaw_amp_deg=10.5,
-        lift_amp_deg=42.0,
-        stance_lift_deg=-3.0,
-        duty_factor=0.54,
+        # GPU sweep + C MuJoCo re-validation [simulation]: grass p95 torque 90.4 -> 59.7 % stall
+        # (back inside the MG90S < 70 % dynamic bound) at equal speed (22.1 -> 21.9 mm/s),
+        # stance slip 41.1 -> 31.5 mm/s. Previous: 1.00 Hz, yaw 10.5, lift 42.0, stance -3.0, duty 0.54.
+        cycle_hz=0.72,
+        yaw_amp_deg=14.9,
+        lift_amp_deg=31.9,
+        stance_lift_deg=-1.5,
+        duty_factor=0.57,
         phase_offsets={"LF": 0.0, "RM": 0.0, "LR": 0.0, "RF": 0.5, "LM": 0.5, "RR": 0.5},
     ),
     # Gravel: 4-down ripple/tetrapod gait for rolling-stone stability
     "ripple": GaitPreset(
         name="ripple",
-        cycle_hz=0.80,
-        yaw_amp_deg=9.5,
-        lift_amp_deg=36.0,
-        stance_lift_deg=-2.5,
-        duty_factor=0.67,
+        # GPU sweep + C MuJoCo re-validation [simulation]: gravel 15.1 -> 19.1 mm/s, p95 torque
+        # 73.3 -> 53.1 % stall. Previous: 0.80 Hz, yaw 9.5, lift 36.0, stance -2.5, duty 0.67.
+        cycle_hz=0.78,
+        yaw_amp_deg=13.1,
+        lift_amp_deg=19.4,
+        stance_lift_deg=-3.4,
+        duty_factor=0.68,
         phase_offsets={
             "LF": 0.00,
             "RR": 0.00,
@@ -107,6 +118,25 @@ GAIT_PRESETS: Dict[str, GaitPreset] = {
 }
 
 
+# Canonical phase-offset patterns (per leg) shared by CPU GaitGenerator, MJX and
+# MuJoCo Warp batched rollouts so every backend executes the identical control law.
+PHASE_PATTERNS: Dict[str, Dict[str, float]] = {
+    "tripod": dict(GAIT_PRESETS["tripod"].phase_offsets),
+    "ripple": dict(GAIT_PRESETS["ripple"].phase_offsets),
+    "wave": dict(GAIT_PRESETS["wave"].phase_offsets),
+}
+
+
+def phase_offsets_array(offsets: Dict[str, float]) -> Tuple[float, ...]:
+    """Return per-leg phase offsets ordered like `LEG_NAMES` (MJCF actuator order)."""
+    return tuple(float(offsets[leg]) for leg in LEG_NAMES)
+
+
+def yaw_sign_array() -> Tuple[float, ...]:
+    """Per-leg forward-stride yaw sign ordered like `LEG_NAMES` (+1 left, -1 right)."""
+    return tuple(_yaw_sign_for_forward(leg) for leg in LEG_NAMES)
+
+
 def _yaw_sign_for_forward(leg: str) -> float:
     """Return +1/-1 so positive stride sweep drives the robot in +X (forward).
 
@@ -130,11 +160,17 @@ def _yaw_sign_for_forward(leg: str) -> float:
 class GaitGenerator:
     """Phase-continuous joint-space trajectory generator with smooth preset transitions."""
 
-    def __init__(self, cfg: ScuttleConfig = SCUTTLE_CONFIG, initial_preset: str = "tripod") -> None:
+    def __init__(
+        self, cfg: ScuttleConfig = SCUTTLE_CONFIG, initial_preset: str | GaitPreset = "tripod"
+    ) -> None:
         self.cfg = cfg
-        if initial_preset not in GAIT_PRESETS:
+        if isinstance(initial_preset, GaitPreset):
+            # Custom (e.g. GPU-sweep candidate) preset evaluated without registering it
+            self.preset = initial_preset
+        elif initial_preset not in GAIT_PRESETS:
             raise KeyError(f"Unknown gait preset: {initial_preset}")
-        self.preset: GaitPreset = GAIT_PRESETS[initial_preset]
+        else:
+            self.preset = GAIT_PRESETS[initial_preset]
         self._phase: float = 0.0
         self._last_targets: Dict[str, Tuple[float, float]] = {leg: (0.0, 0.0) for leg in LEG_NAMES}
         self._blend_alpha: float = 1.0

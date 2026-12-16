@@ -30,10 +30,24 @@ mjx = [
   "mujoco-mjx>=3.1",
   "jax>=0.4.25",
 ]
+# GPU-parallel rollouts via MuJoCo Warp (NVIDIA CUDA; also works on native Windows,
+# where jaxlib has no CUDA build and MJX falls back to CPU)
+warp = [
+  "warp-lang>=1.11",
+  "mujoco-warp>=0.0.2",
+]
 ml = [
   "torch>=2.2",
   "torchvision>=0.17",
   "ultralytics>=8.3",
+]
+# ONNX / INT8 / NCNN export and benchmarking for experiments/riddle_yolo11n.py
+export = [
+  "onnx>=1.16",
+  "onnxruntime>=1.18",
+  "onnxslim>=0.1",
+  "ncnn>=1.0.20240410",
+  "pnnx==20260526",
 ]
 pi5 = [
   "smbus2>=0.4",
@@ -43,6 +57,9 @@ pi5 = [
 dev = [
   "pytest>=8.0",
   "nbformat>=5.10",
+  "nbclient>=0.10",
+  "ipykernel>=6.29",
+  "imageio-ffmpeg>=0.5",
 ]
 
 [tool.setuptools.packages.find]

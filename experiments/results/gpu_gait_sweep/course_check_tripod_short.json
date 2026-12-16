@@ -1,0 +1,313 @@
+{
+  "label": "MuJoCo simulation (C MuJoCo, full scenes); oracle controller on multi_terrain_course",
+  "rule": "the fastest candidate (worst of tile/ice speed) that reaches the goal with\nmax |yaw| <= 15 deg and max |y| <= 100 mm, drifts <= 15 deg in 30 s, and keeps p95 <= 65 %\nand worst-servo mean <= 36 % of MG90S stall on both terrains.",
+  "runs": [
+    {
+      "candidate": "previous preset",
+      "params": {
+        "cycle_hz": 1.15,
+        "yaw_amp_deg": 6.5,
+        "lift_amp_deg": 18.0,
+        "stance_lift_deg": -2.0,
+        "duty_factor": 0.55
+      },
+      "course_oracle": {
+        "reached_goal": true,
+        "fell": false,
+        "time_s": 113.45,
+        "max_abs_yaw_deg": 6.1,
+        "max_abs_y_mm": 42.7,
+        "final_x_m": 1.3
+      },
+      "single_terrain_cpu": {
+        "tile": {
+          "speed_mm_s": 20.91,
+          "min_torso_z_mm": 93.59,
+          "mean_stance_slip_mm_s": 11.97,
+          "max_servo_mean_torque_pct_stall": 23.8,
+          "p95_torque_pct_stall": 42.4,
+          "sim_instability_warnings": 0
+        },
+        "ice": {
+          "speed_mm_s": 20.41,
+          "min_torso_z_mm": 93.53,
+          "mean_stance_slip_mm_s": 13.25,
+          "max_servo_mean_torque_pct_stall": 20.5,
+          "p95_torque_pct_stall": 32.2,
+          "sim_instability_warnings": 0
+        }
+      },
+      "drift_30s": {
+        "tile": {
+          "seconds": 30.0,
+          "x_mm": 646.4,
+          "y_mm": 2.4,
+          "max_abs_yaw_deg": 0.8
+        },
+        "ice": {
+          "seconds": 30.0,
+          "x_mm": 642.8,
+          "y_mm": -9.3,
+          "max_abs_yaw_deg": 2.4
+        }
+      },
+      "passes": true
+    },
+    {
+      "candidate": "sweep cfg 94 (first GPU pick)",
+      "params": {
+        "cycle_hz": 1.91,
+        "yaw_amp_deg": 14.1,
+        "lift_amp_deg": 18.2,
+        "stance_lift_deg": -3.8,
+        "duty_factor": 0.5
+      },
+      "course_oracle": {
+        "reached_goal": false,
+        "fell": true,
+        "time_s": 97.16,
+        "max_abs_yaw_deg": 79.2,
+        "max_abs_y_mm": 835.8,
+        "final_x_m": 1.292
+      },
+      "single_terrain_cpu": {
+        "tile": {
+          "speed_mm_s": 76.43,
+          "min_torso_z_mm": 93.61,
+          "mean_stance_slip_mm_s": 41.65,
+          "max_servo_mean_torque_pct_stall": 25.8,
+          "p95_torque_pct_stall": 51.0,
+          "sim_instability_warnings": 0
+        },
+        "ice": {
+          "speed_mm_s": 65.03,
+          "min_torso_z_mm": 93.54,
+          "mean_stance_slip_mm_s": 48.76,
+          "max_servo_mean_torque_pct_stall": 20.9,
+          "p95_torque_pct_stall": 32.0,
+          "sim_instability_warnings": 0
+        }
+      },
+      "drift_30s": {
+        "tile": {
+          "seconds": 30.0,
+          "x_mm": 2365.8,
+          "y_mm": -48.4,
+          "max_abs_yaw_deg": 3.9
+        },
+        "ice": {
+          "seconds": 30.0,
+          "x_mm": 2035.9,
+          "y_mm": -287.4,
+          "max_abs_yaw_deg": 29.9
+        }
+      },
+      "passes": false
+    },
+    {
+      "candidate": "sweep cfg 358 (yaw <= 10 deg)",
+      "params": {
+        "cycle_hz": 1.85,
+        "yaw_amp_deg": 9.8,
+        "lift_amp_deg": 19.6,
+        "stance_lift_deg": -0.7,
+        "duty_factor": 0.54
+      },
+      "course_oracle": {
+        "reached_goal": true,
+        "fell": false,
+        "time_s": 92.36,
+        "max_abs_yaw_deg": 12.9,
+        "max_abs_y_mm": 74.3,
+        "final_x_m": 1.3
+      },
+      "single_terrain_cpu": {
+        "tile": {
+          "speed_mm_s": 52.7,
+          "min_torso_z_mm": 92.87,
+          "mean_stance_slip_mm_s": 29.29,
+          "max_servo_mean_torque_pct_stall": 28.3,
+          "p95_torque_pct_stall": 50.5,
+          "sim_instability_warnings": 0
+        },
+        "ice": {
+          "speed_mm_s": 46.2,
+          "min_torso_z_mm": 92.85,
+          "mean_stance_slip_mm_s": 34.4,
+          "max_servo_mean_torque_pct_stall": 24.8,
+          "p95_torque_pct_stall": 37.8,
+          "sim_instability_warnings": 0
+        }
+      },
+      "drift_30s": {
+        "tile": {
+          "seconds": 30.0,
+          "x_mm": 1623.8,
+          "y_mm": 11.4,
+          "max_abs_yaw_deg": 1.5
+        },
+        "ice": {
+          "seconds": 30.0,
+          "x_mm": 1479.2,
+          "y_mm": -45.8,
+          "max_abs_yaw_deg": 7.5
+        }
+      },
+      "passes": true
+    },
+    {
+      "candidate": "sweep cfg 446 (yaw <= 10 deg)",
+      "params": {
+        "cycle_hz": 1.99,
+        "yaw_amp_deg": 9.0,
+        "lift_amp_deg": 12.8,
+        "stance_lift_deg": -2.2,
+        "duty_factor": 0.59
+      },
+      "course_oracle": {
+        "reached_goal": true,
+        "fell": false,
+        "time_s": 100.59,
+        "max_abs_yaw_deg": 38.0,
+        "max_abs_y_mm": 274.3,
+        "final_x_m": 1.3
+      },
+      "single_terrain_cpu": {
+        "tile": {
+          "speed_mm_s": 45.14,
+          "min_torso_z_mm": 93.6,
+          "mean_stance_slip_mm_s": 24.29,
+          "max_servo_mean_torque_pct_stall": 25.4,
+          "p95_torque_pct_stall": 45.9,
+          "sim_instability_warnings": 0
+        },
+        "ice": {
+          "speed_mm_s": 39.98,
+          "min_torso_z_mm": 93.54,
+          "mean_stance_slip_mm_s": 26.96,
+          "max_servo_mean_torque_pct_stall": 21.8,
+          "p95_torque_pct_stall": 33.2,
+          "sim_instability_warnings": 0
+        }
+      },
+      "drift_30s": {
+        "tile": {
+          "seconds": 30.0,
+          "x_mm": 1386.0,
+          "y_mm": 0.1,
+          "max_abs_yaw_deg": 1.3
+        },
+        "ice": {
+          "seconds": 30.0,
+          "x_mm": 1268.4,
+          "y_mm": -42.8,
+          "max_abs_yaw_deg": 5.9
+        }
+      },
+      "passes": false
+    },
+    {
+      "candidate": "sweep cfg 330 (yaw <= 10 deg)",
+      "params": {
+        "cycle_hz": 1.79,
+        "yaw_amp_deg": 9.1,
+        "lift_amp_deg": 28.9,
+        "stance_lift_deg": -5.5,
+        "duty_factor": 0.56
+      },
+      "course_oracle": {
+        "reached_goal": true,
+        "fell": false,
+        "time_s": 95.0,
+        "max_abs_yaw_deg": 6.4,
+        "max_abs_y_mm": 38.4,
+        "final_x_m": 1.3
+      },
+      "single_terrain_cpu": {
+        "tile": {
+          "speed_mm_s": 42.04,
+          "min_torso_z_mm": 93.61,
+          "mean_stance_slip_mm_s": 25.72,
+          "max_servo_mean_torque_pct_stall": 31.6,
+          "p95_torque_pct_stall": 68.8,
+          "sim_instability_warnings": 0
+        },
+        "ice": {
+          "speed_mm_s": 36.2,
+          "min_torso_z_mm": 93.54,
+          "mean_stance_slip_mm_s": 31.78,
+          "max_servo_mean_torque_pct_stall": 27.1,
+          "p95_torque_pct_stall": 54.9,
+          "sim_instability_warnings": 0
+        }
+      },
+      "drift_30s": {
+        "tile": {
+          "seconds": 30.0,
+          "x_mm": 1296.3,
+          "y_mm": -3.0,
+          "max_abs_yaw_deg": 1.4
+        },
+        "ice": {
+          "seconds": 30.0,
+          "x_mm": 1148.1,
+          "y_mm": -39.3,
+          "max_abs_yaw_deg": 9.7
+        }
+      },
+      "passes": false
+    },
+    {
+      "candidate": "sweep cfg 590 (yaw <= 10 deg)",
+      "params": {
+        "cycle_hz": 1.73,
+        "yaw_amp_deg": 8.6,
+        "lift_amp_deg": 22.9,
+        "stance_lift_deg": -1.8,
+        "duty_factor": 0.54
+      },
+      "course_oracle": {
+        "reached_goal": true,
+        "fell": false,
+        "time_s": 94.98,
+        "max_abs_yaw_deg": 10.6,
+        "max_abs_y_mm": 65.8,
+        "final_x_m": 1.3
+      },
+      "single_terrain_cpu": {
+        "tile": {
+          "speed_mm_s": 42.74,
+          "min_torso_z_mm": 93.27,
+          "mean_stance_slip_mm_s": 25.11,
+          "max_servo_mean_torque_pct_stall": 29.0,
+          "p95_torque_pct_stall": 53.1,
+          "sim_instability_warnings": 0
+        },
+        "ice": {
+          "speed_mm_s": 37.64,
+          "min_torso_z_mm": 93.24,
+          "mean_stance_slip_mm_s": 29.74,
+          "max_servo_mean_torque_pct_stall": 25.4,
+          "p95_torque_pct_stall": 38.0,
+          "sim_instability_warnings": 0
+        }
+      },
+      "drift_30s": {
+        "tile": {
+          "seconds": 30.0,
+          "x_mm": 1320.6,
+          "y_mm": 6.8,
+          "max_abs_yaw_deg": 1.2
+        },
+        "ice": {
+          "seconds": 30.0,
+          "x_mm": 1197.7,
+          "y_mm": -55.9,
+          "max_abs_yaw_deg": 8.7
+        }
+      },
+      "passes": true
+    }
+  ],
+  "chosen": "sweep cfg 358 (yaw <= 10 deg)"
+}

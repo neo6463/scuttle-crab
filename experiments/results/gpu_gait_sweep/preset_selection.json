@@ -1,0 +1,558 @@
+{
+  "criteria": {
+    "gpu_and_cpu_margin": "p95 <= 65.0 %, worst-servo mean <= 36.0 %, min z >= 70 mm, |roll|,|pitch| <= 5 deg",
+    "replace_if": "current preset violates MG90S budget (worst-servo > 40 % or p95 >= 70 %) on a mapped terrain, or candidate >= 10 % faster on all"
+  },
+  "presets": {
+    "tripod": {
+      "pattern": "tripod",
+      "terrains": [
+        "paving"
+      ],
+      "n_gpu_margin_candidates": 20,
+      "current": {
+        "cycle_hz": 1.4,
+        "yaw_amp_deg": 11.0,
+        "lift_amp_deg": 24.0,
+        "stance_lift_deg": -2.0,
+        "duty_factor": 0.52
+      },
+      "current_cpu_full_scene": {
+        "paving": {
+          "terrain": "paving",
+          "gait": "tripod",
+          "duration_s": 4.0,
+          "forward_disp_mm": 174.37,
+          "speed_mm_s": 43.59,
+          "mean_torso_z_mm": 93.92,
+          "min_torso_z_mm": 93.45,
+          "mean_abs_roll_deg": 0.08,
+          "mean_abs_pitch_deg": 0.29,
+          "mean_stance_slip_mm_s": 23.1,
+          "mean_sinkage_mm": 0.084,
+          "mean_torque_pct_stall": 82.5,
+          "p95_torque_pct_stall": 100.0,
+          "peak_torque_pct_stall": 100.0,
+          "max_servo_mean_torque_pct_stall": 47.6,
+          "sim_instability_warnings": 0
+        }
+      },
+      "current_violates_budget": true,
+      "tried": [
+        {
+          "config_id": 911,
+          "params": {
+            "cycle_hz": 0.52,
+            "yaw_amp_deg": 11.6,
+            "lift_amp_deg": 14.8,
+            "stance_lift_deg": -7.6,
+            "duty_factor": 0.66
+          },
+          "cpu_full_scene": {
+            "paving": {
+              "terrain": "paving",
+              "gait": "tripod",
+              "duration_s": 4.0,
+              "forward_disp_mm": 42.43,
+              "speed_mm_s": 10.61,
+              "mean_torso_z_mm": 95.8,
+              "min_torso_z_mm": 93.56,
+              "mean_abs_roll_deg": 0.02,
+              "mean_abs_pitch_deg": 0.15,
+              "mean_stance_slip_mm_s": 6.3,
+              "mean_sinkage_mm": 0.076,
+              "mean_torque_pct_stall": 49.6,
+              "p95_torque_pct_stall": 64.6,
+              "peak_torque_pct_stall": 94.7,
+              "max_servo_mean_torque_pct_stall": 31.2,
+              "sim_instability_warnings": 0
+            }
+          },
+          "accepted": true
+        }
+      ],
+      "chosen": {
+        "config_id": 911,
+        "params": {
+          "cycle_hz": 0.52,
+          "yaw_amp_deg": 11.6,
+          "lift_amp_deg": 14.8,
+          "stance_lift_deg": -7.6,
+          "duty_factor": 0.66
+        },
+        "cpu_full_scene": {
+          "paving": {
+            "terrain": "paving",
+            "gait": "tripod",
+            "duration_s": 4.0,
+            "forward_disp_mm": 42.43,
+            "speed_mm_s": 10.61,
+            "mean_torso_z_mm": 95.8,
+            "min_torso_z_mm": 93.56,
+            "mean_abs_roll_deg": 0.02,
+            "mean_abs_pitch_deg": 0.15,
+            "mean_stance_slip_mm_s": 6.3,
+            "mean_sinkage_mm": 0.076,
+            "mean_torque_pct_stall": 49.6,
+            "p95_torque_pct_stall": 64.6,
+            "peak_torque_pct_stall": 94.7,
+            "max_servo_mean_torque_pct_stall": 31.2,
+            "sim_instability_warnings": 0
+          }
+        },
+        "accepted": true
+      }
+    },
+    "tripod_short": {
+      "pattern": "tripod",
+      "terrains": [
+        "tile",
+        "ice"
+      ],
+      "n_gpu_margin_candidates": 264,
+      "current": {
+        "cycle_hz": 1.15,
+        "yaw_amp_deg": 6.5,
+        "lift_amp_deg": 18.0,
+        "stance_lift_deg": -2.0,
+        "duty_factor": 0.55
+      },
+      "current_cpu_full_scene": {
+        "tile": {
+          "terrain": "tile",
+          "gait": "tripod_short",
+          "duration_s": 4.0,
+          "forward_disp_mm": 83.62,
+          "speed_mm_s": 20.91,
+          "mean_torso_z_mm": 94.09,
+          "min_torso_z_mm": 93.59,
+          "mean_abs_roll_deg": 0.03,
+          "mean_abs_pitch_deg": 0.09,
+          "mean_stance_slip_mm_s": 11.97,
+          "mean_sinkage_mm": 0.026,
+          "mean_torque_pct_stall": 35.1,
+          "p95_torque_pct_stall": 42.4,
+          "peak_torque_pct_stall": 44.3,
+          "max_servo_mean_torque_pct_stall": 23.8,
+          "sim_instability_warnings": 0
+        },
+        "ice": {
+          "terrain": "ice",
+          "gait": "tripod_short",
+          "duration_s": 4.0,
+          "forward_disp_mm": 81.64,
+          "speed_mm_s": 20.41,
+          "mean_torso_z_mm": 94.08,
+          "min_torso_z_mm": 93.53,
+          "mean_abs_roll_deg": 0.03,
+          "mean_abs_pitch_deg": 0.01,
+          "mean_stance_slip_mm_s": 13.25,
+          "mean_sinkage_mm": 0.029,
+          "mean_torque_pct_stall": 29.0,
+          "p95_torque_pct_stall": 32.2,
+          "peak_torque_pct_stall": 33.7,
+          "max_servo_mean_torque_pct_stall": 20.5,
+          "sim_instability_warnings": 0
+        }
+      },
+      "current_violates_budget": false,
+      "tried": [
+        {
+          "config_id": 94,
+          "params": {
+            "cycle_hz": 1.91,
+            "yaw_amp_deg": 14.1,
+            "lift_amp_deg": 18.2,
+            "stance_lift_deg": -3.8,
+            "duty_factor": 0.5
+          },
+          "cpu_full_scene": {
+            "tile": {
+              "terrain": "tile",
+              "gait": "tripod_short",
+              "duration_s": 4.0,
+              "forward_disp_mm": 305.72,
+              "speed_mm_s": 76.43,
+              "mean_torso_z_mm": 94.55,
+              "min_torso_z_mm": 93.61,
+              "mean_abs_roll_deg": 0.04,
+              "mean_abs_pitch_deg": 0.08,
+              "mean_stance_slip_mm_s": 41.65,
+              "mean_sinkage_mm": 0.04,
+              "mean_torque_pct_stall": 38.3,
+              "p95_torque_pct_stall": 51.0,
+              "peak_torque_pct_stall": 62.8,
+              "max_servo_mean_torque_pct_stall": 25.8,
+              "sim_instability_warnings": 0
+            },
+            "ice": {
+              "terrain": "ice",
+              "gait": "tripod_short",
+              "duration_s": 4.0,
+              "forward_disp_mm": 260.12,
+              "speed_mm_s": 65.03,
+              "mean_torso_z_mm": 94.55,
+              "min_torso_z_mm": 93.54,
+              "mean_abs_roll_deg": 0.03,
+              "mean_abs_pitch_deg": 0.01,
+              "mean_stance_slip_mm_s": 48.76,
+              "mean_sinkage_mm": 0.043,
+              "mean_torque_pct_stall": 27.1,
+              "p95_torque_pct_stall": 32.0,
+              "peak_torque_pct_stall": 43.2,
+              "max_servo_mean_torque_pct_stall": 20.9,
+              "sim_instability_warnings": 0
+            }
+          },
+          "accepted": true
+        }
+      ],
+      "chosen": {
+        "config_id": 94,
+        "params": {
+          "cycle_hz": 1.91,
+          "yaw_amp_deg": 14.1,
+          "lift_amp_deg": 18.2,
+          "stance_lift_deg": -3.8,
+          "duty_factor": 0.5
+        },
+        "cpu_full_scene": {
+          "tile": {
+            "terrain": "tile",
+            "gait": "tripod_short",
+            "duration_s": 4.0,
+            "forward_disp_mm": 305.72,
+            "speed_mm_s": 76.43,
+            "mean_torso_z_mm": 94.55,
+            "min_torso_z_mm": 93.61,
+            "mean_abs_roll_deg": 0.04,
+            "mean_abs_pitch_deg": 0.08,
+            "mean_stance_slip_mm_s": 41.65,
+            "mean_sinkage_mm": 0.04,
+            "mean_torque_pct_stall": 38.3,
+            "p95_torque_pct_stall": 51.0,
+            "peak_torque_pct_stall": 62.8,
+            "max_servo_mean_torque_pct_stall": 25.8,
+            "sim_instability_warnings": 0
+          },
+          "ice": {
+            "terrain": "ice",
+            "gait": "tripod_short",
+            "duration_s": 4.0,
+            "forward_disp_mm": 260.12,
+            "speed_mm_s": 65.03,
+            "mean_torso_z_mm": 94.55,
+            "min_torso_z_mm": 93.54,
+            "mean_abs_roll_deg": 0.03,
+            "mean_abs_pitch_deg": 0.01,
+            "mean_stance_slip_mm_s": 48.76,
+            "mean_sinkage_mm": 0.043,
+            "mean_torque_pct_stall": 27.1,
+            "p95_torque_pct_stall": 32.0,
+            "peak_torque_pct_stall": 43.2,
+            "max_servo_mean_torque_pct_stall": 20.9,
+            "sim_instability_warnings": 0
+          }
+        },
+        "accepted": true
+      }
+    },
+    "tripod_high": {
+      "pattern": "tripod",
+      "terrains": [
+        "grass"
+      ],
+      "n_gpu_margin_candidates": 37,
+      "current": {
+        "cycle_hz": 1.0,
+        "yaw_amp_deg": 10.5,
+        "lift_amp_deg": 42.0,
+        "stance_lift_deg": -3.0,
+        "duty_factor": 0.54
+      },
+      "current_cpu_full_scene": {
+        "grass": {
+          "terrain": "grass",
+          "gait": "tripod_high",
+          "duration_s": 4.0,
+          "forward_disp_mm": 88.44,
+          "speed_mm_s": 22.11,
+          "mean_torso_z_mm": 90.57,
+          "min_torso_z_mm": 89.99,
+          "mean_abs_roll_deg": 0.29,
+          "mean_abs_pitch_deg": 0.17,
+          "mean_stance_slip_mm_s": 41.15,
+          "mean_sinkage_mm": 3.566,
+          "mean_torque_pct_stall": 36.9,
+          "p95_torque_pct_stall": 90.4,
+          "peak_torque_pct_stall": 97.8,
+          "max_servo_mean_torque_pct_stall": 28.1,
+          "sim_instability_warnings": 0
+        }
+      },
+      "current_violates_budget": true,
+      "tried": [
+        {
+          "config_id": 143,
+          "params": {
+            "cycle_hz": 0.72,
+            "yaw_amp_deg": 14.9,
+            "lift_amp_deg": 31.9,
+            "stance_lift_deg": -1.5,
+            "duty_factor": 0.57
+          },
+          "cpu_full_scene": {
+            "grass": {
+              "terrain": "grass",
+              "gait": "tripod_high",
+              "duration_s": 4.0,
+              "forward_disp_mm": 87.59,
+              "speed_mm_s": 21.9,
+              "mean_torso_z_mm": 90.21,
+              "min_torso_z_mm": 89.45,
+              "mean_abs_roll_deg": 0.26,
+              "mean_abs_pitch_deg": 0.2,
+              "mean_stance_slip_mm_s": 31.46,
+              "mean_sinkage_mm": 3.355,
+              "mean_torque_pct_stall": 35.4,
+              "p95_torque_pct_stall": 59.7,
+              "peak_torque_pct_stall": 100.0,
+              "max_servo_mean_torque_pct_stall": 24.5,
+              "sim_instability_warnings": 0
+            }
+          },
+          "accepted": true
+        }
+      ],
+      "chosen": {
+        "config_id": 143,
+        "params": {
+          "cycle_hz": 0.72,
+          "yaw_amp_deg": 14.9,
+          "lift_amp_deg": 31.9,
+          "stance_lift_deg": -1.5,
+          "duty_factor": 0.57
+        },
+        "cpu_full_scene": {
+          "grass": {
+            "terrain": "grass",
+            "gait": "tripod_high",
+            "duration_s": 4.0,
+            "forward_disp_mm": 87.59,
+            "speed_mm_s": 21.9,
+            "mean_torso_z_mm": 90.21,
+            "min_torso_z_mm": 89.45,
+            "mean_abs_roll_deg": 0.26,
+            "mean_abs_pitch_deg": 0.2,
+            "mean_stance_slip_mm_s": 31.46,
+            "mean_sinkage_mm": 3.355,
+            "mean_torque_pct_stall": 35.4,
+            "p95_torque_pct_stall": 59.7,
+            "peak_torque_pct_stall": 100.0,
+            "max_servo_mean_torque_pct_stall": 24.5,
+            "sim_instability_warnings": 0
+          }
+        },
+        "accepted": true
+      }
+    },
+    "ripple": {
+      "pattern": "ripple",
+      "terrains": [
+        "gravel"
+      ],
+      "n_gpu_margin_candidates": 79,
+      "current": {
+        "cycle_hz": 0.8,
+        "yaw_amp_deg": 9.5,
+        "lift_amp_deg": 36.0,
+        "stance_lift_deg": -2.5,
+        "duty_factor": 0.67
+      },
+      "current_cpu_full_scene": {
+        "gravel": {
+          "terrain": "gravel",
+          "gait": "ripple",
+          "duration_s": 4.0,
+          "forward_disp_mm": 60.29,
+          "speed_mm_s": 15.07,
+          "mean_torso_z_mm": 93.89,
+          "min_torso_z_mm": 93.33,
+          "mean_abs_roll_deg": 0.09,
+          "mean_abs_pitch_deg": 0.22,
+          "mean_stance_slip_mm_s": 10.41,
+          "mean_sinkage_mm": 0.385,
+          "mean_torque_pct_stall": 41.2,
+          "p95_torque_pct_stall": 73.3,
+          "peak_torque_pct_stall": 100.0,
+          "max_servo_mean_torque_pct_stall": 30.3,
+          "sim_instability_warnings": 0
+        }
+      },
+      "current_violates_budget": true,
+      "tried": [
+        {
+          "config_id": 407,
+          "params": {
+            "cycle_hz": 0.9,
+            "yaw_amp_deg": 13.8,
+            "lift_amp_deg": 19.9,
+            "stance_lift_deg": -6.7,
+            "duty_factor": 0.69
+          },
+          "cpu_full_scene": {
+            "gravel": {
+              "terrain": "gravel",
+              "gait": "ripple",
+              "duration_s": 4.0,
+              "forward_disp_mm": 83.64,
+              "speed_mm_s": 20.91,
+              "mean_torso_z_mm": 95.4,
+              "min_torso_z_mm": 93.34,
+              "mean_abs_roll_deg": 0.13,
+              "mean_abs_pitch_deg": 0.27,
+              "mean_stance_slip_mm_s": 14.08,
+              "mean_sinkage_mm": 0.302,
+              "mean_torque_pct_stall": 40.3,
+              "p95_torque_pct_stall": 82.7,
+              "peak_torque_pct_stall": 100.0,
+              "max_servo_mean_torque_pct_stall": 26.8,
+              "sim_instability_warnings": 0
+            }
+          },
+          "accepted": false
+        },
+        {
+          "config_id": 13,
+          "params": {
+            "cycle_hz": 0.69,
+            "yaw_amp_deg": 14.8,
+            "lift_amp_deg": 38.2,
+            "stance_lift_deg": -3.7,
+            "duty_factor": 0.65
+          },
+          "cpu_full_scene": {
+            "gravel": {
+              "terrain": "gravel",
+              "gait": "ripple",
+              "duration_s": 4.0,
+              "forward_disp_mm": 77.49,
+              "speed_mm_s": 19.37,
+              "mean_torso_z_mm": 94.31,
+              "min_torso_z_mm": 93.33,
+              "mean_abs_roll_deg": 0.12,
+              "mean_abs_pitch_deg": 0.27,
+              "mean_stance_slip_mm_s": 13.9,
+              "mean_sinkage_mm": 0.36,
+              "mean_torque_pct_stall": 43.2,
+              "p95_torque_pct_stall": 65.6,
+              "peak_torque_pct_stall": 96.3,
+              "max_servo_mean_torque_pct_stall": 29.3,
+              "sim_instability_warnings": 0
+            }
+          },
+          "accepted": false
+        },
+        {
+          "config_id": 877,
+          "params": {
+            "cycle_hz": 0.78,
+            "yaw_amp_deg": 13.1,
+            "lift_amp_deg": 19.4,
+            "stance_lift_deg": -3.4,
+            "duty_factor": 0.68
+          },
+          "cpu_full_scene": {
+            "gravel": {
+              "terrain": "gravel",
+              "gait": "ripple",
+              "duration_s": 4.0,
+              "forward_disp_mm": 76.53,
+              "speed_mm_s": 19.13,
+              "mean_torso_z_mm": 94.29,
+              "min_torso_z_mm": 93.33,
+              "mean_abs_roll_deg": 0.07,
+              "mean_abs_pitch_deg": 0.18,
+              "mean_stance_slip_mm_s": 12.11,
+              "mean_sinkage_mm": 0.316,
+              "mean_torque_pct_stall": 38.5,
+              "p95_torque_pct_stall": 53.1,
+              "peak_torque_pct_stall": 70.6,
+              "max_servo_mean_torque_pct_stall": 25.7,
+              "sim_instability_warnings": 0
+            }
+          },
+          "accepted": true
+        }
+      ],
+      "chosen": {
+        "config_id": 877,
+        "params": {
+          "cycle_hz": 0.78,
+          "yaw_amp_deg": 13.1,
+          "lift_amp_deg": 19.4,
+          "stance_lift_deg": -3.4,
+          "duty_factor": 0.68
+        },
+        "cpu_full_scene": {
+          "gravel": {
+            "terrain": "gravel",
+            "gait": "ripple",
+            "duration_s": 4.0,
+            "forward_disp_mm": 76.53,
+            "speed_mm_s": 19.13,
+            "mean_torso_z_mm": 94.29,
+            "min_torso_z_mm": 93.33,
+            "mean_abs_roll_deg": 0.07,
+            "mean_abs_pitch_deg": 0.18,
+            "mean_stance_slip_mm_s": 12.11,
+            "mean_sinkage_mm": 0.316,
+            "mean_torque_pct_stall": 38.5,
+            "p95_torque_pct_stall": 53.1,
+            "peak_torque_pct_stall": 70.6,
+            "max_servo_mean_torque_pct_stall": 25.7,
+            "sim_instability_warnings": 0
+          }
+        },
+        "accepted": true
+      }
+    },
+    "wave": {
+      "pattern": "wave",
+      "terrains": [
+        "sand"
+      ],
+      "n_gpu_margin_candidates": 0,
+      "current": {
+        "cycle_hz": 0.65,
+        "yaw_amp_deg": 9.0,
+        "lift_amp_deg": 38.0,
+        "stance_lift_deg": -3.0,
+        "duty_factor": 0.83
+      },
+      "current_cpu_full_scene": {
+        "sand": {
+          "terrain": "sand",
+          "gait": "wave",
+          "duration_s": 4.0,
+          "forward_disp_mm": 17.55,
+          "speed_mm_s": 4.39,
+          "mean_torso_z_mm": 89.29,
+          "min_torso_z_mm": 88.9,
+          "mean_abs_roll_deg": 0.49,
+          "mean_abs_pitch_deg": 0.5,
+          "mean_stance_slip_mm_s": 30.85,
+          "mean_sinkage_mm": 4.98,
+          "mean_torque_pct_stall": 47.1,
+          "p95_torque_pct_stall": 97.6,
+          "peak_torque_pct_stall": 100.0,
+          "max_servo_mean_torque_pct_stall": 18.5,
+          "sim_instability_warnings": 0
+        }
+      },
+      "current_violates_budget": true,
+      "tried": [],
+      "chosen": null
+    }
+  }
+}

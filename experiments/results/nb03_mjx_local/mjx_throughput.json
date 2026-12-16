@@ -1,0 +1,29 @@
+[
+  {
+    "batch": 1,
+    "n_steps": 200,
+    "compile_s": 10.687,
+    "run_s": 0.139,
+    "env_steps_per_s": 1439.1,
+    "backend": "cpu",
+    "devices": "TFRT_CPU_0"
+  },
+  {
+    "batch": 8,
+    "n_steps": 200,
+    "compile_s": 11.044,
+    "run_s": 0.5334,
+    "env_steps_per_s": 2999.4,
+    "backend": "cpu",
+    "devices": "TFRT_CPU_0"
+  },
+  {
+    "batch": 32,
+    "n_steps": 200,
+    "compile_s": 10.912,
+    "run_s": 2.2394,
+    "env_steps_per_s": 2857.9,
+    "backend": "cpu",
+    "devices": "TFRT_CPU_0"
+  }
+]
