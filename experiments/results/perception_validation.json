@@ -1,0 +1,50 @@
+{
+  "ground_sense_eval": {
+    "n_train_patches": 50,
+    "n_test_patches": 30,
+    "held_out_accuracy": 1.0,
+    "per_class_accuracy": {
+      "paving": 1.0,
+      "tile": 1.0,
+      "grass": 1.0,
+      "gravel": 1.0,
+      "sand": 1.0
+    },
+    "unseen_rubber_probe": {
+      "raw_label": "grass",
+      "entropy": 0.0,
+      "uncertain_fallback": false
+    }
+  },
+  "riddle_12class_leakage_count": 0,
+  "stereo_objects_pipeline_riddles": [
+    {
+      "class": "chair",
+      "color": "red",
+      "bearing": "left",
+      "distance_m": 0.339,
+      "clue1": "On my left, less than half a metre away: a red piece of furniture with four legs and a backrest that stays still in a room so tired people can rest upon it.",
+      "clue2": "Second clue: it usually tucks neatly underneath a table or desk.",
+      "leaked": false
+    },
+    {
+      "class": "bottle",
+      "color": "green",
+      "bearing": "right",
+      "distance_m": 0.604,
+      "clue1": "On my right, about half a metre away: a green tall narrow container with a small cap that holds water or juice inside and stands upright on flat surfaces.",
+      "clue2": "Second clue: it has a twist-off top that you unscrew before taking a sip.",
+      "leaked": false
+    },
+    {
+      "class": "backpack",
+      "color": "blue",
+      "bearing": "center",
+      "distance_m": 0.843,
+      "clue1": "Right ahead of me, about a metre away: a blue soft zippered carrier with two straps that rests on the ground with pockets full of notebooks or gear.",
+      "clue2": "Second clue: it hangs over both shoulders when students carry it to class.",
+      "leaked": false
+    }
+  ],
+  "oled_expression": "happy"
+}

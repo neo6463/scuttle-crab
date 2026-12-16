@@ -1,0 +1,46 @@
+{
+  "stereo_sgbm_vs_mujoco_gt": {
+    "mae_m": 0.0445,
+    "rmse_m": 0.1271,
+    "abs_rel": 0.0642,
+    "delta_1_25": 0.9229,
+    "valid_coverage": 0.6675,
+    "n_valid_pixels": 137397
+  },
+  "clearances_m": {
+    "left": 0.339,
+    "center": 0.339,
+    "right": 0.603
+  },
+  "tof_readings_m": {
+    "tof_left": 0.386,
+    "tof_right": 0.537,
+    "tof_rear": 0.447
+  },
+  "target_localization": [
+    {
+      "geom": "target_red_box",
+      "class": "chair",
+      "gt_cam_dist_m": 0.413,
+      "stereo_median_dist_m": 0.339,
+      "homography_dist_m": 0.417,
+      "bearing": "left"
+    },
+    {
+      "geom": "target_green_cyl",
+      "class": "bottle",
+      "gt_cam_dist_m": 0.681,
+      "stereo_median_dist_m": 0.604,
+      "homography_dist_m": 0.676,
+      "bearing": "right"
+    },
+    {
+      "geom": "target_blue_box",
+      "class": "backpack",
+      "gt_cam_dist_m": 0.92,
+      "stereo_median_dist_m": 0.843,
+      "homography_dist_m": 0.873,
+      "bearing": "center"
+    }
+  ]
+}
