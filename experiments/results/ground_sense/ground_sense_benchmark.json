@@ -1,0 +1,563 @@
+{
+  "benchmark": "RQc Ground Sense - MuJoCo domain-randomized SIMULATION benchmark (not real-world)",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "cpu": "AMD64 Family 25 Model 124 Stepping 0, AuthenticAMD",
+    "torch": "2.13.0+cu126"
+  },
+  "dataset": {
+    "seen_terrains": [
+      "paving",
+      "tile",
+      "grass",
+      "gravel",
+      "sand"
+    ],
+    "unseen_terrains": [
+      "rubber",
+      "carpet"
+    ],
+    "episodes_per_terrain": 40,
+    "unseen_episodes_per_terrain": 10,
+    "frames_per_episode": 20,
+    "render_width": 320,
+    "render_height": 240,
+    "patch_width": 224,
+    "patch_height": 112,
+    "split_fractions": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "seed": 2026,
+    "n_frames": 4400,
+    "split_counts": {
+      "train": 2400,
+      "val": 800,
+      "test": 800,
+      "unseen": 400
+    },
+    "render_or_load_s": 19.8,
+    "path_not_committed": "data\\ground_sense_v1.npz"
+  },
+  "mobilenetv3_training": {
+    "epochs": 12,
+    "batch": 64,
+    "lr": 0.0015,
+    "init": "ImageNet-1K (torchvision IMAGENET1K_V1)",
+    "best_epoch": 5,
+    "best_val_macro_f1": 0.9813,
+    "train_s": 46.4,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.9889868402481079,
+        "val_macro_f1": 0.44143973325761926,
+        "epoch_s": 17.477533699999185
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.44861545046170553,
+        "val_macro_f1": 0.6969514244613335,
+        "epoch_s": 2.243115499999476
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.43270718256632484,
+        "val_macro_f1": 0.7624084305991441,
+        "epoch_s": 2.368993000000046
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.3489910411834717,
+        "val_macro_f1": 0.9534355511844528,
+        "epoch_s": 2.374454800001331
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.33937485615412394,
+        "val_macro_f1": 0.9813013027362008,
+        "epoch_s": 2.5832018999990396
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.3266291586558024,
+        "val_macro_f1": 0.8910544717289971,
+        "epoch_s": 2.655041699999856
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.32126850883165997,
+        "val_macro_f1": 0.9626849689177479,
+        "epoch_s": 2.553710799998953
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.30103209098180134,
+        "val_macro_f1": 0.9194282765642525,
+        "epoch_s": 2.3798495000010007
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.2992691767215729,
+        "val_macro_f1": 0.8912503574193302,
+        "epoch_s": 2.3782112000008055
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.30740640123685203,
+        "val_macro_f1": 0.8839841415205223,
+        "epoch_s": 2.3771121999998286
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.2897167706489563,
+        "val_macro_f1": 0.9007496076690197,
+        "epoch_s": 2.434784999999465
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.28854771733283996,
+        "val_macro_f1": 0.8939366453053603,
+        "epoch_s": 2.4842484000000695
+      }
+    ]
+  },
+  "hsv_lbp_fit_s": 1.45,
+  "results": {
+    "hsv_lbp": {
+      "model": "HSV+LBP ridge",
+      "closed_set_test": {
+        "accuracy": 0.895,
+        "macro_f1": 0.8934774109135688,
+        "per_class": {
+          "paving": {
+            "precision": 0.7897,
+            "recall": 0.9625,
+            "f1": 0.8676,
+            "support": 160
+          },
+          "tile": {
+            "precision": 0.8429,
+            "recall": 0.7375,
+            "f1": 0.7867,
+            "support": 160
+          },
+          "grass": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 160
+          },
+          "gravel": {
+            "precision": 0.8552,
+            "recall": 0.775,
+            "f1": 0.8131,
+            "support": 160
+          },
+          "sand": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 160
+          }
+        },
+        "confusion_matrix": [
+          [
+            154,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            21,
+            118,
+            0,
+            21,
+            0
+          ],
+          [
+            0,
+            0,
+            160,
+            0,
+            0
+          ],
+          [
+            20,
+            16,
+            0,
+            124,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            160
+          ]
+        ],
+        "classes": [
+          "paving",
+          "tile",
+          "grass",
+          "gravel",
+          "sand"
+        ]
+      },
+      "open_set": {
+        "entropy_threshold_val95": 0.967,
+        "auroc_entropy_seen_test_vs_unseen": 0.3165,
+        "seen_test_rejected_frac": 0.0638,
+        "unseen_rejected_frac": 0.0025,
+        "unseen_rejected_frac_at_monitor_0.85": 0.315,
+        "mean_norm_entropy_seen_test": 0.8686,
+        "mean_norm_entropy_unseen": 0.8112,
+        "mean_max_prob_seen_test": 0.4711,
+        "mean_max_prob_unseen": 0.5212,
+        "unseen_forced_label_histogram": {
+          "paving": 199,
+          "tile": 1,
+          "grass": 77,
+          "gravel": 0,
+          "sand": 123
+        },
+        "open_set_macro_f1": 0.6149,
+        "open_set_report": {
+          "accuracy": 0.5833333333333334,
+          "macro_f1": 0.614894067412321,
+          "per_class": {
+            "paving": {
+              "precision": 0.4016,
+              "recall": 0.9437,
+              "f1": 0.5634,
+              "support": 160
+            },
+            "tile": {
+              "precision": 0.8455,
+              "recall": 0.65,
+              "f1": 0.735,
+              "support": 160
+            },
+            "grass": {
+              "precision": 0.6751,
+              "recall": 1.0,
+              "f1": 0.806,
+              "support": 160
+            },
+            "gravel": {
+              "precision": 0.9612,
+              "recall": 0.775,
+              "f1": 0.8581,
+              "support": 160
+            },
+            "sand": {
+              "precision": 0.5654,
+              "recall": 1.0,
+              "f1": 0.7223,
+              "support": 160
+            },
+            "unknown": {
+              "precision": 0.0192,
+              "recall": 0.0025,
+              "f1": 0.0044,
+              "support": 400
+            }
+          },
+          "confusion_matrix": [
+            [
+              151,
+              2,
+              0,
+              0,
+              0,
+              7
+            ],
+            [
+              12,
+              104,
+              0,
+              5,
+              0,
+              39
+            ],
+            [
+              0,
+              0,
+              160,
+              0,
+              0,
+              0
+            ],
+            [
+              15,
+              16,
+              0,
+              124,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              160,
+              0
+            ],
+            [
+              198,
+              1,
+              77,
+              0,
+              123,
+              1
+            ]
+          ],
+          "classes": [
+            "paving",
+            "tile",
+            "grass",
+            "gravel",
+            "sand",
+            "unknown"
+          ]
+        },
+        "unseen_surface_macro_f1_drop": 0.2786
+      }
+    },
+    "mobilenetv3_small": {
+      "model": "MobileNetV3-Small",
+      "closed_set_test": {
+        "accuracy": 0.99125,
+        "macro_f1": 0.9912635006355831,
+        "per_class": {
+          "paving": {
+            "precision": 1.0,
+            "recall": 0.9688,
+            "f1": 0.9841,
+            "support": 160
+          },
+          "tile": {
+            "precision": 0.9639,
+            "recall": 1.0,
+            "f1": 0.9816,
+            "support": 160
+          },
+          "grass": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 160
+          },
+          "gravel": {
+            "precision": 1.0,
+            "recall": 0.9875,
+            "f1": 0.9937,
+            "support": 160
+          },
+          "sand": {
+            "precision": 0.9938,
+            "recall": 1.0,
+            "f1": 0.9969,
+            "support": 160
+          }
+        },
+        "confusion_matrix": [
+          [
+            155,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            160,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            160,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            158,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            160
+          ]
+        ],
+        "classes": [
+          "paving",
+          "tile",
+          "grass",
+          "gravel",
+          "sand"
+        ]
+      },
+      "open_set": {
+        "entropy_threshold_val95": 0.6918,
+        "auroc_entropy_seen_test_vs_unseen": 0.7316,
+        "seen_test_rejected_frac": 0.0413,
+        "unseen_rejected_frac": 0.1425,
+        "unseen_rejected_frac_at_monitor_0.85": 0.0225,
+        "mean_norm_entropy_seen_test": 0.2453,
+        "mean_norm_entropy_unseen": 0.4196,
+        "mean_max_prob_seen_test": 0.8875,
+        "mean_max_prob_unseen": 0.7615,
+        "unseen_forced_label_histogram": {
+          "paving": 200,
+          "tile": 2,
+          "grass": 0,
+          "gravel": 40,
+          "sand": 158
+        },
+        "open_set_macro_f1": 0.732,
+        "open_set_report": {
+          "accuracy": 0.6841666666666667,
+          "macro_f1": 0.7319973513857535,
+          "per_class": {
+            "paving": {
+              "precision": 0.4366,
+              "recall": 0.9688,
+              "f1": 0.6019,
+              "support": 160
+            },
+            "tile": {
+              "precision": 0.9816,
+              "recall": 1.0,
+              "f1": 0.9907,
+              "support": 160
+            },
+            "grass": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 160
+            },
+            "gravel": {
+              "precision": 0.9149,
+              "recall": 0.8063,
+              "f1": 0.8571,
+              "support": 160
+            },
+            "sand": {
+              "precision": 0.5498,
+              "recall": 1.0,
+              "f1": 0.7095,
+              "support": 160
+            },
+            "unknown": {
+              "precision": 0.6333,
+              "recall": 0.1425,
+              "f1": 0.2327,
+              "support": 400
+            }
+          },
+          "confusion_matrix": [
+            [
+              155,
+              3,
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              160,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              160,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              129,
+              0,
+              31
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              160,
+              0
+            ],
+            [
+              200,
+              0,
+              0,
+              12,
+              131,
+              57
+            ]
+          ],
+          "classes": [
+            "paving",
+            "tile",
+            "grass",
+            "gravel",
+            "sand",
+            "unknown"
+          ]
+        },
+        "unseen_surface_macro_f1_drop": 0.2593
+      }
+    }
+  },
+  "latency_workstation": {
+    "hsv_lbp_cpu_feature_plus_predict": {
+      "median_ms": 0.567,
+      "p90_ms": 0.585
+    },
+    "hsv_lbp_cpu_feature_only": {
+      "median_ms": 0.539,
+      "p90_ms": 0.556
+    },
+    "mobilenetv3_gpu_fp32_batch1": {
+      "median_ms": 6.82,
+      "p90_ms": 8.136
+    },
+    "mobilenetv3_gpu_fp16_batch1": {
+      "median_ms": 8.051,
+      "p90_ms": 8.79
+    },
+    "mobilenetv3_gpu_fp32_batch32_ms_per_image": 1.013,
+    "mobilenetv3_cpu_fp32_batch1": {
+      "median_ms": 8.313,
+      "p90_ms": 10.476
+    }
+  },
+  "weights": {
+    "mobilenetv3_fp16": "mobilenetv3_small_terrain_fp16.pt",
+    "size_kb": 3075.6,
+    "hsv_lbp": "hsv_lbp_terrain.npz"
+  }
+}

@@ -1,0 +1,611 @@
+{
+  "benchmark": "RQd closed-loop multi-terrain course - MuJoCo SIMULATION (not hardware)",
+  "scene": "multi_terrain_course.xml",
+  "course_strips": [
+    [
+      "paving",
+      -0.4,
+      0.2
+    ],
+    [
+      "grass",
+      0.2,
+      0.55
+    ],
+    [
+      "sand",
+      0.55,
+      0.9
+    ],
+    [
+      "tile",
+      0.9,
+      1.6
+    ]
+  ],
+  "goal_x_m": 1.3,
+  "settings": {
+    "goal_x": 1.3,
+    "max_time": 180.0,
+    "cam_w": 320,
+    "cam_h": 240,
+    "cam_every": 33,
+    "vote": 15,
+    "oracle_every": 25,
+    "lookahead": 0.14,
+    "warmup": 100,
+    "rec_every": 50,
+    "fps": 30,
+    "with_hsv": true,
+    "no_video": false,
+    "speedup": 3.0
+  },
+  "classifier": "MobileNetV3-Small fp16 checkpoint from experiments/results/ground_sense (trained on single-terrain renders)",
+  "notes": [
+    "Course textures/lighting differ from the single-terrain training scenes (domain shift).",
+    "Granular drag on the course uses the strip under each leg (env._apply_granular_drag).",
+    "vision_imu_delayed queues each label until the front feet reach the ground patch it came from; it uses the simulator torso x (ideal odometry).",
+    "switch_latency_s < 0 means the controller switched before the torso crossed the boundary."
+  ],
+  "wall_time_s": 112.0,
+  "video": {
+    "file": "closed_loop_course.mp4",
+    "frames": 1002,
+    "fps": 30,
+    "speedup_vs_sim": 3.0,
+    "codec": "h264 (imageio-ffmpeg)"
+  },
+  "results": {
+    "fixed_tripod": {
+      "label": "fixed_tripod",
+      "mode": "fixed_tripod",
+      "reached_goal": true,
+      "fell": false,
+      "time_to_goal_s": 44.208,
+      "sim_time_s": 44.21,
+      "distance_m": 1.3,
+      "mean_speed_mm_s": 29.41,
+      "worst_servo_mean_torque_pct_stall": 30.5,
+      "segments": {
+        "paving": {
+          "time_s": 4.42,
+          "speed_mm_s": 45.26,
+          "mean_stance_slip_mm_s": 28.89,
+          "mean_sinkage_mm": 0.542,
+          "mean_abs_roll_deg": 0.21,
+          "mean_abs_pitch_deg": 0.44,
+          "mean_torque_pct_stall": 78.1,
+          "time_in_terrain_gait_frac": 1.0
+        },
+        "grass": {
+          "time_s": 11.39,
+          "speed_mm_s": 30.71,
+          "mean_stance_slip_mm_s": 54.33,
+          "mean_sinkage_mm": 2.927,
+          "mean_abs_roll_deg": 0.38,
+          "mean_abs_pitch_deg": 0.4,
+          "mean_torque_pct_stall": 52.1,
+          "time_in_terrain_gait_frac": 0.0
+        },
+        "sand": {
+          "time_s": 19.24,
+          "speed_mm_s": 18.19,
+          "mean_stance_slip_mm_s": 72.31,
+          "mean_sinkage_mm": 3.974,
+          "mean_abs_roll_deg": 0.6,
+          "mean_abs_pitch_deg": 0.74,
+          "mean_torque_pct_stall": 45.5,
+          "time_in_terrain_gait_frac": 0.0
+        },
+        "tile": {
+          "time_s": 9.15,
+          "speed_mm_s": 43.7,
+          "mean_stance_slip_mm_s": 32.15,
+          "mean_sinkage_mm": 0.618,
+          "mean_abs_roll_deg": 0.27,
+          "mean_abs_pitch_deg": 0.53,
+          "mean_torque_pct_stall": 37.1,
+          "time_in_terrain_gait_frac": 0.0
+        }
+      },
+      "boundary_switch": {
+        "paving->grass@0.20m": {
+          "crossed_t_s": 4.422,
+          "target_gait": "tripod_high",
+          "switch_latency_s": null
+        },
+        "grass->sand@0.55m": {
+          "crossed_t_s": 15.816,
+          "target_gait": "wave",
+          "switch_latency_s": null
+        },
+        "sand->tile@0.90m": {
+          "crossed_t_s": 35.056,
+          "target_gait": "tripod_short",
+          "switch_latency_s": null
+        }
+      },
+      "gait_changes": 0,
+      "gait_log": [
+        [
+          0.0,
+          "tripod"
+        ]
+      ]
+    },
+    "vision_imu": {
+      "label": "vision_imu",
+      "mode": "vision_imu",
+      "reached_goal": true,
+      "fell": false,
+      "time_to_goal_s": 98.128,
+      "sim_time_s": 98.13,
+      "distance_m": 1.3,
+      "mean_speed_mm_s": 13.25,
+      "worst_servo_mean_torque_pct_stall": 24.9,
+      "segments": {
+        "paving": {
+          "time_s": 11.73,
+          "speed_mm_s": 17.06,
+          "mean_stance_slip_mm_s": 12.25,
+          "mean_sinkage_mm": 0.497,
+          "mean_abs_roll_deg": 0.19,
+          "mean_abs_pitch_deg": 0.4,
+          "mean_torque_pct_stall": 70.2,
+          "time_in_terrain_gait_frac": 0.0
+        },
+        "grass": {
+          "time_s": 47.03,
+          "speed_mm_s": 7.44,
+          "mean_stance_slip_mm_s": 19.85,
+          "mean_sinkage_mm": 2.631,
+          "mean_abs_roll_deg": 0.37,
+          "mean_abs_pitch_deg": 0.62,
+          "mean_torque_pct_stall": 53.9,
+          "time_in_terrain_gait_frac": 0.0
+        },
+        "sand": {
+          "time_s": 29.96,
+          "speed_mm_s": 11.68,
+          "mean_stance_slip_mm_s": 51.91,
+          "mean_sinkage_mm": 3.87,
+          "mean_abs_roll_deg": 0.49,
+          "mean_abs_pitch_deg": 0.74,
+          "mean_torque_pct_stall": 50.0,
+          "time_in_terrain_gait_frac": 0.515
+        },
+        "tile": {
+          "time_s": 9.41,
+          "speed_mm_s": 42.51,
+          "mean_stance_slip_mm_s": 28.33,
+          "mean_sinkage_mm": 0.283,
+          "mean_abs_roll_deg": 0.19,
+          "mean_abs_pitch_deg": 0.34,
+          "mean_torque_pct_stall": 42.7,
+          "time_in_terrain_gait_frac": 0.712
+        }
+      },
+      "boundary_switch": {
+        "paving->grass@0.20m": {
+          "crossed_t_s": 11.73,
+          "target_gait": "tripod_high",
+          "switch_latency_s": null
+        },
+        "grass->sand@0.55m": {
+          "crossed_t_s": 58.756,
+          "target_gait": "wave",
+          "switch_latency_s": -53.212
+        },
+        "sand->tile@0.90m": {
+          "crossed_t_s": 88.718,
+          "target_gait": "tripod_short",
+          "switch_latency_s": -14.534
+        }
+      },
+      "gait_changes": 11,
+      "gait_log": [
+        [
+          0.0,
+          "tripod"
+        ],
+        [
+          0.0,
+          "tripod_high"
+        ],
+        [
+          3.696,
+          "wave"
+        ],
+        [
+          4.62,
+          "tripod_high"
+        ],
+        [
+          5.544,
+          "wave"
+        ],
+        [
+          74.184,
+          "tripod_short"
+        ],
+        [
+          93.126,
+          "wave"
+        ],
+        [
+          94.248,
+          "tripod_short"
+        ],
+        [
+          96.294,
+          "wave"
+        ],
+        [
+          97.614,
+          "tripod_short"
+        ],
+        [
+          97.68,
+          "wave"
+        ],
+        [
+          97.944,
+          "tripod_short"
+        ]
+      ],
+      "ground_sense": {
+        "frames": 1487,
+        "frame_accuracy_vs_patch_truth": 0.8184,
+        "accuracy_on_non_unsure_frames": 0.8184,
+        "unsure_frac": 0.0,
+        "imu_gate_or_fallback_frac": 0.1688,
+        "inference_ms_median": 9.212,
+        "mean_patch_lookahead_m": 0.363,
+        "per_terrain_accuracy": {
+          "grass": 0.537,
+          "sand": 1.0,
+          "tile": 0.6723
+        }
+      }
+    },
+    "oracle": {
+      "label": "oracle",
+      "mode": "oracle",
+      "reached_goal": true,
+      "fell": false,
+      "time_to_goal_s": 92.364,
+      "sim_time_s": 92.36,
+      "distance_m": 1.3001,
+      "mean_speed_mm_s": 14.08,
+      "worst_servo_mean_torque_pct_stall": 22.7,
+      "segments": {
+        "paving": {
+          "time_s": 6.04,
+          "speed_mm_s": 33.14,
+          "mean_stance_slip_mm_s": 19.43,
+          "mean_sinkage_mm": 0.555,
+          "mean_abs_roll_deg": 0.21,
+          "mean_abs_pitch_deg": 0.5,
+          "mean_torque_pct_stall": 72.3,
+          "time_in_terrain_gait_frac": 0.24
+        },
+        "grass": {
+          "time_s": 29.14,
+          "speed_mm_s": 12.01,
+          "mean_stance_slip_mm_s": 25.0,
+          "mean_sinkage_mm": 3.046,
+          "mean_abs_roll_deg": 0.44,
+          "mean_abs_pitch_deg": 0.55,
+          "mean_torque_pct_stall": 49.4,
+          "time_in_terrain_gait_frac": 0.347
+        },
+        "sand": {
+          "time_s": 49.61,
+          "speed_mm_s": 7.05,
+          "mean_stance_slip_mm_s": 36.12,
+          "mean_sinkage_mm": 4.488,
+          "mean_abs_roll_deg": 0.51,
+          "mean_abs_pitch_deg": 0.67,
+          "mean_torque_pct_stall": 48.3,
+          "time_in_terrain_gait_frac": 0.839
+        },
+        "tile": {
+          "time_s": 7.58,
+          "speed_mm_s": 52.83,
+          "mean_stance_slip_mm_s": 35.32,
+          "mean_sinkage_mm": 0.428,
+          "mean_abs_roll_deg": 0.22,
+          "mean_abs_pitch_deg": 0.46,
+          "mean_torque_pct_stall": 39.4,
+          "time_in_terrain_gait_frac": 1.0
+        }
+      },
+      "boundary_switch": {
+        "paving->grass@0.20m": {
+          "crossed_t_s": 6.038,
+          "target_gait": "tripod_high",
+          "switch_latency_s": -4.588
+        },
+        "grass->sand@0.55m": {
+          "crossed_t_s": 35.182,
+          "target_gait": "wave",
+          "switch_latency_s": -19.032
+        },
+        "sand->tile@0.90m": {
+          "crossed_t_s": 84.79,
+          "target_gait": "tripod_short",
+          "switch_latency_s": -7.89
+        }
+      },
+      "gait_changes": 5,
+      "gait_log": [
+        [
+          0.0,
+          "tripod"
+        ],
+        [
+          1.45,
+          "tripod_high"
+        ],
+        [
+          16.15,
+          "wave"
+        ],
+        [
+          76.75,
+          "tripod_short"
+        ],
+        [
+          76.85,
+          "wave"
+        ],
+        [
+          76.9,
+          "tripod_short"
+        ]
+      ]
+    },
+    "vision_imu_delayed": {
+      "label": "vision_imu_delayed",
+      "mode": "vision_imu",
+      "reached_goal": true,
+      "fell": false,
+      "time_to_goal_s": 113.574,
+      "sim_time_s": 113.57,
+      "distance_m": 1.3,
+      "mean_speed_mm_s": 11.45,
+      "worst_servo_mean_torque_pct_stall": 20.7,
+      "segments": {
+        "paving": {
+          "time_s": 4.42,
+          "speed_mm_s": 45.26,
+          "mean_stance_slip_mm_s": 28.89,
+          "mean_sinkage_mm": 0.542,
+          "mean_abs_roll_deg": 0.21,
+          "mean_abs_pitch_deg": 0.44,
+          "mean_torque_pct_stall": 78.1,
+          "time_in_terrain_gait_frac": 1.0
+        },
+        "grass": {
+          "time_s": 26.33,
+          "speed_mm_s": 13.29,
+          "mean_stance_slip_mm_s": 27.32,
+          "mean_sinkage_mm": 3.113,
+          "mean_abs_roll_deg": 0.44,
+          "mean_abs_pitch_deg": 0.52,
+          "mean_torque_pct_stall": 50.3,
+          "time_in_terrain_gait_frac": 0.241
+        },
+        "sand": {
+          "time_s": 71.15,
+          "speed_mm_s": 4.92,
+          "mean_stance_slip_mm_s": 28.47,
+          "mean_sinkage_mm": 4.418,
+          "mean_abs_roll_deg": 0.51,
+          "mean_abs_pitch_deg": 0.92,
+          "mean_torque_pct_stall": 47.0,
+          "time_in_terrain_gait_frac": 1.0
+        },
+        "tile": {
+          "time_s": 11.67,
+          "speed_mm_s": 34.27,
+          "mean_stance_slip_mm_s": 28.05,
+          "mean_sinkage_mm": 0.699,
+          "mean_abs_roll_deg": 0.27,
+          "mean_abs_pitch_deg": 0.5,
+          "mean_torque_pct_stall": 43.9,
+          "time_in_terrain_gait_frac": 0.66
+        }
+      },
+      "boundary_switch": {
+        "paving->grass@0.20m": {
+          "crossed_t_s": 4.422,
+          "target_gait": "tripod_high",
+          "switch_latency_s": 2.97
+        },
+        "grass->sand@0.55m": {
+          "crossed_t_s": 30.752,
+          "target_gait": "wave",
+          "switch_latency_s": -15.374
+        },
+        "sand->tile@0.90m": {
+          "crossed_t_s": 101.902,
+          "target_gait": "tripod_short",
+          "switch_latency_s": 1.85
+        }
+      },
+      "gait_changes": 13,
+      "gait_log": [
+        [
+          0.0,
+          "tripod"
+        ],
+        [
+          7.392,
+          "tripod_high"
+        ],
+        [
+          12.804,
+          "wave"
+        ],
+        [
+          14.454,
+          "tripod_high"
+        ],
+        [
+          15.378,
+          "wave"
+        ],
+        [
+          103.752,
+          "tripod_short"
+        ],
+        [
+          105.468,
+          "wave"
+        ],
+        [
+          106.128,
+          "tripod_short"
+        ],
+        [
+          107.58,
+          "wave"
+        ],
+        [
+          107.976,
+          "tripod_short"
+        ],
+        [
+          108.306,
+          "wave"
+        ],
+        [
+          108.372,
+          "tripod_short"
+        ],
+        [
+          111.936,
+          "wave"
+        ],
+        [
+          112.926,
+          "tripod_short"
+        ]
+      ],
+      "ground_sense": {
+        "frames": 1721,
+        "frame_accuracy_vs_patch_truth": 0.8797,
+        "accuracy_on_non_unsure_frames": 0.8797,
+        "unsure_frac": 0.0,
+        "imu_gate_or_fallback_frac": 0.1563,
+        "inference_ms_median": 8.568,
+        "mean_patch_lookahead_m": 0.369,
+        "per_terrain_accuracy": {
+          "grass": 0.7231,
+          "sand": 1.0,
+          "tile": 0.8494
+        }
+      }
+    },
+    "vision_imu_hsv": {
+      "label": "vision_imu_hsv",
+      "mode": "vision_imu",
+      "reached_goal": true,
+      "fell": false,
+      "time_to_goal_s": 106.26,
+      "sim_time_s": 106.26,
+      "distance_m": 1.3001,
+      "mean_speed_mm_s": 12.23,
+      "worst_servo_mean_torque_pct_stall": 25.2,
+      "segments": {
+        "paving": {
+          "time_s": 21.9,
+          "speed_mm_s": 9.13,
+          "mean_stance_slip_mm_s": 6.69,
+          "mean_sinkage_mm": 0.279,
+          "mean_abs_roll_deg": 0.16,
+          "mean_abs_pitch_deg": 0.25,
+          "mean_torque_pct_stall": 60.5,
+          "time_in_terrain_gait_frac": 0.0
+        },
+        "grass": {
+          "time_s": 48.08,
+          "speed_mm_s": 7.28,
+          "mean_stance_slip_mm_s": 19.93,
+          "mean_sinkage_mm": 2.64,
+          "mean_abs_roll_deg": 0.37,
+          "mean_abs_pitch_deg": 0.63,
+          "mean_torque_pct_stall": 53.9,
+          "time_in_terrain_gait_frac": 0.0
+        },
+        "sand": {
+          "time_s": 28.93,
+          "speed_mm_s": 12.1,
+          "mean_stance_slip_mm_s": 53.22,
+          "mean_sinkage_mm": 3.849,
+          "mean_abs_roll_deg": 0.48,
+          "mean_abs_pitch_deg": 0.73,
+          "mean_torque_pct_stall": 49.8,
+          "time_in_terrain_gait_frac": 0.49
+        },
+        "tile": {
+          "time_s": 7.35,
+          "speed_mm_s": 54.42,
+          "mean_stance_slip_mm_s": 35.42,
+          "mean_sinkage_mm": 0.415,
+          "mean_abs_roll_deg": 0.21,
+          "mean_abs_pitch_deg": 0.45,
+          "mean_torque_pct_stall": 39.5,
+          "time_in_terrain_gait_frac": 1.0
+        }
+      },
+      "boundary_switch": {
+        "paving->grass@0.20m": {
+          "crossed_t_s": 21.898,
+          "target_gait": "tripod_high",
+          "switch_latency_s": null
+        },
+        "grass->sand@0.55m": {
+          "crossed_t_s": 69.976,
+          "target_gait": "wave",
+          "switch_latency_s": -69.976
+        },
+        "sand->tile@0.90m": {
+          "crossed_t_s": 98.91,
+          "target_gait": "tripod_short",
+          "switch_latency_s": -14.76
+        }
+      },
+      "gait_changes": 2,
+      "gait_log": [
+        [
+          0.0,
+          "tripod"
+        ],
+        [
+          0.0,
+          "wave"
+        ],
+        [
+          84.15,
+          "tripod_short"
+        ]
+      ],
+      "ground_sense": {
+        "frames": 1610,
+        "frame_accuracy_vs_patch_truth": 0.236,
+        "accuracy_on_non_unsure_frames": 1.0,
+        "unsure_frac": 0.764,
+        "imu_gate_or_fallback_frac": 0.7919,
+        "inference_ms_median": 0.934,
+        "mean_patch_lookahead_m": 0.364,
+        "per_terrain_accuracy": {
+          "grass": 0.0,
+          "sand": 0.0013,
+          "tile": 0.6916
+        }
+      }
+    }
+  }
+}

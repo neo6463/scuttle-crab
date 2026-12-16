@@ -140,10 +140,20 @@ class HSVLBPTerrainClassifier:
         return obj
 
 
-class MobileNetV3TerrainClassifier:
-    """Optional PyTorch MobileNetV3-Small classifier for Colab T4 GPU & Pi 5 inference."""
+MOBILENET_INPUT_WH: Tuple[int, int] = (224, 112)  # (width, height) of the look-ahead band
+IMAGENET_MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
+IMAGENET_STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
 
-    def __init__(self, classes: Sequence[str] = SEEN_TERRAINS, device: str = "cpu") -> None:
+
+class MobileNetV3TerrainClassifier:
+    """PyTorch MobileNetV3-Small Ground Sense classifier (GPU training, CPU/Pi 5 inference)."""
+
+    def __init__(
+        self,
+        classes: Sequence[str] = SEEN_TERRAINS,
+        device: str = "cpu",
+        pretrained: bool = False,
+    ) -> None:
         try:
             import torch
             import torch.nn as nn
@@ -157,27 +167,71 @@ class MobileNetV3TerrainClassifier:
         self._torch = torch
         self.classes = tuple(classes)
         self.device = device
-        model = models.mobilenet_v3_small(weights=None)
+        weights = models.MobileNet_V3_Small_Weights.IMAGENET1K_V1 if pretrained else None
+        model = models.mobilenet_v3_small(weights=weights)
         in_features = model.classifier[-1].in_features
         model.classifier[-1] = nn.Linear(in_features, len(self.classes))
         self.model = model.to(device)
+        self.half = False
 
-    def predict(self, patch_rgb: np.ndarray) -> Tuple[str, float, Dict[str, float]]:
+    def to_tensor(self, patches: Sequence[np.ndarray] | np.ndarray):
+        """Resize to 224x112, ImageNet-normalize and stack as an NCHW float tensor."""
+        torch = self._torch
+        w, h = MOBILENET_INPUT_WH
+        batch = []
+        for p in patches:
+            if p.shape[1] != w or p.shape[0] != h:
+                p = cv2.resize(p, (w, h), interpolation=cv2.INTER_AREA)
+            batch.append(p)
+        arr = (np.stack(batch).astype(np.float32) / 255.0 - IMAGENET_MEAN) / IMAGENET_STD
+        tensor = torch.from_numpy(arr.transpose(0, 3, 1, 2).copy()).to(self.device)
+        return tensor.half() if self.half else tensor
+
+    def predict_proba_batch(self, patches: Sequence[np.ndarray] | np.ndarray) -> np.ndarray:
+        """Return (N, C) softmax probabilities for a batch of RGB ground patches."""
         torch = self._torch
         self.model.eval()
-        resized = cv2.resize(patch_rgb, (224, 112), interpolation=cv2.INTER_AREA)
-        arr = resized.astype(np.float32) / 255.0
-        mean = np.array([0.485, 0.456, 0.406], dtype=np.float32)
-        std = np.array([0.229, 0.224, 0.225], dtype=np.float32)
-        arr = (arr - mean) / std
-        tensor = torch.from_numpy(arr.transpose(2, 0, 1)).unsqueeze(0).to(self.device)
         with torch.no_grad():
-            logits = self.model(tensor)[0]
-            probs = torch.softmax(logits, dim=0).cpu().numpy()
+            logits = self.model(self.to_tensor(patches))
+            return torch.softmax(logits.float(), dim=1).cpu().numpy()
+
+    def predict(self, patch_rgb: np.ndarray) -> Tuple[str, float, Dict[str, float]]:
+        probs = self.predict_proba_batch([patch_rgb])[0]
         best_idx = int(np.argmax(probs))
         return self.classes[best_idx], float(probs[best_idx]), {
             c: float(probs[i]) for i, c in enumerate(self.classes)
         }
+
+    def save(self, path: Path | str, half: bool = True, metadata: Optional[Dict] = None) -> None:
+        """Save a lightweight checkpoint (fp16 state_dict by default, ~3 MB)."""
+        torch = self._torch
+        state = {k: (v.half() if half and v.is_floating_point() else v).cpu() for k, v in self.model.state_dict().items()}
+        torch.save(
+            {
+                "arch": "mobilenet_v3_small",
+                "classes": list(self.classes),
+                "input_wh": list(MOBILENET_INPUT_WH),
+                "state_dict": state,
+                "metadata": metadata or {},
+            },
+            Path(path),
+        )
+
+    @classmethod
+    def load(cls, path: Path | str, device: str = "cpu", half: bool = False) -> "MobileNetV3TerrainClassifier":
+        """Load a checkpoint written by `save` (weights are restored in fp32 unless `half`)."""
+        import torch
+
+        ckpt = torch.load(Path(path), map_location="cpu", weights_only=True)
+        obj = cls(classes=ckpt["classes"], device="cpu", pretrained=False)
+        obj.model.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in ckpt["state_dict"].items()})
+        obj.model = obj.model.to(device)
+        obj.device = device
+        if half:
+            obj.model = obj.model.half()
+            obj.half = True
+        obj.model.eval()
+        return obj
 
 
 @dataclass(frozen=True)

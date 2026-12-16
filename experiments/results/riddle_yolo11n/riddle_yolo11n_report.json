@@ -1,0 +1,364 @@
+{
+  "note": "Workstation benchmark (CUDA GPU / x86 CPU), not Raspberry Pi 5. Training/eval on the COCO128-derived demo split only validates the pipeline; it is not a Riddle Mode accuracy result.",
+  "host": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "AMD64 Family 25 Model 124 Stepping 0, AuthenticAMD"
+  },
+  "classes": [
+    "person",
+    "cat",
+    "dog",
+    "bird",
+    "chair",
+    "bench",
+    "bottle",
+    "cup",
+    "sports ball",
+    "backpack",
+    "potted plant",
+    "bicycle"
+  ],
+  "dataset": {
+    "source": "COCO128 (demo)",
+    "images_with_riddle_classes": 85
+  },
+  "split": {
+    "yaml": "data\\riddle_yolo\\riddle12.yaml",
+    "seed": 0,
+    "fractions": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "frames_total": 85,
+    "splits": {
+      "train": {
+        "scenes": 51,
+        "images": 51,
+        "instances": {
+          "person": 177,
+          "cat": 3,
+          "dog": 7,
+          "bird": 8,
+          "chair": 32,
+          "bench": 2,
+          "bottle": 4,
+          "cup": 23,
+          "sports ball": 2,
+          "backpack": 3,
+          "potted plant": 11,
+          "bicycle": 1
+        }
+      },
+      "val": {
+        "scenes": 17,
+        "images": 17,
+        "instances": {
+          "person": 29,
+          "cat": 1,
+          "dog": 2,
+          "bird": 0,
+          "chair": 1,
+          "bench": 1,
+          "bottle": 13,
+          "cup": 10,
+          "sports ball": 2,
+          "backpack": 2,
+          "potted plant": 2,
+          "bicycle": 3
+        }
+      },
+      "test": {
+        "scenes": 17,
+        "images": 17,
+        "instances": {
+          "person": 48,
+          "cat": 0,
+          "dog": 0,
+          "bird": 8,
+          "chair": 2,
+          "bench": 6,
+          "bottle": 1,
+          "cup": 3,
+          "sports ball": 2,
+          "backpack": 1,
+          "potted plant": 1,
+          "bicycle": 2
+        }
+      }
+    }
+  },
+  "train_demo": {
+    "epochs": 30,
+    "batch": 16,
+    "seed": 0,
+    "train_s": 63.2,
+    "best": "runs\\riddle\\riddle12\\weights\\best.pt",
+    "val_mAP50": 0.5495,
+    "val_mAP50_95": 0.4141,
+    "test_mAP50": 0.2636,
+    "test_mAP50_95": 0.1712
+  },
+  "export_demo_model": {
+    "onnx_fp32": {
+      "path": "runs/riddle/riddle12/weights/best.onnx",
+      "size_mb": 10.55
+    },
+    "onnx_int8": {
+      "path": "runs/riddle/riddle12/weights/best_int8.onnx",
+      "size_mb": 3.14,
+      "calibration_images": 64,
+      "float_nodes_in_detect_tail": 60,
+      "method": "onnxruntime quantize_static QDQ, per-channel QInt8 weights / QUInt8 activations, MinMax; Detect-head decode tail (DFL/box maths/concat/sigmoid) kept in float"
+    },
+    "ncnn": {
+      "path": "runs/riddle/riddle12/weights/best_ncnn_model"
+    }
+  },
+  "export_pretrained": {
+    "onnx_fp32": {
+      "path": "data/weights/yolo11n.onnx",
+      "size_mb": 10.62
+    },
+    "onnx_int8": {
+      "path": "data/weights/yolo11n_int8.onnx",
+      "size_mb": 3.16,
+      "calibration_images": 64,
+      "float_nodes_in_detect_tail": 60,
+      "method": "onnxruntime quantize_static QDQ, per-channel QInt8 weights / QUInt8 activations, MinMax; Detect-head decode tail (DFL/box maths/concat/sigmoid) kept in float"
+    },
+    "ncnn": {
+      "path": "data/weights/yolo11n_ncnn_model"
+    }
+  },
+  "latency_pretrained_yolo11n": {
+    "image": "ultralytics ASSETS/bus.jpg (810x1080)",
+    "imgsz": 320,
+    "torch_cuda_fp32": {
+      "end_to_end_median_ms": 12.92,
+      "inference_median_ms": 10.22,
+      "preprocess_median_ms": 0.78,
+      "postprocess_median_ms": 1.3,
+      "detections_on_bus_jpg": [
+        [
+          "person",
+          0.817
+        ],
+        [
+          "bus",
+          0.812
+        ],
+        [
+          "person",
+          0.803
+        ],
+        [
+          "person",
+          0.571
+        ],
+        [
+          "person",
+          0.283
+        ]
+      ]
+    },
+    "torch_cuda_fp16": {
+      "end_to_end_median_ms": 13.42,
+      "inference_median_ms": 10.6,
+      "preprocess_median_ms": 0.94,
+      "postprocess_median_ms": 1.26,
+      "detections_on_bus_jpg": [
+        [
+          "person",
+          0.817
+        ],
+        [
+          "bus",
+          0.811
+        ],
+        [
+          "person",
+          0.803
+        ],
+        [
+          "person",
+          0.572
+        ],
+        [
+          "person",
+          0.283
+        ]
+      ]
+    },
+    "torch_cpu_fp32": {
+      "end_to_end_median_ms": 17.7,
+      "inference_median_ms": 15.78,
+      "preprocess_median_ms": 0.63,
+      "postprocess_median_ms": 0.78,
+      "detections_on_bus_jpg": [
+        [
+          "person",
+          0.817
+        ],
+        [
+          "bus",
+          0.811
+        ],
+        [
+          "person",
+          0.803
+        ],
+        [
+          "person",
+          0.572
+        ],
+        [
+          "person",
+          0.284
+        ]
+      ]
+    },
+    "onnx_fp32_cpu": {
+      "end_to_end_median_ms": 11.02,
+      "inference_median_ms": 9.1,
+      "preprocess_median_ms": 0.82,
+      "postprocess_median_ms": 0.91,
+      "detections_on_bus_jpg": [
+        [
+          "bus",
+          0.846
+        ],
+        [
+          "person",
+          0.811
+        ],
+        [
+          "person",
+          0.803
+        ],
+        [
+          "person",
+          0.731
+        ],
+        [
+          "person",
+          0.317
+        ]
+      ]
+    },
+    "onnx_int8_cpu": {
+      "end_to_end_median_ms": 9.14,
+      "inference_median_ms": 7.28,
+      "preprocess_median_ms": 0.66,
+      "postprocess_median_ms": 0.74,
+      "detections_on_bus_jpg": [
+        [
+          "person",
+          0.834
+        ],
+        [
+          "person",
+          0.771
+        ],
+        [
+          "bus",
+          0.764
+        ],
+        [
+          "person",
+          0.733
+        ],
+        [
+          "person",
+          0.267
+        ]
+      ]
+    },
+    "ncnn_cpu": {
+      "end_to_end_median_ms": 16.71,
+      "inference_median_ms": 13.97,
+      "preprocess_median_ms": 0.96,
+      "postprocess_median_ms": 0.94,
+      "detections_on_bus_jpg": [
+        [
+          "bus",
+          0.846
+        ],
+        [
+          "person",
+          0.811
+        ],
+        [
+          "person",
+          0.803
+        ],
+        [
+          "person",
+          0.731
+        ],
+        [
+          "person",
+          0.317
+        ]
+      ]
+    }
+  },
+  "perception_pipeline_integration": {
+    "mujoco_stereo_objects": {
+      "pipeline_median_ms": 69.87,
+      "detections": [],
+      "riddles": [],
+      "oled_expression": "idle"
+    },
+    "bus_jpg_mono_as_stereo": {
+      "pipeline_median_ms": 71.19,
+      "detections": [
+        [
+          "person",
+          0.838
+        ],
+        [
+          "person",
+          0.789
+        ],
+        [
+          "person",
+          0.743
+        ]
+      ],
+      "riddles": [
+        {
+          "target_class": "person",
+          "clue1": "On my left, less than half a metre away: a orange someone standing upright that walks on two legs and often carries things in their hands.",
+          "clue2": "Second clue: it can talk back and guess the clues I am speaking right now.",
+          "color_cue": "orange",
+          "bearing": "left",
+          "distance_m": 0.38473545911675655,
+          "needs_closer_look": false,
+          "leaked_forbidden_term": false
+        },
+        {
+          "target_class": "person",
+          "clue1": "On my right, less than half a metre away: a blue someone standing upright that walks on two legs and often carries things in their hands.",
+          "clue2": "Second clue: it can talk back and guess the clues I am speaking right now.",
+          "color_cue": "blue",
+          "bearing": "right",
+          "distance_m": 0.41797929729309774,
+          "needs_closer_look": false,
+          "leaked_forbidden_term": false
+        },
+        {
+          "target_class": "person",
+          "clue1": "On my left, less than half a metre away: a blue someone standing upright that walks on two legs and often carries things in their hands.",
+          "clue2": "Second clue: it can talk back and guess the clues I am speaking right now.",
+          "color_cue": "blue",
+          "bearing": "left",
+          "distance_m": 0.40620994334987914,
+          "needs_closer_look": false,
+          "leaked_forbidden_term": false
+        }
+      ],
+      "oled_expression": "happy"
+    }
+  }
+}
