@@ -18,7 +18,7 @@
   <worldbody>
     <light pos="0.8 -0.8 1.8" dir="-0.2 0.2 -1.0" directional="true"/>
     <camera name="overview" pos="0.85 -1.10 0.55" xyaxes="1 0 0 0 0.45 0.89" fovy="45"/>
-    <geom name="strip_paving" type="box" pos="-0.10 0 -0.025" size="0.30 0.8 0.025" material="paving_mat" priority="2" friction="1.10 0.010 0.005" solref="0.010 1.0" solimp="0.90 0.95 0.001"/>
+    <geom name="strip_paving" type="box" pos="-0.1 0 -0.025" size="0.3 0.8 0.025" material="paving_mat" priority="2" friction="1.10 0.010 0.005" solref="0.010 1.0" solimp="0.90 0.95 0.001"/>
     <geom name="strip_grass" type="box" pos="0.375 0 -0.025" size="0.175 0.8 0.025" material="grass_mat" priority="2" friction="0.95 0.020 0.010" solref="0.035 1.0" solimp="0.65 0.90 0.018"/>
     <geom name="strip_sand" type="box" pos="0.725 0 -0.025" size="0.175 0.8 0.025" material="sand_mat" priority="2" friction="0.65 0.020 0.010" solref="0.050 1.0" solimp="0.45 0.85 0.025"/>
     <geom name="strip_tile" type="box" pos="1.25 0 -0.025" size="0.35 0.8 0.025" material="tile_mat" priority="2" friction="0.28 0.005 0.002" solref="0.008 1.0" solimp="0.95 0.98 0.001"/>

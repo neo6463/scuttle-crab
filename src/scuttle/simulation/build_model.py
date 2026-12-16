@@ -74,7 +74,10 @@ def build_mjcf_xml(cfg: ScuttleConfig = SCUTTLE_CONFIG, mjx_mode: bool = False) 
         f'<mujoco model="scuttle_v3{"_mjx" if mjx_mode else ""}">',
         '  <compiler angle="degree" coordinate="local"/>',
         '  <option timestep="0.002" gravity="0 0 -9.80665" integrator="implicitfast" '
-        + ('solver="Newton" iterations="4" ls_iterations="8"' if mjx_mode else 'iterations="30"')
+        # MJX/Warp: 4 Newton iterations diverged on low-friction ice (mu 0.03) and tile (mu 0.28)
+        # under the tripod gait (C MuJoCo NaN/Inf, torso launched); >= 15 converges to the same
+        # trajectory as 30, so 15/30 is the speed-safe minimum (experiments/results/gpu_gait_sweep).
+        + ('solver="Newton" iterations="15" ls_iterations="30"' if mjx_mode else 'iterations="30"')
         + "/>",
         "",
         "  <default>",

@@ -14,5 +14,29 @@
     <camera name="overview" pos="0.32 -0.35 0.24" xyaxes="0.72 0.69 0 -0.34 0.36 0.87" fovy="45"/>
     <camera name="top_down" pos="0.25 0.0 0.85" xyaxes="0 1 0 -1 0 0" fovy="45"/>
     <geom name="ground" type="plane" pos="0 0 0" size="8 8 0.1" material="ground_mat" priority="2" friction="0.75 0.015 0.008" solref="0.022 1.0" solimp="0.78 0.92 0.008"/>
+    <geom name="pebble_0" type="capsule" pos="0.180 -0.240 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_1" type="capsule" pos="0.370 -0.240 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_2" type="capsule" pos="0.460 -0.240 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_3" type="capsule" pos="0.650 -0.240 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_4" type="capsule" pos="0.740 -0.240 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_5" type="capsule" pos="0.930 -0.240 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_6" type="capsule" pos="0.180 -0.080 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_7" type="capsule" pos="0.370 -0.080 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_8" type="capsule" pos="0.460 -0.080 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_9" type="capsule" pos="0.650 -0.080 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_10" type="capsule" pos="0.740 -0.080 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_11" type="capsule" pos="0.930 -0.080 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_12" type="capsule" pos="0.180 0.080 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_13" type="capsule" pos="0.370 0.080 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_14" type="capsule" pos="0.460 0.080 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_15" type="capsule" pos="0.650 0.080 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_16" type="capsule" pos="0.740 0.080 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_17" type="capsule" pos="0.930 0.080 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_18" type="capsule" pos="0.180 0.240 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_19" type="capsule" pos="0.370 0.240 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_20" type="capsule" pos="0.460 0.240 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_21" type="capsule" pos="0.650 0.240 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_22" type="capsule" pos="0.740 0.240 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
+    <geom name="pebble_23" type="capsule" pos="0.930 0.240 0.0005" euler="0 90 0" size="0.006 0.010" priority="2" friction="0.75 0.015 0.008" rgba="0.40 0.38 0.35 1"/>
   </worldbody>
 </mujoco>

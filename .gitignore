@@ -34,3 +34,13 @@ dist/
 Thumbs.db
 .vscode/
 .idea/
+
+# Workstation experiments: local envs, rendered datasets, YOLO runs/exports
+.venv*/
+data/
+runs/
+artifacts/
+# Lightweight fp16 Ground Sense checkpoint (~3 MB) is tracked on purpose
+!experiments/results/ground_sense/*.pt
+# MuJoCo writes simulation warnings here when run from the repo root
+MUJOCO_LOG.TXT

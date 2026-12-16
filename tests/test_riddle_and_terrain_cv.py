@@ -51,13 +51,16 @@ def test_hsv_lbp_ground_sense_on_mujoco_patches():
     for terr in SEEN_TERRAINS:
         env = ScuttleSimEnv(scene=terr)
         try:
-            for i in range(6):
+            # 10 train frames per class, as in experiments/run_perception_pipeline.py. With only 4,
+            # the ridge-softmax baseline sits at normalized entropy ~0.85 on correct sand frames,
+            # so the GroundSenseMonitor gate below flipped with GL-backend rounding (EGL vs WGL).
+            for i in range(12):
                 env.data.qpos[0] = rng.uniform(-0.6, 0.6)
                 env.data.qpos[1] = rng.uniform(-0.6, 0.6)
                 env._mj.mj_forward(env.model, env.data)
                 rgb = env.render_camera("cam_left", width=320, height=240, depth=False)
                 patch = extract_ground_patch(rgb)
-                if i < 4:
+                if i < 10:
                     train_p.append(patch)
                     train_y.append(terr)
                 else:

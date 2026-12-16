@@ -11,13 +11,20 @@ from typing import Dict, Optional, Tuple
 import numpy as np
 
 from scuttle.config import LEG_NAMES, SCUTTLE_CONFIG, SIM_SCENES_DIR, ScuttleConfig
-from scuttle.simulation.scenes import TERRAIN_PARAMS
+from scuttle.simulation.scenes import COURSE_SCENE, TERRAIN_PARAMS, course_terrain_at_x
 
 
 def _ensure_gl_backend() -> None:
-    """Default to EGL for headless rendering unless the user specified a backend."""
-    if "MUJOCO_GL" not in os.environ:
-        os.environ["MUJOCO_GL"] = "egl"
+    """Default to EGL on Linux (headless) unless the user specified a backend.
+
+    On Windows/macOS MuJoCo's native OpenGL context (GLFW/WGL/CGL) is used instead,
+    because the EGL backend only exists on Linux.
+    """
+    from scuttle import default_mujoco_gl
+
+    backend = default_mujoco_gl()
+    if backend is not None and "MUJOCO_GL" not in os.environ:
+        os.environ["MUJOCO_GL"] = backend
 
 
 @dataclass
@@ -139,14 +146,23 @@ class ScuttleSimEnv:
     def _apply_granular_drag(self) -> None:
         """Apply velocity-proportional lateral drag when feet contact compliant substrates."""
         base_name = self.scene_name.replace("_mjx", "")
-        terrain = TERRAIN_PARAMS.get(base_name)
-        if terrain is None or terrain.granular_drag_k <= 0.0:
-            return
-        k = terrain.granular_drag_k
+        if base_name == COURSE_SCENE:
+            # Multi-terrain course: drag of the strip under each leg (sand/grass strips behave
+            # like their single-terrain scenes; paving/tile have k = 0).
+            ks = {
+                leg: TERRAIN_PARAMS[course_terrain_at_x(float(self.data.xpos[self._leg_body_ids[leg], 0]))].granular_drag_k
+                for leg in LEG_NAMES
+            }
+        else:
+            terrain = TERRAIN_PARAMS.get(base_name)
+            if terrain is None or terrain.granular_drag_k <= 0.0:
+                return
+            ks = dict.fromkeys(LEG_NAMES, terrain.granular_drag_k)
         for leg in LEG_NAMES:
+            k = ks[leg]
             bid = self._leg_body_ids[leg]
             touch = float(self._get_sensor(f"{leg}_foot_touch")[0])
-            if touch > 0.05:
+            if touch > 0.05 and k > 0.0:
                 # body cvel: [ang_vel (3), lin_vel (3)] in world frame at subtree COM
                 v_lin = self.data.cvel[bid, 3:6]
                 self.data.xfrc_applied[bid, 0] = -k * v_lin[0]

@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict
+from typing import Dict, Tuple
 
 from scuttle.config import SIM_SCENES_DIR
 
@@ -109,6 +109,20 @@ TERRAIN_PARAMS: Dict[str, TerrainPhysics] = {
         builtin_tex="checker",
         tex_repeat="24 24",
     ),
+    # Unseen-domain indoor carpet: held out from Ground Sense training together with
+    # `rubber` (Paper RQc "unseen carpet" protocol). Compliant, high-friction pile.
+    "carpet": TerrainPhysics(
+        name="carpet",
+        friction="1.25 0.030 0.015",
+        solref="0.025 1.0",
+        solimp="0.75 0.92 0.006",
+        rgba="0.42 0.12 0.16 1",
+        rgb2="0.30 0.08 0.11 1",
+        builtin_tex="flat",
+        tex_mark="random",
+        tex_repeat="48 48",
+        granular_drag_k=0.4,
+    ),
 }
 
 
@@ -130,14 +144,19 @@ def build_terrain_scene_xml(terrain_name: str, mjx_mode: bool = False) -> str:
     model_file = "../scuttle_v3_mjx.xml" if mjx_mode else "../scuttle_v3.xml"
 
     extra_obstacles = []
-    if terrain_name == "gravel" and not mjx_mode:
-        # Add low non-blocking pebble bumps for visual texture & mild foot disturbance
+    if terrain_name == "gravel":
+        # Low pebble bumps (visual texture + mild foot disturbance). MJX has no ellipsoid-box
+        # collision, so the *_mjx variant approximates each pebble with a flat x-aligned capsule
+        # of the same top height (6.5 mm) and length; GPU sweeps then still see gravel bumps.
         for idx in range(24):
             px = 0.20 + (idx % 6) * 0.14 + (0.03 if idx % 2 else -0.02)
             py = -0.24 + (idx // 6) * 0.16
+            if mjx_mode:
+                shape = f'type="capsule" pos="{px:.3f} {py:.3f} 0.0005" euler="0 90 0" size="0.006 0.010"'
+            else:
+                shape = f'type="ellipsoid" pos="{px:.3f} {py:.3f} 0.0025" size="0.016 0.013 0.004"'
             extra_obstacles.append(
-                f'    <geom name="pebble_{idx}" type="ellipsoid" pos="{px:.3f} {py:.3f} 0.0025" '
-                f'size="0.016 0.013 0.004" priority="2" friction="{t.friction}" '
+                f'    <geom name="pebble_{idx}" {shape} priority="2" friction="{t.friction}" '
                 f'rgba="0.40 0.38 0.35 1"/>'
             )
 
@@ -229,15 +248,37 @@ def build_stair_scene_xml() -> str:
     )
 
 
+COURSE_SCENE = "multi_terrain_course"
+# Terrain strips of the closed-loop course along +x: (terrain, x_min, x_max) in metres.
+COURSE_STRIPS: Tuple[Tuple[str, float, float], ...] = (
+    ("paving", -0.40, 0.20),
+    ("grass", 0.20, 0.55),
+    ("sand", 0.55, 0.90),
+    ("tile", 0.90, 1.60),
+)
+
+
+def course_terrain_at_x(x: float) -> str:
+    """Ground-truth terrain of the course strip containing world coordinate `x`."""
+    for name, _, x_max in COURSE_STRIPS:
+        if x < x_max:
+            return name
+    return COURSE_STRIPS[-1][0]
+
+
 def build_multi_terrain_course_xml() -> str:
     """Sequential paving -> grass -> sand -> tile strip course for closed-loop adaptive switching."""
-    paving = TERRAIN_PARAMS["paving"]
-    grass = TERRAIN_PARAMS["grass"]
-    sand = TERRAIN_PARAMS["sand"]
-    tile = TERRAIN_PARAMS["tile"]
+    strips = ""
+    for name, x_min, x_max in COURSE_STRIPS:
+        t = TERRAIN_PARAMS[name]
+        strips += (
+            f'    <geom name="strip_{name}" type="box" pos="{(x_min + x_max) / 2:g} 0 -0.025" '
+            f'size="{(x_max - x_min) / 2:g} 0.8 0.025" material="{name}_mat" priority="2" '
+            f'friction="{t.friction}" solref="{t.solref}" solimp="{t.solimp}"/>\n'
+        )
 
     return (
-        _scene_header("../scuttle_v3.xml", "multi_terrain_course")
+        _scene_header("../scuttle_v3.xml", COURSE_SCENE)
         + "  <asset>\n"
         + '    <texture name="paving_tex" type="2d" builtin="checker" rgb1="0.52 0.54 0.57" rgb2="0.43 0.45 0.48" width="128" height="128"/>\n'
         + '    <material name="paving_mat" texture="paving_tex" texrepeat="8 8" texuniform="true"/>\n'
@@ -251,10 +292,7 @@ def build_multi_terrain_course_xml() -> str:
         + "  <worldbody>\n"
         + '    <light pos="0.8 -0.8 1.8" dir="-0.2 0.2 -1.0" directional="true"/>\n'
         + '    <camera name="overview" pos="0.85 -1.10 0.55" xyaxes="1 0 0 0 0.45 0.89" fovy="45"/>\n'
-        + f'    <geom name="strip_paving" type="box" pos="-0.10 0 -0.025" size="0.30 0.8 0.025" material="paving_mat" priority="2" friction="{paving.friction}" solref="{paving.solref}" solimp="{paving.solimp}"/>\n'
-        + f'    <geom name="strip_grass" type="box" pos="0.375 0 -0.025" size="0.175 0.8 0.025" material="grass_mat" priority="2" friction="{grass.friction}" solref="{grass.solref}" solimp="{grass.solimp}"/>\n'
-        + f'    <geom name="strip_sand" type="box" pos="0.725 0 -0.025" size="0.175 0.8 0.025" material="sand_mat" priority="2" friction="{sand.friction}" solref="{sand.solref}" solimp="{sand.solimp}"/>\n'
-        + f'    <geom name="strip_tile" type="box" pos="1.25 0 -0.025" size="0.35 0.8 0.025" material="tile_mat" priority="2" friction="{tile.friction}" solref="{tile.solref}" solimp="{tile.solimp}"/>\n'
+        + strips
         + "  </worldbody>\n"
         + "</mujoco>\n"
     )

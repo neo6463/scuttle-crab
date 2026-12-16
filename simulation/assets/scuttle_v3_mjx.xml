@@ -1,7 +1,7 @@
 <!-- SCUTTLE v3 Spider Hexapod MJCF (MJX GPU) -->
 <mujoco model="scuttle_v3_mjx">
   <compiler angle="degree" coordinate="local"/>
-  <option timestep="0.002" gravity="0 0 -9.80665" integrator="implicitfast" solver="Newton" iterations="4" ls_iterations="8"/>
+  <option timestep="0.002" gravity="0 0 -9.80665" integrator="implicitfast" solver="Newton" iterations="15" ls_iterations="30"/>
 
   <default>
     <joint damping="0.015" armature="0.0005"/>
