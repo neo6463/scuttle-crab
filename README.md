@@ -36,8 +36,9 @@
 All original academic deliverables, midterm submissions, and literature references are preserved in [`research/`](research/):
 
 - **Midterm IEEE Paper:** [`research/paper/SCUTTLE_IEEE_Paper.pdf`](research/paper/SCUTTLE_IEEE_Paper.pdf) (LaTeX source: [`SCUTTLE_IEEE_Paper.tex`](research/paper/SCUTTLE_IEEE_Paper.tex))
+- **Academic Poster:** [`SCUTTLE_Academic_Poster_A0.pdf`](research/poster/SCUTTLE_Academic_Poster_A0.pdf) (ISO A0), [`SCUTTLE_Academic_Poster_A1.pdf`](research/poster/SCUTTLE_Academic_Poster_A1.pdf) (ISO A1), [`preview.png`](research/poster/SCUTTLE_Academic_Poster_preview.png), and reproducible generator [`build_poster.py`](research/poster/build_poster.py)
 - **Initial Project Proposal:** [`research/proposal/SCUTTLE_proposal.pdf`](research/proposal/SCUTTLE_proposal.pdf) (documents the evolution from the 2 Nov litter-pickup scope to the focused Category B Riddle Mode + Ground Sense system)
-- **Presentation & Speaker Notes:** [`research/presentation/SCUTTLE_presentation.pdf`](research/presentation/SCUTTLE_presentation.pdf), [`SCUTTLE_speaker_notes.md`](research/presentation/SCUTTLE_speaker_notes.md), and simulation clips in [`research/presentation/clips/`](research/presentation/clips/)
+- **Presentation & Speaker Notes:** [`SCUTTLE_presentation.html`](research/presentation/SCUTTLE_presentation.html) (interactive HTML deck), [`SCUTTLE_presentation.pdf`](research/presentation/SCUTTLE_presentation.pdf), [`SCUTTLE_speaker_notes.md`](research/presentation/SCUTTLE_speaker_notes.md), and simulation clips in [`research/presentation/clips/`](research/presentation/clips/)
 - **Literature References (`[1]`–`[15]`):** [`research/references/INDEX.md`](research/references/INDEX.md) and [`references.bib`](research/references/references.bib)
 - **Course Guidelines:** [`research/course_guidelines/`](research/course_guidelines/)
 
@@ -59,7 +60,7 @@ scuttle-crab/
 ├── pyproject.toml                # Python package definition (src/ layout)
 ├── requirements.txt              # Local simulation, CV & testing dependencies
 ├── requirements-colab.txt        # Google Colab T4 GPU dependencies (incl. MJX & JAX)
-├── research/                     # Midterm IEEE paper, proposal, slides, clips & 15 references
+├── research/                     # Midterm IEEE paper, academic poster, proposal, slides, clips & 15 references
 ├── hardware/
 │   ├── cad/                      # Parametric CadQuery B-rep scripts (v1, v2, v3)
 │   ├── analysis/                 # Verified JSON/CSV/PNG checks & gait studies (v1, v2, v3)
